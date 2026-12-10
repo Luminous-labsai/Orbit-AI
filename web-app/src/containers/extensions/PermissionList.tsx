@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { PermissionString } from '@janhq/extension-api'
+import type { PermissionString } from '@orbit-ai/extension-api'
 import { useTranslation } from '@/i18n/react-i18next-compat'
 import {
   PERMISSIONS,

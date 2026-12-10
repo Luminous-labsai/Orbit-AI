@@ -17,7 +17,7 @@ use crate::store::{unix_now, write_json_atomic};
 pub const REGISTRY_FILE: &str = "extensions.json";
 /// The only schema this build reads and writes.
 pub const SCHEMA: u32 = 1;
-/// Where Jan before runtime extensions unpacked its bundled `@janhq/*`
+/// Where Orbit before runtime extensions unpacked its bundled `@orbit-ai/*`
 /// extensions. No extension id can start with `@`, so nothing installed
 /// now lives there.
 pub const LEGACY_SCOPE_DIR: &str = "@janhq";
@@ -182,9 +182,9 @@ pub fn load(root: &Path) -> Result<Loaded, StoreError> {
     }
 }
 
-/// Removes what Jan before runtime extensions left in `root`: a registry
+/// Removes what Orbit before runtime extensions left in `root`: a registry
 /// that is a JSON array (it only ever listed the bundled built-ins, which
-/// are now part of the app) and the `@janhq/` folders they were unpacked
+/// are now part of the app) and the `@orbit-ai/` folders they were unpacked
 /// to. Run before [`load`], so an upgrade is not reported as a corrupt file.
 pub fn remove_legacy(root: &Path) {
     let file = path(root);
@@ -327,7 +327,7 @@ mod tests {
     #[test]
     fn the_pre_runtime_layout_is_removed_silently() {
         let dir = tempfile::tempdir().unwrap();
-        let legacy = json!([{ "name": "@janhq/assistant-extension", "active": true }]);
+        let legacy = json!([{ "name": "@orbit-ai/assistant-extension", "active": true }]);
         fs::write(path(dir.path()), serde_json::to_vec(&legacy).unwrap()).unwrap();
         let old = dir.path().join(LEGACY_SCOPE_DIR).join("assistant-extension").join("dist");
         fs::create_dir_all(&old).unwrap();

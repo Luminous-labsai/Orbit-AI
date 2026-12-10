@@ -11,7 +11,7 @@ export type { PermissionString, PermissionKind } from './permissions.js'
 export type ProposalName = 'chat'
 
 /** The `jan` field of an extension's package.json. */
-export interface JanManifest {
+export interface OrbitManifest {
   /** `<publisher>.<name>`, lowercase, for example `acme.hello-provider`. */
   id: string
   /** A literal or `%key%` into `l10n`. */
@@ -20,7 +20,7 @@ export interface JanManifest {
   publisher: string
   /** A caret range on this package's version, for example `^1.0.0`. */
   apiVersion: string
-  /** Relative path to the worker bundle (IIFE assigning `JanExtension`). */
+  /** Relative path to the worker bundle (IIFE assigning `OrbitExtension`). */
   main: string
   permissions: PermissionString[]
   proposals?: ProposalName[]
@@ -30,7 +30,7 @@ export interface JanManifest {
 }
 
 /** A manifest that passed `validateManifest`, with its package identity. */
-export interface ValidatedManifest extends JanManifest {
+export interface ValidatedManifest extends OrbitManifest {
   name: string
   version: string
   /** `engines.jan` of the package: the app versions it supports. */

@@ -1,4 +1,4 @@
-# Builds the Jan Agent CLI binary for macOS (universal binary via lipo).
+# Builds the Orbit Agent CLI binary for macOS (universal binary via lipo).
 # Produces a single stripped tarball; no Tauri bundler, no frontend.
 name: cli-build-macos
 on:

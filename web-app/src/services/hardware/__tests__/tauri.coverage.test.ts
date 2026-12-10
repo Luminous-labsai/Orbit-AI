@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { ServiceKeys } from '@janhq/core'
+import { ServiceKeys } from '@orbit-ai/core'
 import { TauriHardwareService } from '../tauri'
 
-vi.mock('@janhq/tauri-plugin-hardware-api', () => ({
+vi.mock('@orbit-ai/tauri-plugin-hardware-api', () => ({
   refreshSystemInfo: vi.fn(),
 }))
 
@@ -56,7 +56,7 @@ describe('TauriHardwareService – coverage', () => {
 
   describe('refreshHardwareInfo', () => {
     it('drops the cached detection through the hardware plugin', async () => {
-      const { refreshSystemInfo } = await import('@janhq/tauri-plugin-hardware-api')
+      const { refreshSystemInfo } = await import('@orbit-ai/tauri-plugin-hardware-api')
       vi.mocked(refreshSystemInfo).mockResolvedValue(undefined)
 
       await svc.refreshHardwareInfo()

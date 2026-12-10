@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import prelude from '../../dist/prelude-source.js'
 import { assertBundleShape, composeWorkerSource } from '../index.js'
 
-// What rolldown/esbuild emit for `format: 'iife', name: 'JanExtension'`.
-const IIFE = `var JanExtension = (function(exports) {
+// What rolldown/esbuild emit for `format: 'iife', name: 'OrbitExtension'`.
+const IIFE = `var OrbitExtension = (function(exports) {
 
 "use strict";
 
@@ -16,13 +16,13 @@ return exports;
 const rejected = (bundle: string) => () => assertBundleShape(bundle)
 
 describe('assertBundleShape', () => {
-  it('accepts a single var JanExtension, with an optional directive and comments', () => {
+  it('accepts a single var OrbitExtension, with an optional directive and comments', () => {
     expect(() => assertBundleShape(IIFE)).not.toThrow()
     expect(() =>
       assertBundleShape(`/* license */\n'use strict';\n// built\n${IIFE}// end`)
     ).not.toThrow()
     expect(() =>
-      assertBundleShape('var JanExtension = { activate: function () {} }')
+      assertBundleShape('var OrbitExtension = { activate: function () {} }')
     ).not.toThrow()
   })
 
@@ -41,25 +41,25 @@ describe('assertBundleShape', () => {
   it('rejects every other top-level shape', () => {
     for (const bundle of [
       '',
-      'var JanExtension',
-      'var JanExtension = {}, Set = 1',
+      'var OrbitExtension',
+      'var OrbitExtension = {}, Set = 1',
       'var Other = {}',
-      'let JanExtension = {}',
-      'const JanExtension = {}',
-      'class JanExtension {}',
-      'JanExtension = {}',
-      'var JanExtension = {}; var JanExtension = {}',
-      'var JanExtension = {}; self.x = 1',
-      "'use client'; var JanExtension = {}",
-      '#!/usr/bin/env node\nvar JanExtension = {}',
-      'export var JanExtension = {}',
-      'var JanExtension = {',
-      'var { JanExtension } = {}',
+      'let OrbitExtension = {}',
+      'const OrbitExtension = {}',
+      'class OrbitExtension {}',
+      'OrbitExtension = {}',
+      'var OrbitExtension = {}; var OrbitExtension = {}',
+      'var OrbitExtension = {}; self.x = 1',
+      "'use client'; var OrbitExtension = {}",
+      '#!/usr/bin/env node\nvar OrbitExtension = {}',
+      'export var OrbitExtension = {}',
+      'var OrbitExtension = {',
+      'var { OrbitExtension } = {}',
     ])
       expect(rejected(bundle), bundle).toThrowError(
         expect.objectContaining({
           code: 'E_INVALID_ARGS',
-          message: expect.stringContaining('JanExtension'),
+          message: expect.stringContaining('OrbitExtension'),
         })
       )
   })

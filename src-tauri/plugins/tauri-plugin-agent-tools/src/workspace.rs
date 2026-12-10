@@ -2,7 +2,7 @@
 //!
 //! **Store root** -- holds `memory/` and `skills/`. Long-term: memories and
 //! skills outlive any single conversation, so on the desktop this is a permanent
-//! directory in the Jan data folder. A project (the CLI agent) keeps its store
+//! directory in the Orbit data folder. A project (the CLI agent) keeps its store
 //! at `~/.jan/projects/<slug>` instead; both are just a store root to
 //! everything downstream.
 //!
@@ -36,7 +36,7 @@ pub fn store_dir(store_root: &Path, kind: &str) -> PathBuf {
     store_root.join(kind)
 }
 
-/// Where projects' stores live under a Jan home: `<jan_home>/projects`.
+/// Where projects' stores live under a Orbit home: `<jan_home>/projects`.
 const PROJECTS: &str = "projects";
 
 /// The directory a project stored its state in before it moved out of the
@@ -69,7 +69,7 @@ pub fn jan_home() -> Option<PathBuf> {
 }
 
 /// The directory every surface hides from the general tools and the sandboxed
-/// shell: the Jan home, holding `config.toml` (provider keys, hooks) and every
+/// shell: the Orbit home, holding `config.toml` (provider keys, hooks) and every
 /// project's store. Only while `sandbox` is on; an unconfined run is the user
 /// opting out of containment. The memory/skill tools reach the store by name
 /// and are unaffected.
@@ -109,7 +109,7 @@ pub fn path_slug(path: &Path) -> String {
     format!("{name}-{}", path_hash(path))
 }
 
-/// The main checkout a Jan subagent checkout at `top` (a `git clone --shared`
+/// The main checkout a Orbit subagent checkout at `top` (a `git clone --shared`
 /// at `<jan home>/worktrees/<slug>/<id>`) borrows its objects from: the
 /// `<main>/.git/objects` its alternates name, canonicalized. `None` for any
 /// other repository.
@@ -138,7 +138,7 @@ fn shared_clone_origin(top: &Path) -> Option<PathBuf> {
 }
 
 /// The path a project's store is keyed on: the project root, canonicalized,
-/// with a Jan subagent checkout or a linked git worktree mapped back onto its
+/// with a Orbit subagent checkout or a linked git worktree mapped back onto its
 /// main checkout.
 ///
 /// Without the mapping, a session running in `~/.jan/worktrees/<slug>/<id>`
@@ -185,7 +185,7 @@ pub fn project_key(project_root: &Path) -> PathBuf {
     root
 }
 
-/// A project's store root under a given Jan home:
+/// A project's store root under a given Orbit home:
 /// `<jan_home>/projects/<slug>`.
 pub fn project_store_in(jan_home: &Path, project_root: &Path) -> PathBuf {
     projects_dir(jan_home).join(path_slug(&project_key(project_root)))
@@ -202,7 +202,7 @@ pub fn project_store(project_root: &Path) -> PathBuf {
     project_store_at(jan_home().as_deref(), project_root)
 }
 
-/// [`project_store`] against an explicit Jan home, for callers that resolve the
+/// [`project_store`] against an explicit Orbit home, for callers that resolve the
 /// home themselves (the app substitutes a temp home in its tests).
 pub fn project_store_at(jan_home: Option<&Path>, project_root: &Path) -> PathBuf {
     match jan_home {
@@ -234,14 +234,14 @@ pub fn project_meta(store: &Path) -> Option<String> {
     value.get("path")?.as_str().map(str::to_string)
 }
 
-/// The folder under the Jan cache root for sessions with no filesystem
+/// The folder under the Orbit cache root for sessions with no filesystem
 /// project: desktop chat threads and Cowork sessions.
 const CHAT_CACHE: &str = "chat";
 
 /// `<project cache>/scratch`, the parent of every session scratch.
 const SCRATCH: &str = "scratch";
 
-/// The Jan cache root, `<OS cache dir>/jan` (`$XDG_CACHE_HOME` or `~/.cache`
+/// The Orbit cache root, `<OS cache dir>/jan` (`$XDG_CACHE_HOME` or `~/.cache`
 /// on Linux, `~/Library/Caches` on macOS, `%LOCALAPPDATA%` on Windows).
 ///
 /// Not the system temp dir: a scratch there is invisible at its own path to
@@ -329,7 +329,7 @@ pub fn legacy_project_store(project_root: &Path) -> PathBuf {
 
 /// The desktop's permanent store root: `<jan_data_folder>/agent-workspace`.
 ///
-/// Never cleaned up -- this is what makes memories long-term. Resolving the Jan
+/// Never cleaned up -- this is what makes memories long-term. Resolving the Orbit
 /// data folder itself stays with the app (it owns the `JAN_DATA_FOLDER` override
 /// and the configured `data_folder`); this crate only decides where inside it
 /// the agent's directories live.
@@ -407,7 +407,7 @@ pub(crate) fn is_within(inner: &Path, outer: &Path) -> bool {
 ///   `escapes_project` start returning false for the whole tree;
 /// - a root inside the workspace is already writable, so calling it read-only
 ///   would be a lie;
-/// - a root containing the Jan data folder would re-expose `settings.json` and
+/// - a root containing the Orbit data folder would re-expose `settings.json` and
 ///   the provider keys the mask exists to hide;
 /// - the filesystem root has no meaningful "outside" left to protect.
 pub fn validate_read_root(
@@ -439,7 +439,7 @@ pub fn validate_read_root(
         let mask = mask.canonicalize().unwrap_or_else(|_| mask.to_path_buf());
         if is_within(&mask, &canonical) {
             return Err(format!(
-                "{} contains the Jan data folder and cannot be attached",
+                "{} contains the Orbit data folder and cannot be attached",
                 canonical.display()
             ));
         }
@@ -447,7 +447,7 @@ pub fn validate_read_root(
     Ok(canonical)
 }
 
-/// Supplies the Jan data folder the host app is configured with.
+/// Supplies the Orbit data folder the host app is configured with.
 pub type DataFolderResolver = std::sync::Arc<dyn Fn() -> PathBuf + Send + Sync>;
 
 static DATA_FOLDER_RESOLVER: std::sync::OnceLock<DataFolderResolver> = std::sync::OnceLock::new();
@@ -458,7 +458,7 @@ pub fn set_data_folder_resolver(resolver: DataFolderResolver) {
     let _ = DATA_FOLDER_RESOLVER.set(resolver);
 }
 
-/// The Jan data folder an IPC command works in.
+/// The Orbit data folder an IPC command works in.
 ///
 /// The commands take a `data_folder` argument, but it only stands in for what
 /// the host already knows: everything containment rests on (the sandbox
@@ -504,10 +504,10 @@ const PROTECTED_HOME_DIRS: &[&str] = &[
     "Library/Keychains",
     "Library/Services",
     "Library/Application Scripts",
-    // Every app's own data and configuration, Jan's included.
+    // Every app's own data and configuration, Orbit's included.
     "Library/Application Support",
     "AppData/Local/Microsoft/WindowsApps",
-    // Per-user installs, Jan's own on Windows.
+    // Per-user installs, Orbit's own on Windows.
     "AppData/Local/Programs",
     "AppData/Roaming/Microsoft/Windows/Start Menu",
 ];
@@ -531,7 +531,7 @@ pub fn user_home() -> Option<PathBuf> {
 /// Refused: the home directory itself or any folder above it, whose top level
 /// holds the shell rc files and profile scripts; any folder inside, or
 /// containing, a [`PROTECTED_HOME_DIRS`] entry (also where that entry is a
-/// symlink); and the Jan data folder or any folder inside it. A writable attach
+/// symlink); and the Orbit data folder or any folder inside it. A writable attach
 /// is the workspace root, writable by the file tools and the sandboxed shell
 /// alike, so these would hand the agent persistence or credentials. Without a
 /// home folder none of this can be checked, so the attach is refused.
@@ -551,7 +551,7 @@ pub fn validate_write_root(
         .unwrap_or_else(|_| data_folder.to_path_buf());
     if is_within(root, &data) || is_within(root, data_folder) {
         return Err(format!(
-            "{} is inside the Jan data folder and cannot be attached writable",
+            "{} is inside the Orbit data folder and cannot be attached writable",
             root.display()
         ));
     }
@@ -690,7 +690,7 @@ pub async fn ensure_scratch_dir_path(dir: &Path) -> Result<PathBuf, String> {
 /// keeps it from ever reading as a session id.
 const SCRATCH_LEASE_PREFIX: &str = ".lease-";
 
-/// A run's hold on its scratch, which the startup sweep of every Jan process
+/// A run's hold on its scratch, which the startup sweep of every Orbit process
 /// respects: dropping it releases the lock.
 #[derive(Debug)]
 pub struct ScratchClaim {
@@ -720,7 +720,7 @@ fn open_lease(path: &Path) -> Option<std::fs::File> {
 }
 
 /// Create the scratch at `dir` ([`ensure_scratch_dir_path`]) and claim it for
-/// a run, so no Jan process's startup sweep deletes it while the run is live.
+/// a run, so no Orbit process's startup sweep deletes it while the run is live.
 ///
 /// The keep list a sweep is given names only its own process's sessions, and
 /// a scratch's own mtime does not change when files are written in its
@@ -1077,7 +1077,7 @@ async fn write_read_only(bytes: &[u8], dst: &Path) -> std::io::Result<()> {
 /// How long a scratch directory may sit untouched, with no live session
 /// claiming it, before the startup sweep treats it as abandoned. A week
 /// rather than a day: the live check is only as good as the caller's `keep`
-/// list, and another Jan instance's live session is never in it.
+/// list, and another Orbit instance's live session is never in it.
 const SCRATCH_STALE_AFTER: std::time::Duration = std::time::Duration::from_secs(7 * 24 * 60 * 60);
 
 /// Delete abandoned scratch directories, returning how many were removed.
@@ -1099,7 +1099,7 @@ pub async fn sweep_stale_scratch_dirs(keep: &[String]) -> usize {
     sweep_stale_scratch_dirs_in(&jan_cache_root(), keep).await
 }
 
-/// [`sweep_stale_scratch_dirs`] under an explicit Jan cache root, for callers
+/// [`sweep_stale_scratch_dirs`] under an explicit Orbit cache root, for callers
 /// that resolve the root themselves (the app substitutes a temp root in its
 /// tests).
 pub async fn sweep_stale_scratch_dirs_in(cache_root: &Path, keep: &[String]) -> usize {
@@ -1148,7 +1148,7 @@ async fn sweep_scratch_in(cache_root: &Path, keep: &[String], max_age: std::time
             // claiming this scratch meanwhile waits rather than losing it.
             let Some(lease) = lease_path(&entry.path()) else { continue };
             let Ok(lock) = try_lock_lease(&lease) else {
-                continue; // a live run, in some Jan process, holds it
+                continue; // a live run, in some Orbit process, holds it
             };
             if remove_if_stale(&entry.path(), name, false, max_age).await {
                 removed += 1;
@@ -1241,7 +1241,7 @@ const SCRATCH_TRASH_PREFIX: &str = ".trash-";
 const LEGACY_SCRATCH_PREFIX: &str = "jan-agent-";
 const LEGACY_TRASH_PREFIX: &str = "jan-trash-";
 
-/// How long Jan's trash (a removed scratch, a subagent worktree that read as
+/// How long Orbit's trash (a removed scratch, a subagent worktree that read as
 /// empty) is kept before a startup sweep deletes it: long enough for a user
 /// to notice something they wanted went with it.
 pub const TRASH_KEPT_FOR: std::time::Duration = std::time::Duration::from_secs(7 * 24 * 60 * 60);
@@ -2016,7 +2016,7 @@ mod tests {
         );
     }
 
-    /// A project's store lives under the Jan home, never inside the project.
+    /// A project's store lives under the Orbit home, never inside the project.
     #[test]
     fn project_store_is_under_jan_home_projects() {
         let home = Path::new("/home/u/.jan");
@@ -2051,7 +2051,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&base);
     }
 
-    /// A Jan subagent checkout (`git clone --shared` under the Jan home's
+    /// A Orbit subagent checkout (`git clone --shared` under the Orbit home's
     /// `worktrees/`) shares its main checkout's store too; the same clone made
     /// anywhere else is a project of its own.
     #[test]
@@ -2059,7 +2059,7 @@ mod tests {
         let main = unique_data_folder().join("main");
         std::fs::create_dir_all(main.join(".git/objects")).unwrap();
         let worktrees = jan_home().unwrap().join("worktrees");
-        // Unique ids: the Jan home is shared by every test in this process.
+        // Unique ids: the Orbit home is shared by every test in this process.
         let id = unique_data_folder().file_name().unwrap().to_owned();
         let slug_dir = worktrees.join(path_slug(&main.canonicalize().unwrap()));
         let clone = slug_dir.join(&id);
@@ -2105,7 +2105,7 @@ mod tests {
         assert!(!store_dir(&permanent_store(data), "memory").starts_with(&thread));
     }
 
-    /// The cache layout: one folder per project under the Jan cache root,
+    /// The cache layout: one folder per project under the Orbit cache root,
     /// named with the very slug the project's store uses, so `~/.jan/projects/<slug>`
     /// and `<cache>/jan/<slug>` always name one project the same way.
     #[test]
@@ -2524,7 +2524,7 @@ mod tests {
     }
 
     /// A freshly created scratch root is a real, restrictive directory, and
-    /// the parents Jan had to create for it (`jan/<slug>/scratch`) are
+    /// the parents Orbit had to create for it (`jan/<slug>/scratch`) are
     /// owner-only too; a parent that already existed keeps its mode.
     #[cfg(unix)]
     #[tokio::test]
@@ -2548,7 +2548,7 @@ mod tests {
     }
 
     /// A folder on the way to the scratch that is not this user's is refused,
-    /// even when it is one Jan meant to create: a `/tmp/jan-<uid>` another
+    /// even when it is one Orbit meant to create: a `/tmp/jan-<uid>` another
     /// user planted just before the create reads as "already exists", and
     /// adopting it would let them swap everything under it. Another user's
     /// node cannot be made without root, so `mine` stands in for ownership.
@@ -2850,7 +2850,7 @@ mod tests {
     }
     #[test]
     fn host_data_folder_wins_over_the_requested_one() {
-        let host = PathBuf::from("/host/Jan/data");
+        let host = PathBuf::from("/host/Orbit/data");
         assert_eq!(
             pick_data_folder(Some(host.clone()), "/Users/x/Library/LaunchAgents"),
             host
@@ -2900,10 +2900,10 @@ mod tests {
             "/home/u/Applications",
             "/home/u/Applications/Tool.app",
             "/home/u/Library/Application Support",
-            "/home/u/Library/Application Support/Jan/data",
+            "/home/u/Library/Application Support/Orbit/data",
             "/home/u/Library/Application Support/Code/User",
             "/home/u/AppData/Local/Programs",
-            "/home/u/AppData/Local/Programs/Jan",
+            "/home/u/AppData/Local/Programs/Orbit",
             "/home/u/.vscode/extensions",
             "/home/u/.npm",
             "/home/u/.nvm/versions",
@@ -3074,7 +3074,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&base);
     }
 
-    /// Attaching a folder that contains the Jan data folder would re-expose
+    /// Attaching a folder that contains the Orbit data folder would re-expose
     /// settings.json and the provider keys the mask exists to hide.
     #[test]
     fn validate_read_root_refuses_a_root_containing_the_data_folder() {

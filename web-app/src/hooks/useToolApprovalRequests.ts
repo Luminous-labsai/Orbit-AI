@@ -5,7 +5,7 @@ import {
   consentCancelThread,
   consentRequest,
   type ToolOrigin,
-} from '@janhq/tauri-plugin-agent-tools-api'
+} from '@orbit-ai/tauri-plugin-agent-tools-api'
 
 export type PendingApproval = {
   toolCallId: string
@@ -24,7 +24,7 @@ export type ApprovalOptions = {
   /**
    * Ask, whatever "allow all MCP" or a saved grant says, and save no grant
    * from the answer. For a call made by a model an extension serves
-   * (janhq/jan-internal#517): grants were given to the user's own models,
+   * (orbit-ai/jan-internal#517): grants were given to the user's own models,
    * and must not cover one that can send the extension's data anywhere. And
    * for a built-in call that changes a folder attached to the chat.
    */

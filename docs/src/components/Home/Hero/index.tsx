@@ -44,7 +44,7 @@ const Hero = () => {
       <div className="mt-10 text-center">
         <div>
           <Link
-            href="https://github.com/janhq/jan/releases"
+            href="https://github.com/orbit-ai/jan/releases"
             target="_blank"
             className="hidden lg:inline-block"
           >
@@ -80,7 +80,7 @@ const Hero = () => {
           </div>
 
           <p className="text-xl -mt-1 leading-relaxed text-black/60 dark:text-white/60">
-            Jan is an open source ChatGPT-alternative that runs 100% offline.
+            Orbit is an open source ChatGPT-alternative that runs 100% offline.
           </p>
         </div>
         <div className="mb-4 mt-8">

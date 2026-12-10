@@ -3,7 +3,7 @@ import {
   type CancellationToken,
   type Disposable,
   type Event,
-} from '@janhq/extension-api'
+} from '@orbit-ai/extension-api'
 
 /**
  * Numbered entries for things that cannot cross the boundary: functions on

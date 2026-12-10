@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { ThreadMessage } from '@janhq/core'
+import { ThreadMessage } from '@orbit-ai/core'
 import { toast } from 'sonner'
 import { i18n } from '@/i18n/react-i18next-compat'
 import { getServiceHub } from '@/hooks/useServiceHub'

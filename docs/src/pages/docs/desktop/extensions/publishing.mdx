@@ -1,9 +1,9 @@
 ---
 title: Publishing an Index
-description: Host a signed catalog of Jan extensions that users can add as a source.
+description: Host a signed catalog of Orbit extensions that users can add as a source.
 keywords:
   [
-    Jan,
+    Orbit,
     extensions,
     extension index,
     ed25519,
@@ -15,7 +15,7 @@ import { Callout, Steps } from 'nextra/components'
 
 # Publishing an Index
 
-Jan has no central extension hub and no built-in index URL. Extensions are
+Orbit has no central extension hub and no built-in index URL. Extensions are
 distributed through **indexes**: JSON files that anyone can host on any https
 server (a GitHub Pages site, a CDN, your own domain). Users add the index URL as
 a source in **Settings > Extensions > Catalog**, optionally with your public key.
@@ -60,8 +60,8 @@ Unknown fields are errors at every level.
 | Field | Type | Rules |
 |---|---|---|
 | `schema` | number | Required, `1`. |
-| `generatedAt` | string | Required. When the index was generated. For a signed index it must be RFC 3339; Jan refuses a signed index older than one it already accepted from the same source, or dated more than 24 hours in the future. |
-| `expires` | string | Optional, RFC 3339. Jan refuses a signed index after this time. Ignored for unsigned sources. |
+| `generatedAt` | string | Required. When the index was generated. For a signed index it must be RFC 3339; Orbit refuses a signed index older than one it already accepted from the same source, or dated more than 24 hours in the future. |
+| `expires` | string | Optional, RFC 3339. Orbit refuses a signed index after this time. Ignored for unsigned sources. |
 | `nextPublicKey` | string | Optional. The base64 ed25519 key you will sign with next (see [Key rotation](#key-rotation)). |
 | `extensions` | array | Required. Ids must be unique. |
 
@@ -86,9 +86,9 @@ Unknown fields are errors at every level.
 | `apiVersion` | string | Required. The manifest's `jan.apiVersion` (a caret range). |
 | `engines` | object | Optional. `{ "jan": "<range>" }`, the manifest's `engines`. |
 | `permissions` | string[] | Required. **Exactly** the manifest's `jan.permissions` (order does not matter). |
-| `provenance` | string | Optional, https. A link to a provenance attestation you checked. Jan shows it as "Provenance reported by source" and does not verify it. |
+| `provenance` | string | Optional, https. A link to a provenance attestation you checked. Orbit shows it as "Provenance reported by source" and does not verify it. |
 
-When a user installs from your index, Jan downloads the tarball, checks it
+When a user installs from your index, Orbit downloads the tarball, checks it
 against `integrity`, and refuses it if the package's id, version or
 permissions differ from the listing. That keeps the consent the user gives
 equal to what the catalog showed.
@@ -166,7 +166,7 @@ Keep `signing-key.pem` secret and out of the published site.
 
 ### Freshness
 
-For signed sources Jan records the newest `generatedAt` it accepted and
+For signed sources Orbit records the newest `generatedAt` it accepted and
 refuses an older index, so an attacker cannot serve an old, validly signed
 index with a vulnerable version. Set `generatedAt` to the current time on every
 publish, never backwards and never ahead: a signed index dated more than 24 hours
@@ -183,7 +183,7 @@ Add `"nextPublicKey": "<new base64 key>"` to the index and sign it with the
 **current** key.
 
 ### Users confirm
-Jan shows **Review new key** on your source. When the user accepts, Jan
+Orbit shows **Review new key** on your source. When the user accepts, Orbit
 re-fetches the index, checks it is still signed by the current key and still
 names that key, and pins the new key.
 
@@ -213,16 +213,16 @@ Extensions declare the API they need with `jan.apiVersion` (a caret range,
 such as `^1.0.0`), and the index repeats it per version.
 
 - The extension API follows semver. Minor releases only add; an extension
-  built for `^1.0.0` keeps working on every 1.x Jan.
+  built for `^1.0.0` keeps working on every 1.x Orbit.
 - A deprecated API item stays for at least one minor release and 90 days, and is
   removed only in a major release.
 - Proposed APIs are outside this policy and are not available to installed
   extensions.
-- Use `engines.jan` for a minimum Jan app version when you rely on behaviour
+- Use `engines.jan` for a minimum Orbit app version when you rely on behaviour
   added in a specific release.
 
 <Callout type="info">
 The catalog offers the highest version listed for each extension and does not
-fall back to an older one on an older Jan. Raise `apiVersion` or `engines.jan`
+fall back to an older one on an older Orbit. Raise `apiVersion` or `engines.jan`
 only when you have to.
 </Callout>

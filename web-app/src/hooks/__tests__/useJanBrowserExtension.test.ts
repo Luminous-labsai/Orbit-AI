@@ -23,17 +23,17 @@ vi.mock('@/hooks/useMCPServers', () => ({
 }))
 
 // Mock the dialog type
-vi.mock('@/containers/dialogs/JanBrowserExtensionDialog', () => ({}))
+vi.mock('@/containers/dialogs/OrbitBrowserExtensionDialog', () => ({}))
 
-describe('useJanBrowserExtension', () => {
+describe('useOrbitBrowserExtension', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     mockMcpServers = {}
   })
 
   it('should return correct initial state when no config exists', async () => {
-    const { useJanBrowserExtension } = await import('../useJanBrowserExtension')
-    const { result } = renderHook(() => useJanBrowserExtension())
+    const { useOrbitBrowserExtension } = await import('../useOrbitBrowserExtension')
+    const { result } = renderHook(() => useOrbitBrowserExtension())
 
     expect(result.current.hasConfig).toBe(false)
     expect(result.current.isActive).toBe(false)
@@ -45,13 +45,13 @@ describe('useJanBrowserExtension', () => {
     expect(typeof result.current.setDialogOpen).toBe('function')
   })
 
-  it('should detect config when Jan Browser MCP exists', async () => {
+  it('should detect config when Orbit Browser MCP exists', async () => {
     mockMcpServers = {
-      'Jan Browser MCP': { command: 'node', args: [], env: {}, active: false },
+      'Orbit Browser MCP': { command: 'node', args: [], env: {}, active: false },
     }
 
-    const { useJanBrowserExtension } = await import('../useJanBrowserExtension')
-    const { result } = renderHook(() => useJanBrowserExtension())
+    const { useOrbitBrowserExtension } = await import('../useOrbitBrowserExtension')
+    const { result } = renderHook(() => useOrbitBrowserExtension())
 
     expect(result.current.hasConfig).toBe(true)
     expect(result.current.isActive).toBe(false)
@@ -59,34 +59,34 @@ describe('useJanBrowserExtension', () => {
 
   it('should detect active state', async () => {
     mockMcpServers = {
-      'Jan Browser MCP': { command: 'node', args: [], env: {}, active: true },
+      'Orbit Browser MCP': { command: 'node', args: [], env: {}, active: true },
     }
 
-    const { useJanBrowserExtension } = await import('../useJanBrowserExtension')
-    const { result } = renderHook(() => useJanBrowserExtension())
+    const { useOrbitBrowserExtension } = await import('../useOrbitBrowserExtension')
+    const { result } = renderHook(() => useOrbitBrowserExtension())
 
     expect(result.current.isActive).toBe(true)
   })
 
   it('should show error toast when toggling without config', async () => {
     const { toast } = await import('sonner')
-    const { useJanBrowserExtension } = await import('../useJanBrowserExtension')
-    const { result } = renderHook(() => useJanBrowserExtension())
+    const { useOrbitBrowserExtension } = await import('../useOrbitBrowserExtension')
+    const { result } = renderHook(() => useOrbitBrowserExtension())
 
     await act(async () => {
       await result.current.toggleBrowser()
     })
 
-    expect(toast.error).toHaveBeenCalledWith('Jan Browser MCP not found', expect.any(Object))
+    expect(toast.error).toHaveBeenCalledWith('Orbit Browser MCP not found', expect.any(Object))
   })
 
   it('should handle cancel', async () => {
     mockMcpServers = {
-      'Jan Browser MCP': { command: 'node', args: [], env: {}, active: true },
+      'Orbit Browser MCP': { command: 'node', args: [], env: {}, active: true },
     }
 
-    const { useJanBrowserExtension } = await import('../useJanBrowserExtension')
-    const { result } = renderHook(() => useJanBrowserExtension())
+    const { useOrbitBrowserExtension } = await import('../useOrbitBrowserExtension')
+    const { result } = renderHook(() => useOrbitBrowserExtension())
 
     act(() => {
       result.current.handleCancel()
@@ -94,12 +94,12 @@ describe('useJanBrowserExtension', () => {
 
     expect(result.current.dialogOpen).toBe(false)
     expect(result.current.dialogState).toBe('closed')
-    expect(mockEditServer).toHaveBeenCalledWith('Jan Browser MCP', expect.objectContaining({ active: false }))
+    expect(mockEditServer).toHaveBeenCalledWith('Orbit Browser MCP', expect.objectContaining({ active: false }))
   })
 
   it('should allow setting dialog open state', async () => {
-    const { useJanBrowserExtension } = await import('../useJanBrowserExtension')
-    const { result } = renderHook(() => useJanBrowserExtension())
+    const { useOrbitBrowserExtension } = await import('../useOrbitBrowserExtension')
+    const { result } = renderHook(() => useOrbitBrowserExtension())
 
     act(() => {
       result.current.setDialogOpen(true)

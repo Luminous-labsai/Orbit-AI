@@ -1,9 +1,9 @@
 //! Opt-in OpenTelemetry export of the agent's usage: metrics, event logs and
-//! (separately opted into) traces over OTLP/HTTP, to a collector the user names (janhq/jan-internal#393).
+//! (separately opted into) traces over OTLP/HTTP, to a collector the user names (orbit-ai/jan-internal#393).
 //!
 //! Off by default: nothing here runs, and no request is made, unless
-//! [`config::enabled`] says so. This is separate from Jan's own update-check
-//! ping (`cli::telemetry`), which goes to Jan; this goes only to the user's
+//! [`config::enabled`] says so. This is separate from Orbit's own update-check
+//! ping (`cli::telemetry`), which goes to Orbit; this goes only to the user's
 //! endpoint.
 //!
 //! One sink, fed from what the engine already reports:
@@ -175,7 +175,7 @@ impl From<&Usage> for Tokens {
 pub enum Refusal {
     /// The user answered a permission prompt with deny.
     User,
-    /// Project policy, plan mode, the hidden Jan home, or a command too
+    /// Project policy, plan mode, the hidden Orbit home, or a command too
     /// complex for the gate to check.
     Config,
     /// A `PreToolUse` hook said no.
@@ -430,7 +430,7 @@ pub fn init(
 
 /// Whether this process exports telemetry ([`init`] turned the exporter on).
 /// While it does, the `OTEL_EXPORTER_OTLP_*HEADERS` in the environment are
-/// Jan's own collector credentials, which child processes must not inherit.
+/// Orbit's own collector credentials, which child processes must not inherit.
 pub fn is_active() -> bool {
     GLOBAL.get().is_some()
 }

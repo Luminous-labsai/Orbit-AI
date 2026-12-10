@@ -13,7 +13,7 @@ pub mod device_auth;
 pub mod housekeeping;
 pub mod login;
 pub mod mcp;
-/// `jan mcp serve`: the other direction, Jan's toolset served over MCP.
+/// `jan mcp serve`: the other direction, Orbit's toolset served over MCP.
 pub mod mcp_serve;
 pub(crate) mod model_capabilities;
 pub mod model_catalog;
@@ -56,7 +56,7 @@ use crate::core::threads::{
 
 // ── Thread operations ──────────────────────────────────────────────────────
 
-/// List thread metadata under `<base>/threads/`. `base` is the Jan data folder
+/// List thread metadata under `<base>/threads/`. `base` is the Orbit data folder
 /// (desktop store) or a project's store `~/.jan/projects/<slug>` (TUI store).
 pub fn list_threads_in(base: &std::path::Path) -> Result<Vec<serde_json::Value>, String> {
     use std::fs;
@@ -86,7 +86,7 @@ pub fn list_threads_in(base: &std::path::Path) -> Result<Vec<serde_json::Value>,
     Ok(threads)
 }
 
-/// List all threads from the Jan data folder (desktop store).
+/// List all threads from the Orbit data folder (desktop store).
 pub async fn cli_list_threads() -> Result<Vec<serde_json::Value>, String> {
     let data_folder = resolve_jan_data_folder();
     ensure_data_dirs(&data_folder)?;
@@ -207,7 +207,7 @@ pub fn find_resume_thread(
         }) {
             let full = t.get("id").and_then(|v| v.as_str()).unwrap_or(id);
             return Err(format!(
-                "thread '{full}' is a Cowork conversation and can only be resumed in the Jan desktop app"
+                "thread '{full}' is a Cowork conversation and can only be resumed in the Orbit desktop app"
             ));
         }
     }
@@ -641,7 +641,7 @@ pub const FORKED_FROM_KEY: &str = "forked_from";
 
 /// Key in a thread's `metadata` holding an RPC host's `systemPrompt`. Saved so
 /// a thread reopened elsewhere (the TUI's `/resume`) keeps running on the
-/// prompt it was written under instead of falling back to Jan's.
+/// prompt it was written under instead of falling back to Orbit's.
 pub const SYSTEM_PROMPT_KEY: &str = "system_prompt";
 
 /// True for a `user` message the user actually authored. Hidden reminders ride
@@ -1139,13 +1139,13 @@ pub(crate) fn take_migration_notice() -> Option<String> {
 /// - `session-overrides`: those overrides survive the whole session (reloads,
 ///   the `/model` probe) -- the TUI, `run` and `step`; RPC takes none.
 /// - `custom-headers`: `JAN_CUSTOM_HEADERS` and `[providers.<id>].headers`.
-/// - `user-agent`: inference sends `User-Agent: Jan-Agent/<version> (<os>; <arch>)`.
+/// - `user-agent`: inference sends `User-Agent: Orbit-Agent/<version> (<os>; <arch>)`.
 /// - `session-header`: inference sends `X-Session-Id`.
 /// - `session-scoped-providers`: a session-scoped provider's models and prices
 ///   stay in memory, and its sign-in cannot be changed from inside the session.
 /// - `mcp-env-scrub`: stdio MCP servers do not inherit `JAN_API_KEY`,
 ///   `JAN_CUSTOM_HEADERS`, the explicit provider's `<PROVIDER>_API_KEY`, or
-///   (while Jan exports telemetry) the OTLP header variables; the shell tool's
+///   (while Orbit exports telemetry) the OTLP header variables; the shell tool's
 ///   pass-through never copies a `*HEADERS*` or `*AUTHORIZATION*` variable.
 pub const CAPABILITIES: &[&str] = &[
     "provider-overrides",
@@ -1675,7 +1675,7 @@ fn build_cli_orchestration_args(
         session_start: Some(crate::core::agent::context::SessionStart::capture(Some(
             &project_root,
         ))),
-        // Only Jan's memory tidy subagent has one.
+        // Only Orbit's memory tidy subagent has one.
         memory_change_budget: None,
         // A top-level run works in its own checkout as given.
         child_scope: None,
@@ -2135,8 +2135,8 @@ fn prepare_agent_session(
         crate::core::cli::providers::unreachable_local_provider(&provider_configs, &model)
     {
         return Err(format!(
-            "model '{model}' is only offered by '{local}', a local engine the Jan CLI cannot \
-             start itself. To use it, run the model in the Jan desktop app with its API server \
+            "model '{model}' is only offered by '{local}', a local engine the Orbit CLI cannot \
+             start itself. To use it, run the model in the Orbit desktop app with its API server \
              enabled and point a provider at it:\n  \
              jan config set --provider jan --base-url http://localhost:1337/v1 --model {model}\n\
              Or pick a model from `jan cli models list`."
@@ -2573,7 +2573,7 @@ async fn run_agent_loop(
     // run rather than per project: the same session config serves a run with
     // them and one without.
     args.host_tools = host_tools;
-    // `--host-gate`: the host's own callback is the approval step, so Jan
+    // `--host-gate`: the host's own callback is the approval step, so Orbit
     // raises no `permission_request` for a host tool of any class.
     args.host_owns_gate = host_gate;
 
@@ -4787,7 +4787,7 @@ mod tests {
         let big = "0123456789abcdef\n".repeat(5 * 1024);
         assert!(big.len() > 64 * 1024);
         let mut history = vec![
-            serde_json::json!({ "role": "system", "content": "You are Jan." }),
+            serde_json::json!({ "role": "system", "content": "You are Orbit." }),
             crate::core::agent::compaction::summary_message("earlier: read a.txt"),
             serde_json::json!({
                 "role": "user",
@@ -4917,7 +4917,7 @@ mod tests {
             ),
         });
         let history = vec![
-            serde_json::json!({ "role": "system", "content": "You are Jan." }),
+            serde_json::json!({ "role": "system", "content": "You are Orbit." }),
             summary.clone(),
             serde_json::json!({ "role": "user", "content": "do it" }),
             serde_json::json!({ "role": "assistant", "content": "", "tool_calls": [call("c1", "write")] }),
@@ -4955,7 +4955,7 @@ mod tests {
             Some("## Progress\nwrote a.txt"),
         );
         let history = vec![
-            serde_json::json!({ "role": "system", "content": "You are Jan." }),
+            serde_json::json!({ "role": "system", "content": "You are Orbit." }),
             state.clone(),
             serde_json::json!({ "role": "assistant", "content": "", "tool_calls": [call("c1", "write")] }),
             serde_json::json!({ "role": "tool", "tool_call_id": "c1", "content": "wrote 1 line" }),

@@ -25,11 +25,11 @@ fi
 # Use jq to transform the content
 jq --arg channel "$CHANNEL" --arg updater "$UPDATER" '
     .name = "jan-\($channel)" |
-    .productName = "Jan-\($channel)" |
+    .productName = "Orbit-\($channel)" |
     .build.appId = "jan-\($channel).ai.app" |
-    .build.productName = "Jan-\($channel)" |
+    .build.productName = "Orbit-\($channel)" |
     .build.appId = "jan-\($channel).ai.app" |
-    .build.protocols[0].name = "Jan-\($channel)" |
+    .build.protocols[0].name = "Orbit-\($channel)" |
     .build.protocols[0].schemes = ["jan-\($channel)"] |
     .build.artifactName = "jan-\($channel)-${os}-${arch}-${version}.${ext}" |
     .build.publish[0].channel = $updater
@@ -49,7 +49,7 @@ if [ ! -f "$LAYOUT_FILE_PATH" ]; then
 fi
 
 # Perform the replacements
-sed -i -e "s#Jan#Jan-$CHANNEL#g" "$LAYOUT_FILE_PATH"
+sed -i -e "s#Orbit#Orbit-$CHANNEL#g" "$LAYOUT_FILE_PATH"
 
 # Notify completion
 echo "File has been updated: $LAYOUT_FILE_PATH"

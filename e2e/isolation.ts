@@ -10,7 +10,7 @@ import { join } from 'node:path'
  * Callers must create the directories these variables name -- nothing here does,
  * and on Windows one of them not existing is fatal (see below).
  *
- * On Linux every XDG base directory is pinned, not just the ones Jan is known to
+ * On Linux every XDG base directory is pinned, not just the ones Orbit is known to
  * read today. Each outranks its `$HOME`-relative default, so any single one
  * inherited from the outer environment silently defeats the HOME override -- and
  * "the ones that matter" is a list that rots as the app changes.
@@ -19,7 +19,7 @@ import { join } from 'node:path'
  * stakes are destructive rather than untidy. `dirs::config_dir()` feeds the
  * legacy-config migration in core/app/commands.rs, which runs on every fresh
  * profile and does `fs::copy` followed by `fs::remove_file`. With that variable
- * inherited, a run DELETES the developer's real ~/.config/Jan/settings.json.
+ * inherited, a run DELETES the developer's real ~/.config/Orbit/settings.json.
  * Confirmed against a decoy: the file did not survive one run.
  *
  * The temp directory is pinned on every platform, not just Linux.
@@ -34,7 +34,7 @@ import { join } from 'node:path'
  * is pre-emptive rather than a live bug. It stops being pre-emptive the moment
  * a spec creates a thread.
  *
- * On Windows the lever is `JAN_DATA_ROOT`, which is Jan's own rather than
+ * On Windows the lever is `JAN_DATA_ROOT`, which is Orbit's own rather than
  * something `dirs` provides: `dirs` asks the known-folder API for
  * FOLDERID_RoamingAppData and offers no override at all, so core/app/paths.rs
  * prefers the variable and falls back to `dirs`. It is honoured on every
@@ -79,13 +79,13 @@ import { join } from 'node:path'
  * the same question. Together they also take the WebView2 user-data folder with
  * them, which matters more than it looks: Tauri puts it at
  * `%LOCALAPPDATA%\<identifier>\EBWebView`, keyed on the bundle identifier
- * (`jan.ai.app`) and not on the executable name, so an unconfined test run and
- * an installed Jan share one browser profile.
+ * (`ai.luminouslabs.orbit`) and not on the executable name, so an unconfined test run and
+ * an installed Orbit share one browser profile.
  *
  * macOS gap: HOME does not redirect WKWebView localStorage. Native validation
  * by thinhlpg on PRs #9457/#9464 observed writes in the real account's
  * ~/Library/WebKit/<bundle id>/WebsiteData/Default/.../LocalStorage, shared
- * with installed Jan (jan.ai.app), not in the temporary profile. Both normal
+ * with installed Orbit (ai.luminouslabs.orbit), not in the temporary profile. Both normal
  * and migration launches can touch that state. Follow-up: isolate WebKit
  * storage (jan-internal#496; evaluate a distinct e2e bundle ID) and verify
  * that launches leave real-profile storage untouched. This is not fixed here.
@@ -117,7 +117,7 @@ import { join } from 'node:path'
  * update check (web-app/src/services/updater/tauri.ts) stores a nonce seed
  * through the plugin, which resolves BaseDirectory::AppData with Tauri's own
  * resolver -- `dirs::data_dir()`, not core/app/paths.rs -- so it lands in the
- * real `%APPDATA%\jan.ai.app\`. It is created only when absent and never
+ * real `%APPDATA%\ai.luminouslabs.orbit\`. It is created only when absent and never
  * overwrites an existing seed, so the worst case is planting a file the real app
  * would have written itself.
  *

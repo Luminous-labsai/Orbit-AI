@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { isPermissionString } from '@janhq/extension-api'
+import { isPermissionString } from '@orbit-ai/extension-api'
 
 const SRC = resolve(__dirname, '../..')
 const LOCALES_ROOT = resolve(__dirname, '..')

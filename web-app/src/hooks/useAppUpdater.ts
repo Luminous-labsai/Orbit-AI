@@ -1,6 +1,6 @@
 import { isDev } from '@/lib/utils'
 import { useState, useCallback, useEffect } from 'react'
-import { events, AppEvent } from '@janhq/core'
+import { events, AppEvent } from '@orbit-ai/core'
 import type { UpdateInfo } from '@/services/updater/types'
 import { getServiceHub } from '@/hooks/useServiceHub'
 import { relaunchAfterSave } from '@/lib/coworkSync'

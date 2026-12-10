@@ -1,4 +1,4 @@
-# Builds the Jan Agent CLI binary for Windows x86_64.
+# Builds the Orbit Agent CLI binary for Windows x86_64.
 # Produces a single stripped zip archive; no Tauri bundler, no frontend.
 name: cli-build-windows-x64
 on:

@@ -1,8 +1,8 @@
-name: Jan ADK Nightly
+name: Orbit ADK Nightly
 
 on:
   workflow_run:
-    workflows: ['Jan Agent CLI - Nightly Build']
+    workflows: ['Orbit Agent CLI - Nightly Build']
     types: [completed]
     branches: [main]
   workflow_dispatch:

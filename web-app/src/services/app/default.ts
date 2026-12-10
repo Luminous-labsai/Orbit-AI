@@ -23,12 +23,12 @@ export class DefaultAppService implements AppService {
     }
   }
 
-  async getJanDataFolder(): Promise<string | undefined> {
+  async getOrbitDataFolder(): Promise<string | undefined> {
     return undefined
   }
 
-  async relocateJanDataFolder(path: string): Promise<void> {
-    console.log('relocateJanDataFolder called with path:', path)
+  async relocateOrbitDataFolder(path: string): Promise<void> {
+    console.log('relocateOrbitDataFolder called with path:', path)
     // No-op - not implemented in default service
   }
 

@@ -23,7 +23,7 @@ use tauri_plugin_websearch::provider::{
 const FETCH_MAX_CHARS: usize = 40_000;
 
 /// Environment variables consulted for an optional Exa credential, in priority
-/// order. `JAN_EXA_API_KEY` is Jan's namespaced variable; `EXA_API_KEY` matches
+/// order. `JAN_EXA_API_KEY` is Orbit's namespaced variable; `EXA_API_KEY` matches
 /// Exa's own convention and the key already used by the legacy Exa MCP
 /// registration, so an existing configuration keeps working. When neither is
 /// set, the keyless hosted path is used automatically.

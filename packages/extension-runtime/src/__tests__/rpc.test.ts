@@ -4,7 +4,7 @@ import {
   ExtensionError,
   toDisposable,
   type Disposable,
-} from '@janhq/extension-api'
+} from '@orbit-ai/extension-api'
 import {
   CancellationTokenSource,
   DisposableTable,

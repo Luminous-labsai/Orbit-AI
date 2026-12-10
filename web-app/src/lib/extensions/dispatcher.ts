@@ -7,13 +7,13 @@ import {
   type JsonValue,
   type PermissionString,
   type ValidatedManifest,
-} from '@janhq/extension-api'
+} from '@orbit-ai/extension-api'
 import type {
   HostArgs,
   HostEvents,
   HostMethod,
   HostResult,
-} from '@janhq/extension-runtime'
+} from '@orbit-ai/extension-runtime'
 import type { CallOptions, HostApi } from './host-api'
 import { matchesNetwork } from './permissions'
 
@@ -181,7 +181,7 @@ export class PermissionDispatcher {
   private readonly grants = new Map<string, ReadonlySet<PermissionString>>()
 
   /**
-   * @param localApiPort The port of Jan's local API server right now, read
+   * @param localApiPort The port of Orbit's local API server right now, read
    *   per check so a changed setting applies at once. Nothing an extension
    *   is granted reaches it: it serves with the user's provider keys.
    */

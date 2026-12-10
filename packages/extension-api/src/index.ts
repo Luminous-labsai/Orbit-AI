@@ -1,5 +1,5 @@
 /**
- * The stable API for Jan desktop extensions. `./manifest` re-exports the
+ * The stable API for Orbit desktop extensions. `./manifest` re-exports the
  * manifest types and validator for tooling that only lints package.json.
  */
 export { API_VERSION } from './api-version.js'
@@ -30,7 +30,7 @@ export {
 export type * from './context.js'
 export type * from './contributions.js'
 export type {
-  JanManifest,
+  OrbitManifest,
   ManifestError,
   ProposalName,
   ValidatedManifest,

@@ -56,7 +56,7 @@ vi.mock('@tanstack/react-router', () => ({
   useNavigate: () => hoisted.navigateMock,
 }))
 
-vi.mock('@janhq/core', () => ({
+vi.mock('@orbit-ai/core', () => ({
   ServiceKeys: { Downloads: { id: 'downloads' } },
   DownloadEvent: {
     onFileDownloadUpdate: 'fdu',

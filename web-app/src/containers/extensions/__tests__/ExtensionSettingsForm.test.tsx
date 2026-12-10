@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { act, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import type { SettingContribution } from '@janhq/extension-api'
+import type { SettingContribution } from '@orbit-ai/extension-api'
 import type { ExtensionHost } from '@/lib/extensions/host'
 import { ExtensionSettingsForm } from '../ExtensionSettingsForm'
 import { createTestHost } from './harness'

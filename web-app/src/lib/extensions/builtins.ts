@@ -1,4 +1,4 @@
-import type { ExtensionModule, ValidatedManifest } from '@janhq/extension-api'
+import type { ExtensionModule, ValidatedManifest } from '@orbit-ai/extension-api'
 import * as assistant from '../../../../extensions/assistant-extension/package.json'
 import * as download from '../../../../extensions/download-extension/package.json'
 import * as llamacpp from '../../../../extensions/llamacpp-extension/package.json'
@@ -46,7 +46,7 @@ export const HOST_BUILTINS: BuiltinExtension[] = [
       version: assistant.version,
       jan: assistant.jan,
     }),
-    load: () => import('@janhq/assistant-extension'),
+    load: () => import('@orbit-ai/assistant-extension'),
   },
   {
     manifest: manifestOf({
@@ -54,7 +54,7 @@ export const HOST_BUILTINS: BuiltinExtension[] = [
       version: download.version,
       jan: download.jan,
     }),
-    load: () => import('@janhq/download-extension'),
+    load: () => import('@orbit-ai/download-extension'),
   },
   {
     manifest: manifestOf({
@@ -64,7 +64,7 @@ export const HOST_BUILTINS: BuiltinExtension[] = [
     }),
     // No dependsOn download: the engines look the Downloads service up per
     // download, so a failed download built-in must not take inference down.
-    load: () => import('@janhq/llamacpp-extension'),
+    load: () => import('@orbit-ai/llamacpp-extension'),
   },
   {
     manifest: manifestOf({
@@ -72,7 +72,7 @@ export const HOST_BUILTINS: BuiltinExtension[] = [
       version: vectorDb.version,
       jan: vectorDb.jan,
     }),
-    load: () => import('@janhq/vector-db-extension'),
+    load: () => import('@orbit-ai/vector-db-extension'),
   },
   {
     manifest: manifestOf({
@@ -82,18 +82,18 @@ export const HOST_BUILTINS: BuiltinExtension[] = [
       // builtins test checks this against validateManifest.
       jan: rag.jan as Omit<ValidatedManifest, 'name' | 'version'>,
     }),
-    load: () => import('@janhq/rag-extension'),
+    load: () => import('@orbit-ai/rag-extension'),
     dependsOn: ['jan.vector-db'],
   },
 ]
 
-// The MLX extension depends on @janhq/tauri-plugin-mlx-api, which only exists
+// The MLX extension depends on @orbit-ai/tauri-plugin-mlx-api, which only exists
 // on macOS. IS_MACOS is a build-time constant, so this import() is dead-code
 // eliminated on other platforms and never enters the bundle graph.
 if (IS_MACOS) {
   HOST_BUILTINS.push({
     manifest: manifestOf({ name: mlx.name, version: mlx.version, jan: mlx.jan }),
-    load: () => import('@janhq/mlx-extension'),
+    load: () => import('@orbit-ai/mlx-extension'),
   })
 }
 

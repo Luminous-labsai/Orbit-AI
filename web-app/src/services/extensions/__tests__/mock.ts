@@ -1,5 +1,5 @@
 import { vi } from 'vitest'
-import type { PermissionString } from '@janhq/extension-api'
+import type { PermissionString } from '@orbit-ai/extension-api'
 import { manifest } from '@/lib/extensions/__tests__/fixtures'
 import type {
   Catalog,

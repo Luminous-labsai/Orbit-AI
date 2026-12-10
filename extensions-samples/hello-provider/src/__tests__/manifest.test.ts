@@ -4,7 +4,7 @@ import {
   API_VERSION,
   isApiCompatible,
   validateManifest,
-} from '@janhq/extension-api'
+} from '@orbit-ai/extension-api'
 
 const pkg: unknown = JSON.parse(
   readFileSync(new URL('../../package.json', import.meta.url), 'utf8')

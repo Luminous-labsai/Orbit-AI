@@ -1,5 +1,5 @@
 /**
- * Guards the removal of the legacy extension system (janhq/jan-internal#479).
+ * Guards the removal of the legacy extension system (orbit-ai/jan-internal#479).
  *
  * Every built-in now runs on the ExtensionHost through `activate(ctx)`, so
  * the old base class, its manager and its type enum must not come back in

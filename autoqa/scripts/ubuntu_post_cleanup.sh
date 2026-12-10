@@ -5,23 +5,23 @@ IS_NIGHTLY="$1"
 
 echo "Cleaning up after tests..."
 
-# Kill any running Jan processes (both regular and nightly)
-pkill -f "Jan" || true
+# Kill any running Orbit processes (both regular and nightly)
+pkill -f "Orbit" || true
 pkill -f "jan" || true
-pkill -f "Jan-nightly" || true
+pkill -f "Orbit-nightly" || true
 pkill -f "jan-nightly" || true
 
-# Remove Jan data folders (both regular and nightly)
-rm -rf ~/.config/Jan
-rm -rf ~/.config/Jan-nightly
-rm -rf ~/.local/share/Jan
-rm -rf ~/.local/share/Jan-nightly
+# Remove Orbit data folders (both regular and nightly)
+rm -rf ~/.config/Orbit
+rm -rf ~/.config/Orbit-nightly
+rm -rf ~/.local/share/Orbit
+rm -rf ~/.local/share/Orbit-nightly
 rm -rf ~/.cache/jan
 rm -rf ~/.cache/jan-nightly
 rm -rf ~/.local/share/jan-nightly.ai.app
-rm -rf ~/.local/share/jan.ai.app
+rm -rf ~/.local/share/ai.luminouslabs.orbit
 
-# Try to uninstall Jan app
+# Try to uninstall Orbit app
 if [ "$IS_NIGHTLY" = "true" ]; then
     PACKAGE_NAME="jan-nightly"
 else

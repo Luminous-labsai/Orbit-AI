@@ -4,7 +4,7 @@ import {
   type CancellationToken,
   type Disposable,
   type Event as ApiEvent,
-} from '@janhq/extension-api'
+} from '@orbit-ai/extension-api'
 import { fromRpcError, toRpcError, type RpcError } from './errors.js'
 import { CancellationTokenSource } from './handles.js'
 import { parseWire, type ControlMessage, type Wire } from './protocol.js'

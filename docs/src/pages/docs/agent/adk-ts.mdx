@@ -1,20 +1,20 @@
 ---
 title: JavaScript Quickstart
-description: Install the preview ADK, connect a model, and stream your first Jan Agent response from Node.js.
-keywords: [Jan, Jan Agent, ADK, JavaScript, TypeScript, Node.js, quickstart]
+description: Install the preview ADK, connect a model, and stream your first Orbit Agent response from Node.js.
+keywords: [Orbit, Orbit Agent, ADK, JavaScript, TypeScript, Node.js, quickstart]
 ---
 
 import { Callout, Steps, Tabs } from 'nextra/components'
 
 # JavaScript Quickstart
 
-**Run a script that asks Jan a question and prints its answer as it arrives.**
+**Run a script that asks Orbit a question and prints its answer as it arrives.**
 
-You need **Node.js 20+** and access to a model provider. No Git checkout, Jan Desktop, Rust
+You need **Node.js 20+** and access to a model provider. No Git checkout, Orbit Desktop, Rust
 toolchain or TypeScript build step is needed.
 
 <Callout type="warning">
-The ADK is a preview and is not published to npm yet: `npm install @janhq/adk` does not work.
+The ADK is a preview and is not published to npm yet: `npm install @orbit-ai/adk` does not work.
 Install the nightly package below instead. The runtime is a separate, prebuilt download.
 </Callout>
 
@@ -66,7 +66,7 @@ Follow the installer's PATH instructions before continuing.
 jan cli agent rpc --help
 ```
 
-If you already have a current Jan runtime, skip its installation.
+If you already have a current Orbit runtime, skip its installation.
 
 ### Connect a model
 
@@ -77,16 +77,16 @@ jan login
 ```
 
 Or [configure your own provider](/docs/agent/quickstart#connect-a-provider). Both the CLI and ADK
-use Jan's provider configuration. If you have already configured Jan, skip this step.
+use Orbit's provider configuration. If you have already configured Orbit, skip this step.
 
 ### Save and run the script
 
 Save this complete example as `hello.mjs` in `jan-js-demo`:
 
 ```js filename="hello.mjs"
-import { JanRuntime } from '@janhq/adk'
+import { OrbitRuntime } from '@orbit-ai/adk'
 
-const runtime = await JanRuntime.start()
+const runtime = await OrbitRuntime.start()
 try {
   const session = await runtime.createSession({ ephemeral: true, builtins: false })
   const turn = await session.prompt('Explain what a mutex is in one sentence.')
@@ -114,7 +114,7 @@ The answer depends on your model. A successful run prints answer text followed b
 
 ## What just happened?
 
-- `start()` launched the Jan runtime and checked its protocol version.
+- `start()` launched the Orbit runtime and checked its protocol version.
 - `createSession()` created a conversation. `ephemeral: true` avoids saving it; `builtins: false`
   disables built-in and external tool sources, so this first example only answers a question.
 - `prompt()` started a turn. Each `token` event contains another piece of the answer.
@@ -129,9 +129,9 @@ TypeScript uses the same API; the installed package includes type declarations.
 
 | Problem | What to do |
 | --- | --- |
-| Cannot find `@janhq/adk` | Run the `npm install` command above in `jan-js-demo`, and keep `hello.mjs` there. |
+| Cannot find `@orbit-ai/adk` | Run the `npm install` command above in `jan-js-demo`, and keep `hello.mjs` there. |
 | The package download fails | No nightly is available right now. Use the [source install](/docs/agent/adk-nightly#source-install-fallback). |
-| Cannot start `jan` | Add it to PATH, or pass its absolute path as `JanRuntime.start({ bin: '/path/to/jan' })`. |
+| Cannot start `jan` | Add it to PATH, or pass its absolute path as `OrbitRuntime.start({ bin: '/path/to/jan' })`. |
 | Unknown `rpc` command or protocol mismatch | Run `jan update`, then retry startup. |
 | No model, authentication error, or provider error | Run `jan login` or fix the provider configuration. A model override must name a model that provider serves. |
 

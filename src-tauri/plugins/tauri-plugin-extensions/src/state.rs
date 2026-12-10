@@ -48,7 +48,7 @@ pub struct Stage {
 /// How the state is set up.
 #[derive(Debug, Clone)]
 pub struct Options {
-    /// This Jan's version, checked against `engines.jan`.
+    /// This Orbit's version, checked against `engines.jan`.
     pub app_version: String,
     /// Safe mode forced on for this run, whatever the registry says.
     pub safe_mode_forced: bool,
@@ -119,7 +119,7 @@ pub(crate) fn extension_client() -> Result<reqwest::Client> {
 
 impl ExtensionsState {
     /// Sets up the state over `root`: wipes `.staging` (a stage never
-    /// survives a restart), removes what a pre-runtime-extensions Jan left
+    /// survives a restart), removes what a pre-runtime-extensions Orbit left
     /// behind, and reads the registry once, so a corrupt file is moved aside
     /// and reported now rather than on first use.
     pub fn new(root: impl Into<PathBuf>, options: Options) -> Result<Self> {
@@ -161,7 +161,7 @@ impl ExtensionsState {
         &self.root
     }
 
-    /// Records the port Jan's local API server listens on, or `None` when it
+    /// Records the port Orbit's local API server listens on, or `None` when it
     /// stops. No extension request reaches it on a local host.
     pub fn set_local_api_port(&self, port: Option<u16>) {
         *lock(&self.local_api_port) = port;

@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import type { ThreadMessage } from '@janhq/core'
+import type { ThreadMessage } from '@orbit-ai/core'
 
 const service = vi.hoisted(() => ({
   createMessage: vi.fn(),

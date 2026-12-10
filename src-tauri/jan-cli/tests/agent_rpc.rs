@@ -1145,7 +1145,7 @@ fn project_provider(home: &Path, project: &Path, base_url: &str, api_key: &str) 
 }
 
 /// A host tool of the arm's shape under `name`, with no declared capability:
-/// opaque, so Jan's own gate prompts for it with a `permission_request`.
+/// opaque, so Orbit's own gate prompts for it with a `permission_request`.
 fn opaque_tool(name: &str) -> serde_json::Value {
     let mut tool = arm_tool();
     tool["name"] = serde_json::json!(name);
@@ -1382,7 +1382,7 @@ fn system_text(request: &serde_json::Value) -> Option<String> {
 
 /// A session with only host tools can still delegate. The parent is offered
 /// dispatch and the tools to list, steer and stop what it dispatched, and
-/// nothing else of Jan's; the child is held to the parent's host
+/// nothing else of Orbit's; the child is held to the parent's host
 /// tools -- no shell, files, web or skills -- even though the model names the
 /// tool by the bare name the host declared; and the child's call reaches the
 /// host attributed to the child.
@@ -1467,7 +1467,7 @@ fn a_host_only_session_delegates_to_a_child_held_to_its_host_tools() {
 
 /// A child a host-only session dispatches with no allowlist of its own is
 /// still held to the session's host tools: without the parent's allowlist it
-/// would inherit Jan's whole toolset, shell included.
+/// would inherit Orbit's whole toolset, shell included.
 #[test]
 fn a_child_dispatched_without_an_allowlist_inherits_the_host_only_set() {
     let scratch = scratch("host-delegate-inherit");
@@ -1506,7 +1506,7 @@ fn a_child_dispatched_without_an_allowlist_inherits_the_host_only_set() {
     let _ = std::fs::remove_dir_all(scratch);
 }
 
-/// `systemPrompt` is the whole system prompt, byte for byte: no Jan identity,
+/// `systemPrompt` is the whole system prompt, byte for byte: no Orbit identity,
 /// guides, environment, date or git state around it. A model switch and a fork
 /// keep it; a blank one is refused rather than read as "no prompt".
 #[test]
@@ -1549,13 +1549,13 @@ fn a_host_system_prompt_is_sent_verbatim_and_kept() {
         assert_eq!(systems.len(), 1, "{body}");
         assert_eq!(system_text(body).as_deref(), Some(prompt), "{body}");
         let wire = body.to_string();
-        for jan_text in ["Jan agent harness", "Today's date is", "# Working Directory"] {
+        for jan_text in ["Orbit agent harness", "Today's date is", "# Working Directory"] {
             assert!(!wire.contains(jan_text), "{jan_text:?} leaked into {body}");
         }
     }
     // Prefix stability on the host path, measured on the real requests: the
     // second turn's body extends the first byte for byte (same tools, same
-    // system message, same history), so a provider's prompt cache holds. Jan
+    // system message, same history), so a provider's prompt cache holds. Orbit
     // puts no per-turn tail on a host prompt, so nothing -- not even the date
     // -- can move bytes the host owns.
     let bytes = |body: &serde_json::Value, key: &str| serde_json::to_string(&body[key]).unwrap();
@@ -1701,8 +1701,8 @@ fn a_child_keeps_the_parents_tool_over_a_host_tool_of_the_same_name() {
 }
 
 /// A host-prompted session still leaves its answers for later recall -- only
-/// the recall block itself, which Jan would write into the host's prompt, is
-/// withheld. The later Jan-prompted session in the same project proves the
+/// the recall block itself, which Orbit would write into the host's prompt, is
+/// withheld. The later Orbit-prompted session in the same project proves the
 /// answer was indexed; the host-prompted turns prove nothing was recalled
 /// into them.
 #[test]
@@ -1727,7 +1727,7 @@ fn a_host_prompted_session_indexes_memory_but_is_never_sent_recall() {
     complete_turn(&mut rpc, 6, &second);
     assert_eq!(recalled(&seen), 0, "no host-prompted turn is sent recall");
     // The saved thread keeps the prompt it was written under, so reopening it
-    // (the TUI's `/resume`) does not fall back to Jan's.
+    // (the TUI's `/resume`) does not fall back to Orbit's.
     let thread = std::fs::read_to_string(
         store(&home, &project).join("threads").join(&first).join("thread.json"),
     )

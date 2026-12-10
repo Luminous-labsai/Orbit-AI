@@ -19,7 +19,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { promisify } from 'node:util'
 
-import { JanRuntime, JanRuntimeError, PROTOCOL_VERSION } from '../src/index.js'
+import { OrbitRuntime, OrbitRuntimeError, PROTOCOL_VERSION } from '../src/index.js'
 
 const run = promisify(execFile)
 const bin = process.env.JAN_BIN
@@ -195,7 +195,7 @@ class Scratch {
   }
 
   start(options = {}) {
-    return JanRuntime.start({ bin, env: this.env, ...options })
+    return OrbitRuntime.start({ bin, env: this.env, ...options })
   }
 
   async cleanup() {
@@ -244,8 +244,8 @@ test('a runtime handshakes and reports its caps', { skip: missingRuntime }, asyn
 
 test('a runtime that is not there fails before any work starts', { skip: missingRuntime }, async (t) => {
   await assert.rejects(
-    JanRuntime.start({ bin: join(tmpdir(), 'jan-does-not-exist'), env: process.env }),
-    (error) => error instanceof JanRuntimeError,
+    OrbitRuntime.start({ bin: join(tmpdir(), 'jan-does-not-exist'), env: process.env }),
+    (error) => error instanceof OrbitRuntimeError,
   )
 })
 
@@ -602,7 +602,7 @@ test('closing the runtime settles an open turn instead of hanging', { skip: miss
   // Closing stdin is the runtime's own shutdown signal, and a turn that was
   // running is closed on the channel before the process exits.
   assert.equal(code, 0)
-  await assert.rejects(turn.result(), (error) => error instanceof JanRuntimeError)
+  await assert.rejects(turn.result(), (error) => error instanceof OrbitRuntimeError)
 })
 
 test('a turn nobody drains stays bounded, and still reports its outcome', { skip: missingRuntime }, async (t) => {
@@ -695,7 +695,7 @@ test('a request with no runtime behind it is refused, not hung', { skip: missing
   )
   await assert.rejects(
     runtime.request('turn/start', { sessionId: 'not-a-session', input: 'hi' }),
-    (error) => error.name === 'JanRpcError',
+    (error) => error.name === 'OrbitRpcError',
   )
 })
 
@@ -788,7 +788,7 @@ test('structured prompt inputs reach the model as content parts', { skip: missin
   assert.match(JSON.stringify(lastUser(provider.bodies[2]).content), /record form/)
 
   // A refusal from the runtime stays an answer the caller can read.
-  await assert.rejects(session.prompt([{ type: 'audio', data: 'x' }]), (error) => error.name === 'JanRpcError')
+  await assert.rejects(session.prompt([{ type: 'audio', data: 'x' }]), (error) => error.name === 'OrbitRpcError')
 })
 
 const echoTool = (calls, label) => ({
@@ -867,7 +867,7 @@ test('resuming an open session does not orphan its turn when the runtime closes'
   await runtime.resumeSession(original.id)
 
   await runtime.close()
-  await assert.rejects(within(turn.result()), (error) => error instanceof JanRuntimeError)
+  await assert.rejects(within(turn.result()), (error) => error instanceof OrbitRuntimeError)
 })
 
 test('a resumed session keeps the handlers of its host tools', { skip: missingRuntime }, async (t) => {
@@ -894,9 +894,9 @@ test('a resumed session keeps the handlers of its host tools', { skip: missingRu
 // that names the listener's. This runs in its own Node process because the bug
 // it pins is the process exiting.
 const LISTENER_SCRIPT = `
-import { JanRuntime, JanRuntimeError } from ${JSON.stringify(new URL('../src/index.js', import.meta.url).href)}
+import { OrbitRuntime, OrbitRuntimeError } from ${JSON.stringify(new URL('../src/index.js', import.meta.url).href)}
 const mode = process.argv[1]
-const runtime = await JanRuntime.start({ bin: process.env.JAN_BIN })
+const runtime = await OrbitRuntime.start({ bin: process.env.JAN_BIN })
 const session = await runtime.createSession({ cwd: process.env.PROJECT, model: 'stub-model', ephemeral: true })
 // Anything can be thrown, and reading it can throw: \`-null\` modes throw an
 // object with no prototype, \`-getter\` modes an Error whose \`message\` getter
@@ -919,7 +919,7 @@ await new Promise((resolve) => setTimeout(resolve, 300))
 let alive = true
 try { process.kill(runtime.pid, 0) } catch { alive = false }
 console.log(JSON.stringify({
-  runtimeError: outcome instanceof JanRuntimeError,
+  runtimeError: outcome instanceof OrbitRuntimeError,
   message: outcome?.message,
   cause: (() => {
     const cause = outcome?.cause
@@ -1027,7 +1027,7 @@ test('a turn started as the runtime fails is failed, not left pending', { skip: 
   }
 
   const turn = await session.prompt('hi')
-  await assert.rejects(within(turn.result()), (error) => error instanceof JanRuntimeError && /QA_FAILS_FIRST/.test(error.message))
+  await assert.rejects(within(turn.result()), (error) => error instanceof OrbitRuntimeError && /QA_FAILS_FIRST/.test(error.message))
 })
 
 test('a terminal record already received wins over a runtime failure', { skip: missingRuntime }, async (t) => {

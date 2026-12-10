@@ -30,7 +30,7 @@ const { startDiagnostics, cancelDiagnostics, onDiagnosticsEvent, emit } =
     }
   })
 
-vi.mock('@janhq/tauri-plugin-llamacpp-api', () => ({
+vi.mock('@orbit-ai/tauri-plugin-llamacpp-api', () => ({
   startDiagnostics,
   cancelDiagnostics,
   onDiagnosticsEvent,

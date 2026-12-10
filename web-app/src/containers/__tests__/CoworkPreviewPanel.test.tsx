@@ -15,7 +15,7 @@ const convertFileSrc = vi.fn((p: string, protocol?: string) =>
 const previewRegisterRoot = vi.fn(async () => {})
 const previewUnregisterRoot = vi.fn(async () => {})
 const openArtifact = vi.fn(async () => {})
-vi.mock('@janhq/tauri-plugin-agent-tools-api', () => ({
+vi.mock('@orbit-ai/tauri-plugin-agent-tools-api', () => ({
   previewRegisterRoot: (...a: unknown[]) => previewRegisterRoot(...a),
   previewUnregisterRoot: (...a: unknown[]) => previewUnregisterRoot(...a),
   openArtifact: (...a: unknown[]) => openArtifact(...a),
@@ -23,7 +23,7 @@ vi.mock('@janhq/tauri-plugin-agent-tools-api', () => ({
 const openPath = vi.fn()
 const revealItemInDir = vi.fn()
 const hub = {
-  app: () => ({ getJanDataFolder: async () => '/data' }),
+  app: () => ({ getOrbitDataFolder: async () => '/data' }),
   core: () => ({ convertFileSrc }),
   opener: () => ({ openPath, revealItemInDir }),
 }

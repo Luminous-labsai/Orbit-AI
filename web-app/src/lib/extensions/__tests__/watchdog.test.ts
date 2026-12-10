@@ -3,16 +3,16 @@
 // it started. Busy workers are modelled by a fake WorkerLike that never
 // pongs: a real busy loop would block the test runner too.
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { ValidatedManifest } from '@janhq/extension-api'
-import type { WorkerLike } from '@janhq/extension-runtime'
+import type { ValidatedManifest } from '@orbit-ai/extension-api'
+import type { WorkerLike } from '@orbit-ai/extension-runtime'
 import {
   runInSandbox,
   type SandboxWorker,
-} from '@janhq/extension-runtime/testing'
+} from '@orbit-ai/extension-runtime/testing'
 import type {
   InstalledExtension,
   ListResult,
-} from '@janhq/tauri-plugin-extensions-api'
+} from '@orbit-ai/tauri-plugin-extensions-api'
 import { ExtensionHost } from '../host'
 import type { InstalledRegistry } from '../installed-loader'
 import { MESSAGE_BURST } from '../worker-runtime'
@@ -144,7 +144,7 @@ function fakeWorker() {
   return { worker, state }
 }
 
-const BUNDLE = 'var JanExtension = { activate: function () {} };'
+const BUNDLE = 'var OrbitExtension = { activate: function () {} };'
 
 function newHost(
   createWorker: (source: string, name: string) => WorkerLike,
@@ -210,7 +210,7 @@ describe('the host watchdog', () => {
     })
     const hosted = await flooding.spawnWorkerExtension({
       manifest: manifest('acme.flood'),
-      bundle: `var JanExtension = { activate: function () {
+      bundle: `var OrbitExtension = { activate: function () {
         setTimeout(function () {
           for (var i = 0; i < ${MESSAGE_BURST * 4}; i++)
             self.postMessage({ v: 1, t: 'req', id: i + 1, method: 'log', args: ['info', 'x'] });
@@ -244,7 +244,7 @@ describe('the host watchdog', () => {
     expect(notify).toHaveBeenCalledWith({
       extensionName: 'Crashy',
       level: 'error',
-      message: expect.stringMatching(/until Jan restarts/),
+      message: expect.stringMatching(/until Orbit restarts/),
     })
     // Refused for the rest of the session, without a worker.
     const created = current

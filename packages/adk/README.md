@@ -1,6 +1,6 @@
-# @janhq/adk
+# @orbit-ai/adk
 
-JavaScript and TypeScript client for the Jan agent runtime: sessions, streamed
+JavaScript and TypeScript client for the Orbit agent runtime: sessions, streamed
 turns, and the host tools your own process runs. It speaks the JSON-RPC channel
 of `jan cli agent rpc`, so an embedding application gets one long-lived runtime
 process serving many addressable sessions.
@@ -28,15 +28,15 @@ and the source-install fallback.
 
 The runtime binary is separate, and there are three ways to have one: on `PATH`,
 named by `process.env.JAN_BIN` (the `bin` option overrides both), or installed by
-this package from the channel Jan publishes. That channel is a manifest naming,
+this package from the channel Orbit publishes. That channel is a manifest naming,
 per platform, the artifact and its SHA-256, so an install is reproducible rather
 than whatever the URL serves today:
 
 ```js
-import { JanRuntime, installRuntime } from '@janhq/adk'
+import { OrbitRuntime, installRuntime } from '@orbit-ai/adk'
 
 const runtime = await installRuntime()            // downloaded once, then cached
-const jan = await JanRuntime.start({ bin: runtime.bin })
+const jan = await OrbitRuntime.start({ bin: runtime.bin })
 ```
 
 `installRuntime()` maps this platform to its artifact (`darwin-universal`,
@@ -56,7 +56,7 @@ are using it. Relative cache roots are resolved to absolute paths.
 access; otherwise both are checked against the manifest. A mismatch is an error
 rather than a substitution. `manifestUrl` names another channel;
 the default is the nightly one. The macOS artifact is notarized, and getting a
-runtime this way needs no Rust toolchain and no Jan Desktop.
+runtime this way needs no Rust toolchain and no Orbit Desktop.
 
 ```js
 const pinned = await installRuntime({ version: '0.8.4-50' })   // must be what the manifest publishes
@@ -70,14 +70,14 @@ The nightly channel also publishes a shell installer, which is what the
 curl -fsSL https://delta.jan.ai/jan-cli/install-jan-agent.sh | bash
 ```
 
-To build your own instead, `make agent` in the Jan repository.
+To build your own instead, `make agent` in the Orbit repository.
 
 ## Quickstart
 
 ```js
-import { JanRuntime } from '@janhq/adk'
+import { OrbitRuntime } from '@orbit-ai/adk'
 
-const runtime = await JanRuntime.start()
+const runtime = await OrbitRuntime.start()
 const session = await runtime.createSession({ model: 'gpt-4o-mini', ephemeral: true })
 
 const turn = await session.prompt('Summarise this table in one line.')
@@ -188,7 +188,7 @@ for, in either mode.
 
 With `builtins: false`, `subagents: true` still lets the model delegate: each
 subagent is held to these host tools, and its calls arrive here with its
-`run_id`. `systemPrompt` replaces Jan's whole system prompt with yours.
+`run_id`. `systemPrompt` replaces Orbit's whole system prompt with yours.
 
 ## Process ownership
 
@@ -204,8 +204,8 @@ await runtime.close({ force: true }) // skip the grace period and kill
 `runtime.limits` is what the handshake advertised - `max_images`,
 `max_image_bytes`, `max_message_image_bytes` and the accepted `mime_types` - so
 a client that sends an image can check it before sending rather than discover
-the cap by being rejected. `JanRpcError` is an answer (`code`, `retryable`), and
-`JanRuntimeError` is the channel (spawn failure, protocol mismatch, exit), with
+the cap by being rejected. `OrbitRpcError` is an answer (`code`, `retryable`), and
+`OrbitRuntimeError` is the channel (spawn failure, protocol mismatch, exit), with
 the runtime's own stderr attached.
 
 A session's host tools follow it. `fork()` answers for the source's tools with
@@ -217,7 +217,7 @@ same id. A host tool's name is trimmed, as the runtime trims it.
 Listeners registered with `session.on(...)` and `runtime.on(...)` run on the
 client's reader. One that throws, or returns a promise that rejects, does not
 crash your application: it fails the runtime. Every open turn and call settles
-with a `JanRuntimeError` (its `cause` is what the listener raised) and the
+with a `OrbitRuntimeError` (its `cause` is what the listener raised) and the
 process is stopped, so a listener that was answering permission requests cannot
 leave a turn parked behind it.
 
@@ -228,8 +228,8 @@ generated from `protocol/rpc-schema.json` - request params, the event union, and
 the method and event-tag literals:
 
 ```bash
-yarn workspace @janhq/adk generate        # rewrite the generated files
-yarn workspace @janhq/adk check-types     # regenerate, diff, type-check
+yarn workspace @orbit-ai/adk generate        # rewrite the generated files
+yarn workspace @orbit-ai/adk check-types     # regenerate, diff, type-check
 ```
 
 The artifact covers request params and events, not responses; `RpcResponses` in
@@ -241,7 +241,7 @@ The suite drives a real runtime against a stub provider on loopback - no
 credentials, no network:
 
 ```bash
-JAN_BIN=/path/to/jan yarn workspace @janhq/adk test
+JAN_BIN=/path/to/jan yarn workspace @orbit-ai/adk test
 ```
 
 It is skipped, not failed, when `JAN_BIN` is unset.

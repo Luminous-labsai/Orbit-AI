@@ -1,5 +1,5 @@
 {
-  "name": "@janhq/rag-extension",
+  "name": "@orbit-ai/rag-extension",
   "productName": "RAG Tools",
   "version": "0.1.0",
   "description": "Registers RAG tools and orchestrates retrieval across parser, embeddings, and vector DB",
@@ -8,7 +8,7 @@
     "id": "jan.rag",
     "displayName": "RAG Tools",
     "description": "Registers RAG tools and orchestrates retrieval across parser, embeddings, and vector DB",
-    "publisher": "Jan",
+    "publisher": "Orbit",
     "apiVersion": "^1.0.0",
     "main": "dist/index.js",
     "permissions": [],
@@ -148,7 +148,7 @@
       ]
     }
   },
-  "author": "Jan <service@jan.ai>",
+  "author": "Orbit <service@jan.ai>",
   "license": "Apache-2.0",
   "scripts": {
     "build": "rolldown -c rolldown.config.mjs",
@@ -163,9 +163,9 @@
     "vitest": "3.2.7"
   },
   "dependencies": {
-    "@janhq/core": "workspace:*",
-    "@janhq/tauri-plugin-rag-api": "link:../../src-tauri/plugins/tauri-plugin-rag",
-    "@janhq/tauri-plugin-vector-db-api": "link:../../src-tauri/plugins/tauri-plugin-vector-db"
+    "@orbit-ai/core": "workspace:*",
+    "@orbit-ai/tauri-plugin-rag-api": "link:../../src-tauri/plugins/tauri-plugin-rag",
+    "@orbit-ai/tauri-plugin-vector-db-api": "link:../../src-tauri/plugins/tauri-plugin-vector-db"
   },
   "files": [
     "dist/*",

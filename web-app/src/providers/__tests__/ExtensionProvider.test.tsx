@@ -28,7 +28,7 @@ vi.mock('@/i18n/react-i18next-compat', () => ({
   i18n: { t: (k: string) => k },
   useTranslation: () => ({
     t: (k: string) => {
-      if (k === 'settingUpJan') return 'Booting up Jan…'
+      if (k === 'settingUpOrbit') return 'Booting up Orbit…'
       if (k === 'registeringExtensions') return 'Registering extensions…'
       return k
     },
@@ -52,7 +52,7 @@ vi.mock('@/lib/modelValidationBridge', () => ({
 
 vi.mock('@/lib/service', () => ({ APIs: {} }))
 vi.mock('@/services/events/EventEmitter', () => ({ EventEmitter: class {} }))
-vi.mock('@janhq/core', () => ({
+vi.mock('@orbit-ai/core', () => ({
   EngineManager: class {},
   ModelManager: class {},
   appSettings: {

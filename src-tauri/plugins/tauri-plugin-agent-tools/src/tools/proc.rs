@@ -197,14 +197,14 @@ const POWERSHELL_CORE_ASSEMBLIES: &str = "'Microsoft.PowerShell.Commands.Managem
 ///   the path; relative paths, `Get-ChildItem` and, on 5.1, every external
 ///   program then fail. The session first moves to the process's working
 ///   directory by its real path. Only if that is refused does it fall back to
-///   a `JanWs:` drive, which needs no parent access, so the drive is never
+///   a `OrbitWs:` drive, which needs no parent access, so the drive is never
 ///   used where a real path works. The drive is rooted at the workspace's
 ///   parent, not the workspace: a drive root's `..` is the root itself, so
 ///   rooted at the workspace `..\x` silently wrote into the workspace and
 ///   reported success. From the parent, `..` names the real parent and the
 ///   container's write there is refused. Only a workspace that is itself a
 ///   drive root, with no parent, gets the drive at the workspace. Under the
-///   drive, `$PWD` and `Resolve-Path` read `JanWs:\...`, which a native program cannot open;
+///   drive, `$PWD` and `Resolve-Path` read `OrbitWs:\...`, which a native program cannot open;
 ///   [`ShellKind::syntax_note`] tells the model to pass `Convert-Path` output
 ///   instead, which is the real path.
 ///
@@ -218,17 +218,17 @@ pub fn powershell_script(command: &str) -> String {
          elseif (-not (Get-Command Write-Output -ErrorAction SilentlyContinue)) {{ foreach ($dll in {POWERSHELL_CORE_ASSEMBLIES}) {{ try {{ Import-Module -Assembly ([System.Reflection.Assembly]::LoadFrom([System.IO.Path]::Combine($PSHOME, $dll))) -ErrorAction Stop }} catch {{ [Console]::Error.WriteLine('jan: could not load ' + $dll + ': ' + $_.Exception.Message) }} }} }}\n\
          try {{ [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false) }} catch {{}}\n\
          $OutputEncoding = [System.Text.UTF8Encoding]::new($false)\n\
-         $JanWs = [Environment]::CurrentDirectory\n\
-         try {{ Set-Location -LiteralPath $JanWs -ErrorAction Stop }} catch {{ try {{ $JanUp = [System.IO.Path]::GetDirectoryName($JanWs); if (-not $JanUp) {{ throw 'drive root' }}; $null = New-PSDrive -Name JanWs -PSProvider FileSystem -Root $JanUp -Scope Global -ErrorAction Stop; Set-Location -LiteralPath ('JanWs:\\' + [System.IO.Path]::GetFileName($JanWs)) -ErrorAction Stop }} catch {{ try {{ Remove-PSDrive -Name JanWs -Scope Global -ErrorAction SilentlyContinue; $null = New-PSDrive -Name JanWs -PSProvider FileSystem -Root $JanWs -Scope Global -ErrorAction Stop; Set-Location JanWs:\\ }} catch {{}} }} }}\n\
+         $OrbitWs = [Environment]::CurrentDirectory\n\
+         try {{ Set-Location -LiteralPath $OrbitWs -ErrorAction Stop }} catch {{ try {{ $OrbitUp = [System.IO.Path]::GetDirectoryName($OrbitWs); if (-not $OrbitUp) {{ throw 'drive root' }}; $null = New-PSDrive -Name OrbitWs -PSProvider FileSystem -Root $OrbitUp -Scope Global -ErrorAction Stop; Set-Location -LiteralPath ('OrbitWs:\\' + [System.IO.Path]::GetFileName($OrbitWs)) -ErrorAction Stop }} catch {{ try {{ Remove-PSDrive -Name OrbitWs -Scope Global -ErrorAction SilentlyContinue; $null = New-PSDrive -Name OrbitWs -PSProvider FileSystem -Root $OrbitWs -Scope Global -ErrorAction Stop; Set-Location OrbitWs:\\ }} catch {{}} }} }}\n\
          $global:LASTEXITCODE = $null\n\
-         $JanExit = $null\n\
+         $OrbitExit = $null\n\
          function jan_cmd {{\n\
          {command}\n\
-         $script:JanExit = if ($?) {{ 0 }} elseif ($LASTEXITCODE) {{ $LASTEXITCODE }} else {{ 1 }}\n\
+         $script:OrbitExit = if ($?) {{ 0 }} elseif ($LASTEXITCODE) {{ $LASTEXITCODE }} else {{ 1 }}\n\
          }}\n\
          jan_cmd\n\
-         if ($null -eq $JanExit) {{ $JanExit = if ($LASTEXITCODE) {{ $LASTEXITCODE }} else {{ 0 }} }}\n\
-         $host.SetShouldExit($JanExit)\n"
+         if ($null -eq $OrbitExit) {{ $OrbitExit = if ($LASTEXITCODE) {{ $LASTEXITCODE }} else {{ 0 }} }}\n\
+         $host.SetShouldExit($OrbitExit)\n"
     )
 }
 
@@ -552,7 +552,7 @@ impl SandboxEnv {
 /// per-file cap enforced with `SIGXFSZ`, so exceeding it kills the writer rather
 /// than returning an error most tools report clearly. Linux `NPROC` is omitted
 /// because the kernel counts it across the entire real UID, so unrelated host
-/// processes can exhaust a limit mounted on one Jan shell. Per-run process-tree
+/// processes can exhaust a limit mounted on one Orbit shell. Per-run process-tree
 /// isolation requires a cgroup `pids.max`; until then the child inherits the
 /// launcher's process limit.
 #[cfg(unix)]
@@ -896,15 +896,15 @@ fn set_process_group(cmd: &mut Command) {
 /// (pgid == pid, which [`kill_tree`] relies on) **and** has no controlling
 /// terminal.
 ///
-/// A new process group alone (`process_group(0)`) is not enough when Jan runs
-/// in a terminal: the child stays in Jan's session, so anything it starts can
+/// A new process group alone (`process_group(0)`) is not enough when Orbit runs
+/// in a terminal: the child stays in Orbit's session, so anything it starts can
 /// open `/dev/tty` and make itself the terminal's foreground group with
 /// `tcsetpgrp` (a job-control program blocking SIGTTOU does exactly that).
 /// Once it exits, the foreground points at a dead group and the TUI's next
-/// read of the terminal stops Jan with SIGTTIN -- the shell then reports
+/// read of the terminal stops Orbit with SIGTTIN -- the shell then reports
 /// `suspended (tty input)` and the session looks dead. Without a controlling
 /// terminal, opening `/dev/tty` fails (ENXIO) and `tcsetpgrp` has no terminal
-/// to act on, so a child can never make itself the foreground group of Jan's
+/// to act on, so a child can never make itself the foreground group of Orbit's
 /// terminal; a tool that prompts on `/dev/tty` fails fast instead of stopping
 /// or hanging.
 ///
@@ -923,7 +923,7 @@ pub fn detach_std_from_terminal(cmd: &mut std::process::Command) {
     // # Safety: runs in the forked child before exec; `setsid` is
     // async-signal-safe. It can only fail if the child already leads a process
     // group, which a freshly forked child never does; failing the spawn then is
-    // better than silently sharing Jan's terminal.
+    // better than silently sharing Orbit's terminal.
     unsafe {
         cmd.pre_exec(|| {
             if nix::libc::setsid() == -1 {
@@ -1390,11 +1390,11 @@ mod shell_kind_tests {
             "pwsh 7 loads its cmdlet assemblies only when its modules did not autoload"
         );
         assert!(setup.contains("OutputEncoding"));
-        assert!(setup.contains("Set-Location -LiteralPath $JanWs"), "real path first");
-        assert!(setup.contains("Set-Location JanWs:\\"), "the drive only as the fallback");
+        assert!(setup.contains("Set-Location -LiteralPath $OrbitWs"), "real path first");
+        assert!(setup.contains("Set-Location OrbitWs:\\"), "the drive only as the fallback");
         assert!(setup.contains("function jan_cmd {"), "runs inside the function");
         assert!(rest.contains("elseif ($LASTEXITCODE) { $LASTEXITCODE }"), "real code after it");
-        assert!(rest.contains("$host.SetShouldExit($JanExit)"), "exit without dropping output");
+        assert!(rest.contains("$host.SetShouldExit($OrbitExit)"), "exit without dropping output");
     }
 
     /// Only PowerShell's drive complaint, as the whole first line, is dropped:
@@ -1503,7 +1503,7 @@ mod shell_kind_tests {
         // The location is a real path, not the fallback drive.
         let (_, stdout, _) = run("$PWD.Provider.Name; $PWD.Path").await;
         assert!(stdout.starts_with("FileSystem"), "{stdout}");
-        assert!(!stdout.contains("JanWs:"), "{stdout}");
+        assert!(!stdout.contains("OrbitWs:"), "{stdout}");
 
         // Relative paths resolve in the working directory it was started in.
         let (code, stdout, _) = run("(Convert-Path .).TrimEnd('/', '\\')").await;
@@ -1617,8 +1617,8 @@ mod tests {
     }
 
     /// The child leads its own session and process group: `kill_tree` still
-    /// reaches the whole tree, and it is outside Jan's session, so it cannot
-    /// take Jan's terminal.
+    /// reaches the whole tree, and it is outside Orbit's session, so it cannot
+    /// take Orbit's terminal.
     #[tokio::test]
     async fn spawned_child_leads_its_own_session() {
         use nix::unistd::{getpgid, getsid, Pid};
@@ -1637,7 +1637,7 @@ mod tests {
 
     /// The SIGTTIN stop behind a "dead" TUI session: a tool child that could
     /// open `/dev/tty` could also make itself the terminal's foreground group
-    /// and leave Jan reading from the background. Without a controlling
+    /// and leave Orbit reading from the background. Without a controlling
     /// terminal the open fails. Only meaningful when the test runner itself
     /// has a terminal (run it under a pty to see the old `process_group(0)`
     /// spawn print "opened"); without one it passes either way, and
@@ -1855,9 +1855,9 @@ mod tests {
     #[cfg(target_os = "linux")]
     #[tokio::test]
     async fn confine_limits_preserves_the_launcher_process_limit() {
-        // NPROC counts every process owned by the real UID. Jan must inherit the
+        // NPROC counts every process owned by the real UID. Orbit must inherit the
         // launcher's value so unrelated workstation activity cannot starve one
-        // agent-tool shell at an arbitrary Jan-specific threshold.
+        // agent-tool shell at an arbitrary Orbit-specific threshold.
         let mut launcher = nix::libc::rlimit {
             rlim_cur: 0,
             rlim_max: 0,

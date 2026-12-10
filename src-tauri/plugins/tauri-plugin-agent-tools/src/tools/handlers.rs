@@ -531,7 +531,7 @@ fn skill_write(args: &serde_json::Value, ctx: &ToolContext<'_>) -> String {
 }
 
 /// The `memory` tool delegates every op to `crate::memory`, so the built-in
-/// and the management commands share one implementation. A `budget` (Jan's
+/// and the management commands share one implementation. A `budget` (Orbit's
 /// tidy subagent) caps the mutations: each write, edit, delete and move takes
 /// one change before it runs and gives it back if it changed nothing. In
 /// `plan_mode` only `view` and `search` run: plan mode is read-only, and the
@@ -1407,7 +1407,7 @@ const CWD_MARKER: &[u8] = b"\x1eJAN_CWD ";
 /// refuses to hold a directory [`unholdable_shell_cwd`] names a reason for;
 /// the next call's `cd -P` plus `pwd -P` check refuses to run anywhere that
 /// is not its own physical path; and the gate hard-denies an escalated call
-/// from a held directory in the Jan home or above it
+/// from a held directory in the Orbit home or above it
 /// (`DenyReason::HiddenShellCwd`). At worst the model picks where its own
 /// next call starts, which a `cd` already lets it do.
 ///
@@ -1541,7 +1541,7 @@ fn unsafe_in_a_note(c: char) -> bool {
 ///   ran under): an escalated call starting there would enter the host's
 ///   same-named directory, a different one, and a confined call needs no help
 ///   to make a fresh one. See [`jail::sandbox_private`].
-/// - The Jan home outside the project and the attached read roots the confined
+/// - The Orbit home outside the project and the attached read roots the confined
 ///   shell may name: the gate would refuse every later command naming a path
 ///   relative to it, and the sandbox masks it anyway.
 fn unholdable_shell_cwd(
@@ -1560,7 +1560,7 @@ fn unholdable_shell_cwd(
     let root = ctx.project_root;
     (sandbox::in_hidden_root_from(root, root, hidden, &raw)
         && !sandbox::shell_reads_attached_from(root, root, ctx.read_roots, ctx.write_roots, &raw))
-    .then_some("is in the Jan home, which the shell may not work in")
+    .then_some("is in the Orbit home, which the shell may not work in")
 }
 
 /// Why an escalated command may not start in the held shell directory, with
@@ -1570,7 +1570,7 @@ fn unholdable_shell_cwd(
 /// held path can have been swapped for a link since the shell landed there
 /// (`rmdir sub && ln -s ../.jan sub` from beside it).
 ///
-/// This check covers the swap alone. A held directory in the Jan home or
+/// This check covers the swap alone. A held directory in the Orbit home or
 /// above it was already refused by the gate (`DenyReason::HiddenShellCwd`);
 /// a swap made after this check, while the prompt is up for one, is refused
 /// by the wrapper once it has moved (see [`posix_cwd_script`]), the one check
@@ -2304,7 +2304,7 @@ pub async fn render_html_png(
         c
     };
     // Chrome gets no stdin and no controlling terminal: left alone it would sit
-    // in Jan's foreground process group holding the TUI's terminal.
+    // in Orbit's foreground process group holding the TUI's terminal.
     #[cfg(unix)]
     proc::detach_from_terminal(&mut launcher);
     let mut child = match launcher
@@ -2718,7 +2718,7 @@ mod tests {
         let dir =
             std::env::temp_dir().join(format!("jan_handlers_test_{}_{}", std::process::id(), n));
         std::fs::create_dir_all(&dir).expect("create test root");
-        // The root's store lives in the Jan home, outside the root a test
+        // The root's store lives in the Orbit home, outside the root a test
         // removes, and a reused pid reuses the root: start it empty.
         let _ = std::fs::remove_dir_all(crate::workspace::project_store(&dir));
         dir
@@ -4156,7 +4156,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&root);
     }
 
-    /// With `$HOME` as the project, a walk of `.` would otherwise read the Jan
+    /// With `$HOME` as the project, a walk of `.` would otherwise read the Orbit
     /// home: the gate only sees the `.` argument, so the walks skip it too.
     #[tokio::test]
     async fn walks_skip_the_jan_home_inside_the_project() {
@@ -4756,7 +4756,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&scratch);
     }
 
-    /// A directory in the Jan home is not held unless an attached read root
+    /// A directory in the Orbit home is not held unless an attached read root
     /// covers it (a parent viewing a child's worktree) or it is the project
     /// itself (a worktree under the home): the gate would refuse every command
     /// that names a relative path from there.
@@ -4781,7 +4781,7 @@ mod tests {
         let cd = |dir: &Path| format!("cd {}", shell_quote(&dir.to_string_lossy()));
         for dir in [&other, &jan, &jan.join("worktrees/proj")] {
             let out = run_in(&ctx, &cd(dir)).await;
-            assert!(out.contains("Jan home"), "{out}");
+            assert!(out.contains("Orbit home"), "{out}");
             assert!(out.contains("back in the project root"), "{out}");
             assert_eq!(*cwd.lock().unwrap(), None, "{}", dir.display());
         }
@@ -4790,7 +4790,7 @@ mod tests {
         assert_eq!(*cwd.lock().unwrap(), Some(roots[0].clone()));
         // From the child's worktree, `dirname "$PWD"` lands in the home.
         let out = run_in(&ctx, "cd \"$(dirname \"$PWD\")\"").await;
-        assert!(out.contains("Jan home"), "{out}");
+        assert!(out.contains("Orbit home"), "{out}");
         assert_eq!(*cwd.lock().unwrap(), None);
         // A worktree under the home as the project keeps its own tree.
         let wt = std::fs::canonicalize(&other).unwrap();

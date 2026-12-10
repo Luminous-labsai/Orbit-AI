@@ -1,6 +1,6 @@
 # jan-adk
 
-Python client for the Jan agent runtime: sessions, streamed turns, and the host
+Python client for the Orbit agent runtime: sessions, streamed turns, and the host
 tools your own process runs. It speaks the JSON-RPC channel of
 `jan cli agent rpc`, so an embedding application gets one long-lived runtime
 process serving many addressable sessions.
@@ -28,15 +28,15 @@ and the source-install fallback.
 
 The runtime binary is separate, and there are three ways to have one: on `PATH`,
 named by `$JAN_BIN` (the `bin` argument overrides both), or installed by this
-package from the channel Jan publishes. That channel is a manifest naming, per
+package from the channel Orbit publishes. That channel is a manifest naming, per
 platform, the artifact and its SHA-256, so an install is reproducible rather
 than whatever the URL serves today:
 
 ```python
-from jan_adk import JanRuntime, install_runtime
+from jan_adk import OrbitRuntime, install_runtime
 
 runtime_bin = install_runtime()            # downloaded once, then cached
-with JanRuntime.start(bin=runtime_bin.bin) as runtime:
+with OrbitRuntime.start(bin=runtime_bin.bin) as runtime:
     ...
 ```
 
@@ -60,7 +60,7 @@ interpreter is refused rather than falling back to unsafe extraction.
 access; otherwise both are checked against the manifest. A mismatch is an error
 rather than a substitution. `manifest_url` names another channel;
 the default is the nightly one. The macOS artifact is notarized, and getting a
-runtime this way needs no Rust toolchain and no Jan Desktop.
+runtime this way needs no Rust toolchain and no Orbit Desktop.
 
 ```python
 pinned = install_runtime(version="0.8.4-50")   # must be what the manifest publishes
@@ -74,14 +74,14 @@ The nightly channel also publishes a shell installer, which is what the
 curl -fsSL https://delta.jan.ai/jan-cli/install-jan-agent.sh | bash
 ```
 
-To build your own instead, `make agent` in the Jan repository.
+To build your own instead, `make agent` in the Orbit repository.
 
 ## Quickstart
 
 ```python
-from jan_adk import JanRuntime
+from jan_adk import OrbitRuntime
 
-with JanRuntime.start() as runtime:
+with OrbitRuntime.start() as runtime:
     session = runtime.create_session(model="gpt-4o-mini", ephemeral=True)
     turn = session.prompt("Summarise this table in one line.")
 
@@ -105,7 +105,7 @@ A host tool is declared with the schema the model sees, what it does, and the
 handler that runs it here:
 
 ```python
-from jan_adk import HostTool, JanRuntime
+from jan_adk import HostTool, OrbitRuntime
 
 def observe(args, call):
     return {"text": "the bench holds a red bin", "images": [frame_path]}
@@ -114,7 +114,7 @@ def move(args, call):
     arm.move(args["position"], abort=call.aborted)   # a threading.Event
     return {"text": f"moved to {args['position']}", "details": {"joints": 3}}
 
-with JanRuntime.start() as runtime:
+with OrbitRuntime.start() as runtime:
     session = runtime.create_session(
         model="gpt-4o-mini",
         builtins=False,                               # only the tools below
@@ -192,7 +192,7 @@ for, in either mode.
 
 With `builtins=False`, `subagents=True` still lets the model delegate: each
 subagent is held to these host tools, and its calls arrive here with its
-`run_id`. `system_prompt=` replaces Jan's whole system prompt with yours.
+`run_id`. `system_prompt=` replaces Orbit's whole system prompt with yours.
 
 ## Process ownership
 
@@ -208,8 +208,8 @@ runtime.close(force=True)         # skip the grace period and kill
 `runtime.limits` is what the handshake advertised - `max_images`,
 `max_image_bytes`, `max_message_image_bytes` and the accepted `mime_types` - so
 a client that sends an image can check it before sending rather than discover
-the cap by being rejected. `JanRpcError` is an answer (`code`, `retryable`), and
-`JanRuntimeError` is the channel (spawn failure, protocol mismatch, exit), with
+the cap by being rejected. `OrbitRpcError` is an answer (`code`, `retryable`), and
+`OrbitRuntimeError` is the channel (spawn failure, protocol mismatch, exit), with
 the runtime's own stderr attached.
 
 A session's host tools follow it. `fork()` answers for the source's tools with
@@ -225,7 +225,7 @@ into the runtime - answering a permission request from one is the case that
 matters - but it must not block for long: the dispatch thread is shared.
 
 A listener that raises fails the runtime rather than being skipped: every open
-turn settles with a `JanRuntimeError` naming what it raised, so a listener that
+turn settles with a `OrbitRuntimeError` naming what it raised, so a listener that
 was answering permission requests cannot leave a turn parked behind it.
 
 ## Types

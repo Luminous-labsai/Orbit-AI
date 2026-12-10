@@ -185,7 +185,7 @@ mod shell_tool {
         let base = std::env::temp_dir().join(format!("jan_shell_tool_{}", std::process::id()));
         let ws = base.join("ws");
         std::fs::create_dir_all(&ws).expect("create workspace");
-        // A store under the test's own dir, so nothing lands in the real Jan home.
+        // A store under the test's own dir, so nothing lands in the real Orbit home.
         let store = tauri_plugin_agent_tools::workspace::project_store_in(&base.join("home"), &ws);
         let rt = tokio::runtime::Runtime::new().expect("runtime");
         let shell = |command: &str, extra: serde_json::Value| {

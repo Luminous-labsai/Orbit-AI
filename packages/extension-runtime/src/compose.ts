@@ -1,8 +1,8 @@
-import { ExtensionError } from '@janhq/extension-api'
+import { ExtensionError } from '@orbit-ai/extension-api'
 import { parse, type Program } from 'acorn'
 
 /** The one global a bundle defines, and the only thing it may declare. */
-export const BUNDLE_GLOBAL = 'JanExtension'
+export const BUNDLE_GLOBAL = 'OrbitExtension'
 
 const invalid = (reason: string) =>
   new ExtensionError(
@@ -12,7 +12,7 @@ const invalid = (reason: string) =>
 
 /**
  * Refuses a bundle unless, parsed on its own as a classic script, it is
- * one `var JanExtension = <expression>` statement, optionally after a
+ * one `var OrbitExtension = <expression>` statement, optionally after a
  * 'use strict' directive (comments are free). The bundle shares one script
  * with the prelude, and every top-level declaration of a script is bound
  * on the global before its first line runs: a bundle declaring
@@ -73,8 +73,8 @@ export function assertBundleShape(bundle: string): void {
  * which refuse the `Error` that SES installs. SES is bundled into the
  * prelude, so a worker loads nothing from the network.
  *
- * The bundle is an IIFE assigning `var JanExtension` (rolldown/esbuild
- * `format: 'iife', name: 'JanExtension'`); `assertBundleShape` enforces
+ * The bundle is an IIFE assigning `var OrbitExtension` (rolldown/esbuild
+ * `format: 'iife', name: 'OrbitExtension'`); `assertBundleShape` enforces
  * that, and throws for anything else. The separating semicolons keep a
  * bundle without a trailing one from swallowing the next line, and the
  * newline before the trailer ends a trailing line comment.

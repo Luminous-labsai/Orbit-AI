@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
-import type { SettingContribution, SettingValue } from '@janhq/extension-api'
+import type { SettingContribution, SettingValue } from '@orbit-ai/extension-api'
 import { CardItem } from '@/containers/Card'
 import { DynamicControllerSetting } from '@/containers/dynamicControllerSetting'
 import { useTranslation } from '@/i18n/react-i18next-compat'

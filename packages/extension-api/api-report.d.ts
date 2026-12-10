@@ -1,5 +1,5 @@
-// API report for @janhq/extension-api. Generated; do not edit.
-// Update with: yarn workspace @janhq/extension-api api-report
+// API report for @orbit-ai/extension-api. Generated; do not edit.
+// Update with: yarn workspace @orbit-ai/extension-api api-report
 
 // ---- api-version.d.ts ----
 
@@ -422,7 +422,7 @@ export declare class Emitter<T> {
 // ---- index.d.ts ----
 
 /**
- * The stable API for Jan desktop extensions. `./manifest` re-exports the
+ * The stable API for Orbit desktop extensions. `./manifest` re-exports the
  * manifest types and validator for tooling that only lints package.json.
  */
 export { API_VERSION } from './api-version.js';
@@ -435,7 +435,7 @@ export { isApiCompatible } from './semver.js';
 export { isContributionId, RESERVED_PUBLISHER, validateManifest, } from './validate.js';
 export type * from './context.js';
 export type * from './contributions.js';
-export type { JanManifest, ManifestError, ProposalName, ValidatedManifest, ValidateOptions, ValidationResult, } from './manifest.js';
+export type { OrbitManifest, ManifestError, ProposalName, ValidatedManifest, ValidateOptions, ValidationResult, } from './manifest.js';
 
 // ---- manifest.d.ts ----
 
@@ -449,7 +449,7 @@ export type { PermissionString, PermissionKind } from './permissions.js';
 /** Proposed API groups an extension can opt into (built-in and dev only). */
 export type ProposalName = 'chat';
 /** The `jan` field of an extension's package.json. */
-export interface JanManifest {
+export interface OrbitManifest {
     /** `<publisher>.<name>`, lowercase, for example `acme.hello-provider`. */
     id: string;
     /** A literal or `%key%` into `l10n`. */
@@ -458,7 +458,7 @@ export interface JanManifest {
     publisher: string;
     /** A caret range on this package's version, for example `^1.0.0`. */
     apiVersion: string;
-    /** Relative path to the worker bundle (IIFE assigning `JanExtension`). */
+    /** Relative path to the worker bundle (IIFE assigning `OrbitExtension`). */
     main: string;
     permissions: PermissionString[];
     proposals?: ProposalName[];
@@ -467,7 +467,7 @@ export interface JanManifest {
     l10n?: Record<string, Record<string, string>>;
 }
 /** A manifest that passed `validateManifest`, with its package identity. */
-export interface ValidatedManifest extends JanManifest {
+export interface ValidatedManifest extends OrbitManifest {
     name: string;
     version: string;
     /** `engines.jan` of the package: the app versions it supports. */

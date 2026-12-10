@@ -208,7 +208,7 @@ where
         .build()
 }
 
-/// Tells the plugin which port Jan's local API server listens on (`None`
+/// Tells the plugin which port Orbit's local API server listens on (`None`
 /// once it stops), so no extension request reaches it on a local host.
 /// A no-op when the plugin is not registered.
 pub fn set_local_api_port<R: Runtime>(app: &AppHandle<R>, port: Option<u16>) {

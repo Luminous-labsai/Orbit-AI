@@ -2,8 +2,8 @@ import type {
   CommandHandler,
   Contributions,
   ExtensionModule,
-  JanManifest,
-} from '@janhq/extension-api'
+  OrbitManifest,
+} from '@orbit-ai/extension-api'
 import {
   ContributionStore,
   useContributions,
@@ -35,7 +35,7 @@ export function createTestHost() {
     displayName: string,
     contributes: Contributions,
     handlers: Record<string, CommandHandler> = {},
-    l10n?: JanManifest['l10n']
+    l10n?: OrbitManifest['l10n']
   ) => {
     const mod: ExtensionModule = {
       activate: (ctx) => {

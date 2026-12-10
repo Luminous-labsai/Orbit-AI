@@ -1,4 +1,4 @@
-// Give Jan Agent a tool that your Node.js code executes.
+// Give Orbit Agent a tool that your Node.js code executes.
 //
 // Declares `get_weather` with `--host-tools`, checks the run advertised it,
 // approves the permission prompt for it (the run is started with `--safe`, so
@@ -19,7 +19,7 @@ import { createInterface } from 'node:readline'
 const jan = process.env.JAN_BIN ?? 'jan'
 const task = process.argv[2] ?? "What's the weather in Hanoi? Use the get_weather tool."
 
-// What the model sees, as `host__get_weather`. Jan validates the declaration
+// What the model sees, as `host__get_weather`. Orbit validates the declaration
 // before the run starts; the arguments are validated by your code, below.
 const tools = [
   {

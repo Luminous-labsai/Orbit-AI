@@ -183,7 +183,7 @@ describe('extension message actions', () => {
   })
 })
 
-// janhq/jan-internal#517: a message an extension wrote (or its provider
+// orbit-ai/jan-internal#517: a message an extension wrote (or its provider
 // streamed) must not make the app contact any host.
 describe('extension-authored messages', () => {
   const message = (metadata?: Record<string, unknown>) =>

@@ -1,4 +1,4 @@
-# Builds the Jan Agent CLI binary for Linux x86_64.
+# Builds the Orbit Agent CLI binary for Linux x86_64.
 # Produces a single stripped tarball; no Tauri bundler, no frontend.
 name: cli-build-linux-x64
 on:

@@ -1,10 +1,10 @@
 [package]
 name = "jan-cli"
 version = "0.8.8"
-description = "Headless CLI for Jan: chat with remote AI models in an interactive agent console."
-authors = ["Jan <service@jan.ai>"]
+description = "Headless CLI for Orbit: chat with remote AI models in an interactive agent console."
+authors = ["Orbit <service@jan.ai>"]
 license = "Apache-2.0"
-repository = "https://github.com/janhq/jan"
+repository = "https://github.com/orbit-ai/jan"
 edition = "2021"
 # Matches ../Cargo.toml: `agent-client-protocol` (behind `jan acp`) needs 1.88.
 rust-version = "1.88"
@@ -13,8 +13,8 @@ rust-version = "1.88"
 # bundler never enumerates it as a bin target of the desktop app -- tauri-cli
 # ignores required-features and would otherwise try to copy a `jan` binary the
 # desktop build never produces. Standalone also keeps it clear of the desktop
-# build's `ctoml package.name "Jan-<channel>"` rename, which a member could not
-# resolve its `package = "Jan"` dep against. `.cargo/config.toml` redirects
+# build's `ctoml package.name "Orbit-<channel>"` rename, which a member could not
+# resolve its `package = "Orbit"` dep against. `.cargo/config.toml` redirects
 # output to ../target so `target/release/jan` is unchanged.
 [[bin]]
 name = "jan"
@@ -24,7 +24,7 @@ path = "src/main.rs"
 cli = ["app_lib/cli"]
 
 [dependencies]
-app_lib = { path = "..", package = "Jan", default-features = false }
+app_lib = { path = "..", package = "Orbit", default-features = false }
 tauri-plugin-agent-tools = { path = "../plugins/tauri-plugin-agent-tools", default-features = false }
 chrono = { version = "0.4", features = ["serde"] }
 clap = { version = "4", features = ["derive"] }

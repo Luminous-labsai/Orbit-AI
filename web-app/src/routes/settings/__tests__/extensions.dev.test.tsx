@@ -31,8 +31,8 @@ const host = vi.hoisted(() => {
   }
 })
 
-vi.mock('@janhq/core', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@janhq/core')>()),
+vi.mock('@orbit-ai/core', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@orbit-ai/core')>()),
   joinPath: async (parts: string[]) => parts.join('/'),
   fs: {
     readFileSync: async (path: string) => {
@@ -138,7 +138,7 @@ describe('Load unpacked', () => {
 
   it('confirms the requested permissions, then spawns a dev worker', async () => {
     writePackage({})
-    files.map.set(`${DIR}/dist/index.js`, 'var JanExtension = {}')
+    files.map.set(`${DIR}/dist/index.js`, 'var OrbitExtension = {}')
     picker.open.mockResolvedValue(DIR)
     host.spawnWorkerExtension.mockImplementation(async (options) => {
       const hosted: HostedExtension = {
@@ -161,7 +161,7 @@ describe('Load unpacked', () => {
     expect(dialog).toHaveTextContent('High risk')
     // network:* also covers local servers; the consent says so.
     expect(dialog).toHaveTextContent(
-      "Includes servers on this computer on any port: localhost and 127.0.0.1 over http or https, other local addresses such as ::1 over https only. Jan's own local API server is always blocked."
+      "Includes servers on this computer on any port: localhost and 127.0.0.1 over http or https, other local addresses such as ::1 over https only. Orbit's own local API server is always blocked."
     )
     expect(host.spawnWorkerExtension).not.toHaveBeenCalled()
 
@@ -169,7 +169,7 @@ describe('Load unpacked', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
     expect(host.spawnWorkerExtension).toHaveBeenCalledWith(
       expect.objectContaining({
-        bundle: 'var JanExtension = {}',
+        bundle: 'var OrbitExtension = {}',
         grants: ['ui:notify', 'network:*'],
         source: 'dev',
         manifest: expect.objectContaining({ id: 'acme.hello' }),
@@ -179,9 +179,9 @@ describe('Load unpacked', () => {
     expect(screen.getByText('Development')).toBeInTheDocument()
   })
 
-  it('shows an i18n error for a bundle with more than var JanExtension', async () => {
+  it('shows an i18n error for a bundle with more than var OrbitExtension', async () => {
     writePackage({})
-    files.map.set(`${DIR}/dist/index.js`, 'function Set() {}\nvar JanExtension = {}')
+    files.map.set(`${DIR}/dist/index.js`, 'function Set() {}\nvar OrbitExtension = {}')
     picker.open.mockResolvedValue(DIR)
     render(<Page />)
     await userEvent.click(screen.getByRole('button', { name: 'Load unpacked' }))
@@ -194,7 +194,7 @@ describe('Load unpacked', () => {
 
   it('spawns nothing when the confirm dialog is cancelled', async () => {
     writePackage({})
-    files.map.set(`${DIR}/dist/index.js`, 'var JanExtension = {}')
+    files.map.set(`${DIR}/dist/index.js`, 'var OrbitExtension = {}')
     picker.open.mockResolvedValue(DIR)
     render(<Page />)
     await userEvent.click(screen.getByRole('button', { name: 'Load unpacked' }))

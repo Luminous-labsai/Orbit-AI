@@ -1,12 +1,12 @@
 // A worker extension that touches every contribution point. Only types come
-// from @janhq/extension-api: the bundle must import nothing at runtime, and
+// from @orbit-ai/extension-api: the bundle must import nothing at runtime, and
 // everything the extension can do goes through `ctx`.
 import type {
   CancellationToken,
   ExtensionContext,
   ProviderModel,
   ToolResult,
-} from '@janhq/extension-api'
+} from '@orbit-ai/extension-api'
 
 const STATUS_ITEM = 'hello.status'
 const PROVIDER_BASE_URL = 'http://127.0.0.1:11999/v1'

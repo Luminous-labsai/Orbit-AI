@@ -2,12 +2,12 @@
  * The guest-js of tauri-plugin-extensions against its Rust side: every
  * command in build.rs has a wrapper that sends the argument names the
  * command takes, and the host API version compiled into the plugin's
- * manifest validator is the one `@janhq/extension-api` ships.
+ * manifest validator is the one `@orbit-ai/extension-api` ships.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { API_VERSION } from '@janhq/extension-api'
+import { API_VERSION } from '@orbit-ai/extension-api'
 
 const invoke = vi.fn()
 const channels: { onmessage?: (e: unknown) => void }[] = []
@@ -22,7 +22,7 @@ vi.mock('@tauri-apps/api/core', () => ({
   },
 }))
 
-import * as api from '@janhq/tauri-plugin-extensions-api'
+import * as api from '@orbit-ai/tauri-plugin-extensions-api'
 
 const PLUGIN_DIR = join(
   __dirname,
@@ -40,7 +40,7 @@ const COMMANDS = [
   ...readFileSync(join(PLUGIN_DIR, 'build.rs'), 'utf8').matchAll(/"([a-z_]+)"/g),
 ].map((m) => m[1])
 
-describe('@janhq/tauri-plugin-extensions-api', () => {
+describe('@orbit-ai/tauri-plugin-extensions-api', () => {
   beforeEach(() => {
     invoke.mockReset()
     invoke.mockResolvedValue(undefined)
@@ -98,7 +98,7 @@ describe('@janhq/tauri-plugin-extensions-api', () => {
     expect(events).toEqual([{ event: 'head', status: 200, headers: {} }, { event: 'end' }])
   })
 
-  it('compiles the host API version @janhq/extension-api ships', () => {
+  it('compiles the host API version @orbit-ai/extension-api ships', () => {
     const manifest = readFileSync(join(PLUGIN_DIR, 'src', 'manifest.rs'), 'utf8')
     const host = /pub const HOST_API_VERSION: &str = "([^"]+)";/.exec(manifest)?.[1]
     const pkg = JSON.parse(

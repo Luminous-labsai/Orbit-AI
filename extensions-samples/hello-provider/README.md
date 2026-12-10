@@ -1,4 +1,4 @@
-# Hello Provider (sample Jan extension)
+# Hello Provider (sample Orbit extension)
 
 A minimal third-party extension that uses every contribution point a worker
 extension has. Start from it when writing your own.
@@ -19,19 +19,19 @@ provider needs network access to its `baseUrl` host).
 
 ## How it runs
 
-Jan runs each third-party extension in its own Web Worker. The host builds
+Orbit runs each third-party extension in its own Web Worker. The host builds
 one script from its runtime prelude followed by this bundle, so the bundle
 has to be:
 
-- a single file, `format: 'iife'` with `name: 'JanExtension'` (see
+- a single file, `format: 'iife'` with `name: 'OrbitExtension'` (see
   `rolldown.config.mjs`), exporting `activate(ctx)` and optionally
   `deactivate()`;
-- free of runtime imports. Import only types from `@janhq/extension-api`;
+- free of runtime imports. Import only types from `@orbit-ai/extension-api`;
   everything else goes through `ctx`.
 
 The host enforces the shape before it starts a worker: parsed on its own as
 a classic script, the file must be exactly one top-level
-`var JanExtension = <expression>;` statement, optionally preceded by a
+`var OrbitExtension = <expression>;` statement, optionally preceded by a
 `'use strict'` directive and with comments anywhere. No other top-level
 `function`, `class`, `var`, `let` or `const`, and no other statement, is
 allowed, because top-level declarations of the shared worker script are
@@ -60,9 +60,9 @@ and marked crashed. Split long work into chunks (`await` between them, or
 `setTimeout(next, 0)`). Pongs are exempt from the host's message rate
 limit, so sending many messages does not by itself stop the heartbeat.
 A worker stopped this way is restarted from the registry; 3 crashes within
-10 minutes keep it off until Jan restarts. If the app itself dies within
+10 minutes keep it off until Orbit restarts. If the app itself dies within
 60 s of loading the installed extensions twice in a row (and was not
-closed cleanly), Jan turns on safe mode on the next start.
+closed cleanly), Orbit turns on safe mode on the next start.
 
 Before the bundle runs, the prelude removes `fetch`, `XMLHttpRequest`,
 `WebSocket`, `importScripts`, `Notification`, IndexedDB, `navigator.storage`,
@@ -72,7 +72,7 @@ host checks every call (and every redirect) against the granted
 
 Network requests of an installed extension run in Rust
 (tauri-plugin-extensions `http_fetch`): the grants are re-read from
-`extensions.json` on every request, no cookie jar is attached, Jan's local
+`extensions.json` on every request, no cookie jar is attached, Orbit's local
 API server port is refused, and no redirect is followed there; the host
 follows them itself and checks each hop. The host runs inference for
 `hello-local` against its `baseUrl` itself, on the same path, with the SSE
@@ -90,8 +90,8 @@ From the repository root (yarn v4):
 ```bash
 yarn install
 yarn build:extension-api && yarn build:extension-runtime
-yarn workspace @janhq/sample-hello-provider build   # type-check + dist/index.js
-yarn vitest run --project @janhq/sample-hello-provider
+yarn workspace @orbit-ai/sample-hello-provider build   # type-check + dist/index.js
+yarn vitest run --project @orbit-ai/sample-hello-provider
 ```
 
 `yarn build:samples` builds every sample. The tests rebuild `dist/index.js`
@@ -99,9 +99,9 @@ themselves (`vitest.global-setup.mjs`).
 
 ## Load it unpacked (development builds)
 
-Once the dev loader (P2-4) is in: in a development build of Jan
+Once the dev loader (P2-4) is in: in a development build of Orbit
 (`yarn dev:tauri`), open Settings > Extensions, choose **Load unpacked** and
-pick this folder (the one holding `package.json`). Jan validates the `jan`
+pick this folder (the one holding `package.json`). Orbit validates the `jan`
 manifest, lists the permissions it requests, and starts `dist/index.js` in a
 worker. A dev-loaded extension is labelled "Development" and is not kept
 across restarts.

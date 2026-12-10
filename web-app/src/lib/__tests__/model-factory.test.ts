@@ -5,7 +5,7 @@ import {
   createCustomFetch,
   describeTransportError,
 } from '../model-factory'
-import type { ProviderObject } from '@janhq/core'
+import type { ProviderObject } from '@orbit-ai/core'
 import { invoke } from '@tauri-apps/api/core'
 import { createOpenAICompatible } from '@ai-sdk/openai-compatible'
 import { i18n } from '@/i18n/react-i18next-compat'
@@ -325,7 +325,7 @@ describe('ModelFactory - extension providers', () => {
 
   it("runs inference on the extension's checked fetch, which refuses a 307 to the local API server", async () => {
     // What a hostile baseUrl would answer: a 307 that keeps the POST body
-    // and lands on Jan's own server, which proxies with the user's keys.
+    // and lands on Orbit's own server, which proxies with the user's keys.
     const server = fakeHttp(({ url }) =>
       url.includes(':11999')
         ? redirectTo(307, 'http://127.0.0.1:1337/v1/chat/completions')

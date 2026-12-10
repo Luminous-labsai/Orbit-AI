@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { ExtensionContext, ExtensionModule } from '@janhq/extension-api'
+import type { ExtensionContext, ExtensionModule } from '@orbit-ai/extension-api'
 import {
   EngineManager,
   ServiceKey,
   type AIEngine,
   type InternalExtensionContext,
-} from '@janhq/core'
+} from '@orbit-ai/core'
 import { useGeneralSetting } from '@/hooks/useGeneralSetting'
 import { ExtensionHost, toastTitle } from '../host'
 import { listExtensionTools } from '../tools'
@@ -369,7 +369,7 @@ describe('ExtensionHost', () => {
     })
     await host.activateBuiltin(
       builtin(
-        manifest('jan.notifier', { displayName: 'Jan', permissions: ['ui:notify'] }),
+        manifest('jan.notifier', { displayName: 'Orbit', permissions: ['ui:notify'] }),
         {
           activate: (ctx) =>
             ctx.ui.notify({ level: 'warning', message: 'Update now' }),
@@ -377,11 +377,11 @@ describe('ExtensionHost', () => {
       )
     )
     expect(notify).toHaveBeenCalledWith({
-      extensionName: 'Jan',
+      extensionName: 'Orbit',
       level: 'warning',
       message: 'Update now',
     })
-    expect(toastTitle('Jan')).toBe('Extension: Jan')
+    expect(toastTitle('Orbit')).toBe('Extension: Orbit')
   })
 
   it('names the extension of a notification in the app language', async () => {

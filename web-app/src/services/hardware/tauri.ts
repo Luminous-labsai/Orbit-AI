@@ -6,8 +6,8 @@ import {
   getSystemInfo,
   getSystemUsage,
   refreshSystemInfo,
-} from '@janhq/tauri-plugin-hardware-api'
-import { ServiceKeys } from '@janhq/core'
+} from '@orbit-ai/tauri-plugin-hardware-api'
+import { ServiceKeys } from '@orbit-ai/core'
 import { getExtensionHost } from '@/lib/extensions/host'
 import type { HardwareData, SystemUsage, DeviceList } from './types'
 import { DefaultHardwareService } from './default'

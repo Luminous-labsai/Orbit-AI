@@ -11,11 +11,11 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import {
   runInSandbox,
   type SandboxWorker,
-} from '@janhq/extension-runtime/testing'
+} from '@orbit-ai/extension-runtime/testing'
 import type {
   ExtensionSource,
   InstalledExtension,
-} from '@janhq/tauri-plugin-extensions-api'
+} from '@orbit-ai/tauri-plugin-extensions-api'
 import { ExtensionHost } from '../host'
 import type { InstalledRegistry } from '../installed-loader'
 import { listExtensionProviders } from '../providers'

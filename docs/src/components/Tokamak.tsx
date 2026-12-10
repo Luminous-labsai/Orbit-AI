@@ -51,7 +51,7 @@ const Tokamak = () => {
       </div>
 
       <div className="text-center mt-16 text-sm text-black/50 dark:text-white/50">
-        Jan agents connect to Tokamak for model switching, governance, and
+        Orbit agents connect to Tokamak for model switching, governance, and
         audit. See{' '}
         <a
           href="https://tokamak.sh/docs/getting-started/coding-agents"

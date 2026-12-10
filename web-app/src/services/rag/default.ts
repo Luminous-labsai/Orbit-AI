@@ -1,5 +1,5 @@
 import type { RAGService } from './types'
-import { ServiceKeys, type MCPTool, type MCPToolCallResult } from '@janhq/core'
+import { ServiceKeys, type MCPTool, type MCPToolCallResult } from '@orbit-ai/core'
 import { getExtensionHost } from '@/lib/extensions/host'
 
 // The rag built-in registers its tools on the host's internal tool registry

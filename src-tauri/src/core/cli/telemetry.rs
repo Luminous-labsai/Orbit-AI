@@ -1,7 +1,7 @@
 //! Analytics identity for the headless `jan` CLI.
 //!
 //! Holds the persisted anonymous install id (analogous to the desktop's
-//! `nonce_seed` session, see `core::updater::session`) and the `Jan-Agent/...`
+//! `nonce_seed` session, see `core::updater::session`) and the `Orbit-Agent/...`
 //! user agent. Both are consumed by `updater::fetch_manifest`, which checks for
 //! updates through the analytics proxy so that the check itself is the usage
 //! record -- the same way a desktop update check is recorded. Nothing here
@@ -58,8 +58,8 @@ pub(super) fn install_id() -> Option<String> {
     Some(id)
 }
 
-// "Jan Agent", not "Jan": lets the analytics backend tell this apart from a
-// desktop client, which sends "Jan/{version} (...)" (see
+// "Orbit Agent", not "Orbit": lets the analytics backend tell this apart from a
+// desktop client, which sends "Orbit/{version} (...)" (see
 // `custom_updater::build_user_agent`) -- both share the same version number,
 // so the client name is the only distinguishing signal in the request. The
 // format lives with the inference headers, which send the same token.
@@ -108,6 +108,6 @@ mod tests {
     #[test]
     fn user_agent_names_the_agent_not_the_desktop() {
         let ua = user_agent("0.8.4-37");
-        assert!(ua.starts_with("Jan-Agent/0.8.4-37 ("), "{ua}");
+        assert!(ua.starts_with("Orbit-Agent/0.8.4-37 ("), "{ua}");
     }
 }

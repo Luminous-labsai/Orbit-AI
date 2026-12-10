@@ -47,13 +47,13 @@ vi.mock('@/hooks/useThreads', () => ({
 }))
 vi.mock('@/hooks/useServiceHub', () => ({
   getServiceHub: () => ({
-    app: () => ({ getJanDataFolder: async () => '/data' }),
+    app: () => ({ getOrbitDataFolder: async () => '/data' }),
     messages: () => ({
       fetchMessages: async (id: string) => h.messages[id] ?? [],
     }),
   }),
 }))
-vi.mock('@janhq/tauri-plugin-agent-tools-api', () => ({
+vi.mock('@orbit-ai/tauri-plugin-agent-tools-api', () => ({
   threadWorkspacePath: async (_d: string, id: string) => `/data/threads/${id}`,
 }))
 

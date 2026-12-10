@@ -1,5 +1,5 @@
 {
-  "name": "@janhq/vector-db-extension",
+  "name": "@orbit-ai/vector-db-extension",
   "productName": "Vector DB",
   "version": "0.1.0",
   "description": "Vector DB integration using sqlite-vec if available with linear fallback",
@@ -8,12 +8,12 @@
     "id": "jan.vector-db",
     "displayName": "Vector DB",
     "description": "Vector DB integration using sqlite-vec if available with linear fallback",
-    "publisher": "Jan",
+    "publisher": "Orbit",
     "apiVersion": "^1.0.0",
     "main": "dist/index.js",
     "permissions": []
   },
-  "author": "Jan <service@jan.ai>",
+  "author": "Orbit <service@jan.ai>",
   "license": "Apache-2.0",
   "scripts": {
     "build": "rolldown -c rolldown.config.mjs",
@@ -28,9 +28,9 @@
     "vitest": "3.2.7"
   },
   "dependencies": {
-    "@janhq/core": "workspace:*",
-    "@janhq/tauri-plugin-rag-api": "link:../../src-tauri/plugins/tauri-plugin-rag",
-    "@janhq/tauri-plugin-vector-db-api": "link:../../src-tauri/plugins/tauri-plugin-vector-db"
+    "@orbit-ai/core": "workspace:*",
+    "@orbit-ai/tauri-plugin-rag-api": "link:../../src-tauri/plugins/tauri-plugin-rag",
+    "@orbit-ai/tauri-plugin-vector-db-api": "link:../../src-tauri/plugins/tauri-plugin-vector-db"
   },
   "files": [
     "dist/*",

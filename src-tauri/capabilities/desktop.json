@@ -26,7 +26,6 @@
     "vector-db:default",
     "rag:default",
     "websearch:default",
-    "llamacpp:default",
     "deep-link:default",
     "hardware:default",
     {

@@ -2,7 +2,7 @@ import {
   DEFAULT_MODEL_CAPABILITIES,
   type ProviderContribution,
   type ProviderModel,
-} from '@janhq/extension-api'
+} from '@orbit-ai/extension-api'
 import { i18n } from '@/i18n/react-i18next-compat'
 import { own, type ContributionState } from './contributions'
 import { getExtensionHost } from './host'
@@ -21,7 +21,7 @@ export const extensionProviderName = (extensionId: string, providerId: string) =
  * The `fetch` for a provider an extension contributed, or undefined for any
  * other provider. Every request then runs on the extension's own network
  * path (`ExtensionHost.providerFetch`): its grants are checked on each URL
- * and redirect hop, so a granted host cannot bounce a chat to Jan's local
+ * and redirect hop, so a granted host cannot bounce a chat to Orbit's local
  * API server or any other port, and no cookie jar is attached. Throws when
  * the extension has no network path: it is not running, or it was loaded
  * for development. `whole` suits short JSON requests (model listing, key

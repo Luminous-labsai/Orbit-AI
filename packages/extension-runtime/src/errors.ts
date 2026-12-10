@@ -1,4 +1,4 @@
-import { ExtensionError, type ExtensionErrorCode } from '@janhq/extension-api'
+import { ExtensionError, type ExtensionErrorCode } from '@orbit-ai/extension-api'
 
 /** An error as it crosses the boundary: structured clone drops Error classes. */
 export interface RpcError {

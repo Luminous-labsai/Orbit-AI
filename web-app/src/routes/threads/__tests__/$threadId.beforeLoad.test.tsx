@@ -27,7 +27,7 @@ vi.mock('@/containers/ConversationHeaderTitle', () => ({
 }))
 vi.mock('@/hooks/use-chat', () => ({ useChat: vi.fn() }))
 vi.mock('@/hooks/useChatShell', () => ({ useChatShell: vi.fn() }))
-vi.mock('@janhq/tauri-plugin-llamacpp-api', () => ({ engineSlotsIdle: vi.fn() }))
+vi.mock('@orbit-ai/tauri-plugin-llamacpp-api', () => ({ engineSlotsIdle: vi.fn() }))
 vi.mock('@/lib/agentTools', () => ({
   CHAT_AGENT_TOOL_NAMES: [],
   executeAgentTool: vi.fn(),
@@ -60,7 +60,7 @@ import {
   THREAD_LOOKUP_ATTEMPTS,
   ThreadClassificationUnavailableError,
 } from '@/lib/threadRouteClassification'
-import type { Thread } from '@janhq/core'
+import type { Thread } from '@orbit-ai/core'
 
 type RouteOpts = {
   beforeLoad: (a: { params: { threadId: string } }) => void | Promise<void>

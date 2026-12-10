@@ -5,7 +5,7 @@ import {
   networkHostOf,
   type PermissionKind,
   type PermissionString,
-} from '@janhq/extension-api'
+} from '@orbit-ai/extension-api'
 
 export type PermissionRisk = 'low' | 'medium' | 'high'
 
@@ -75,7 +75,7 @@ export function riskOf(permission: PermissionString): PermissionRisk {
 }
 
 /**
- * Whether `grant` covers a local host, and so the port of Jan's own local
+ * Whether `grant` covers a local host, and so the port of Orbit's own local
  * API server. That server is always refused (see `matchesNetwork`); the
  * consent screen says so next to such a grant.
  */
@@ -94,7 +94,7 @@ const DEFAULT_PORTS: Record<string, number> = { 'http:': 80, 'https:': 443 }
  * except for localhost/127.0.0.1, where http is allowed too (a local
  * server rarely has a certificate). URLs with credentials are refused:
  * nothing legitimate needs them, and they hide the real host from a reader.
- * `localApiPort` is the port of Jan's own local API server, which proxies
+ * `localApiPort` is the port of Orbit's own local API server, which proxies
  * with the user's provider keys: no grant reaches it on a local host.
  */
 export function matchesNetwork(

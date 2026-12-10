@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
-// Built-in extensions reach the host only through `@janhq/core` and each
+// Built-in extensions reach the host only through `@orbit-ai/core` and each
 // plugin's typed guest-js wrapper. A raw `invoke('plugin:<name>|...')` skips
 // the wrapper, so its argument shape is unchecked -- which is how llamacpp's
 // getDevices shipped sending a `libraryPath` the command does not take.

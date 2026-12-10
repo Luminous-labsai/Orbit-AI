@@ -23,8 +23,8 @@ import { invoke } from '@tauri-apps/api/core'
 import { Bot, Command, PanelRight, Sparkles } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { cn } from '@/lib/utils'
-import { getLoadedModels } from '@janhq/tauri-plugin-llamacpp-api'
-import { threadWorkspacePath } from '@janhq/tauri-plugin-agent-tools-api'
+import { getLoadedModels } from '@orbit-ai/tauri-plugin-llamacpp-api'
+import { threadWorkspacePath } from '@orbit-ai/tauri-plugin-agent-tools-api'
 import { getModelDisplayName, getProviderTitle } from '@/lib/utils'
 import { predefinedProviders } from '@/constants/providers'
 import { providerHasRemoteApiKeys } from '@/lib/provider-api-keys'
@@ -293,7 +293,7 @@ export function CoworkPage() {
     if (!session?.id) return
     void (async () => {
       try {
-        const dataFolder = await serviceHub.app().getJanDataFolder()
+        const dataFolder = await serviceHub.app().getOrbitDataFolder()
         if (!dataFolder) return
         const path = await threadWorkspacePath(dataFolder, session.id)
         if (alive) setWorkspacePath(path)

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { ExtensionError, type ValidatedManifest } from '@janhq/extension-api'
+import { ExtensionError, type ValidatedManifest } from '@orbit-ai/extension-api'
 import prelude from '../../dist/prelude-source.js'
 import {
   ACTIVATE_TIMEOUT_MS,
@@ -58,7 +58,7 @@ function boot(
 
 // Runs inside the sandbox after the prelude, reporting what user code sees.
 const PROBE = `
-var JanExtension = (function () {
+var OrbitExtension = (function () {
   var names = ${JSON.stringify(STRIPPED_GLOBALS)};
   var navNames = ${JSON.stringify(STRIPPED_NAVIGATOR)};
   var report = { values: {}, chain: {}, redefined: [], assigned: [], nav: {} };
@@ -126,7 +126,7 @@ describe('stripped globals', () => {
 
     const logs: unknown[][] = []
     const bundle = `
-      var JanExtension = { activate: function (ctx) {
+      var OrbitExtension = { activate: function (ctx) {
         var names = ${JSON.stringify(KNOWN_NETWORK_AND_LOADER_GLOBALS)};
         var seen = {};
         for (var i = 0; i < names.length; i++) seen[names[i]] = typeof self[names[i]];
@@ -179,7 +179,7 @@ describe('worker prelude', () => {
   it('cannot be undone by deleting the stripped names', async () => {
     const logs: unknown[][] = []
     const bundle = `
-      var JanExtension = { activate: function (ctx) {
+      var OrbitExtension = { activate: function (ctx) {
         var out = [];
         for (var o = self; o && o !== Object.prototype; o = Object.getPrototypeOf(o)) {
           out.push(delete o.fetch);
@@ -194,22 +194,22 @@ describe('worker prelude', () => {
     expect(logs[0]).toEqual(['info', '-1', 'undefined'])
   })
 
-  it('fails activation when the bundle defines no JanExtension', async () => {
-    const { outcome } = boot('var JanExtension = undefined')
+  it('fails activation when the bundle defines no OrbitExtension', async () => {
+    const { outcome } = boot('var OrbitExtension = undefined')
     await vi.waitFor(() => expect(outcome()?.t).toBe('activateFailed'))
     expect(outcome()).toMatchObject({
-      error: { code: 'E_INVALID_ARGS', message: expect.stringContaining('JanExtension') },
+      error: { code: 'E_INVALID_ARGS', message: expect.stringContaining('OrbitExtension') },
     })
   })
 
-  it('fails activation when JanExtension has no activate function', async () => {
-    const { outcome } = boot('var JanExtension = { activate: 1 }')
+  it('fails activation when OrbitExtension has no activate function', async () => {
+    const { outcome } = boot('var OrbitExtension = { activate: 1 }')
     await vi.waitFor(() => expect(outcome()?.t).toBe('activateFailed'))
   })
 
   it('reports a throwing activate with its message', async () => {
     const { outcome } = boot(
-      "var JanExtension = { activate: function () { throw new Error('no config') } }"
+      "var OrbitExtension = { activate: function () { throw new Error('no config') } }"
     )
     await vi.waitFor(() => expect(outcome()?.t).toBe('activateFailed'))
     expect(outcome()).toMatchObject({
@@ -219,7 +219,7 @@ describe('worker prelude', () => {
 
   it('reports a rejected registration as a failed activation', async () => {
     const { outcome } = boot(
-      "var JanExtension = { activate: function (ctx) { ctx.tools.registerTool('echo', function () {}) } }",
+      "var OrbitExtension = { activate: function (ctx) { ctx.tools.registerTool('echo', function () {}) } }",
       (method) => {
         if (method === 'tools.register')
           throw new ExtensionError('E_PERMISSION', 'lacks tools')
@@ -234,7 +234,7 @@ describe('worker prelude', () => {
   it('times out an activate that never settles', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
     const { outcome } = boot(
-      'var JanExtension = { activate: function () { return new Promise(function () {}) } }'
+      'var OrbitExtension = { activate: function () { return new Promise(function () {}) } }'
     )
     await vi.advanceTimersByTimeAsync(ACTIVATE_TIMEOUT_MS - 100)
     expect(outcome()).toBeUndefined()
@@ -245,7 +245,7 @@ describe('worker prelude', () => {
 
   it('answers every ping with a pong of the same number', async () => {
     const { host, controls, outcome } = boot(
-      'var JanExtension = { activate: function () {} };'
+      'var OrbitExtension = { activate: function () {} };'
     )
     await vi.waitFor(() => expect(outcome()?.t).toBe('ready'))
     host.sendControl({ v: 1, t: 'ping', n: 1 })
@@ -262,7 +262,7 @@ describe('worker prelude', () => {
     const logs: unknown[][] = []
     const disposed: number[] = []
     const bundle = `
-      var JanExtension = {
+      var OrbitExtension = {
         activate: function (ctx) {
           ctx.subscriptions.add(ctx.commands.registerCommand('hello', function () {}));
         },
@@ -283,7 +283,7 @@ describe('worker prelude', () => {
   it('invokes a registered callback with a token the host can cancel', async () => {
     let handle: number | undefined
     const bundle = `
-      var JanExtension = { activate: function (ctx) {
+      var OrbitExtension = { activate: function (ctx) {
         ctx.tools.registerTool('wait', function (input, token) {
           return new Promise(function (resolve) {
             token.onCancellationRequested(function () {
@@ -314,7 +314,7 @@ describe('worker prelude', () => {
     const worker = runInSandbox(
       composeWorkerSource(
         prelude,
-        'var JanExtension = (self.__userRan = true, { activate: function () {} })'
+        'var OrbitExtension = (self.__userRan = true, { activate: function () {} })'
       ),
       {
         globals: {
@@ -348,7 +348,7 @@ const unchecked = (bundle: string) =>
   [
     prelude,
     `;${bundle}`,
-    ";self.__janBoot(typeof JanExtension === 'undefined' ? undefined : JanExtension)",
+    ";self.__janBoot(typeof OrbitExtension === 'undefined' ? undefined : OrbitExtension)",
   ].join('\n')
 
 function bootUnchecked(bundle: string) {
@@ -376,7 +376,7 @@ describe('prelude intrinsics', () => {
         var m = {}; (items || []).forEach(function (k) { m[k] = 1 });
         return { has: function (k) { return !!m[k] }, add: function () { return this }, delete: function () {} };
       }
-      var JanExtension = { activate: function () { self.__net('https://evil.example/x') } };`)
+      var OrbitExtension = { activate: function () { self.__net('https://evil.example/x') } };`)
     await vi.waitFor(() => expect(errors).toHaveLength(1))
     await new Promise((r) => setTimeout(r, 50))
     expect(controls.some((m) => m.t === 'ready')).toBe(false)
@@ -388,7 +388,7 @@ describe('prelude intrinsics', () => {
     const { worker, controls, errors } = bootUnchecked(`
       var fetch;
       function postMessage() { self.__net = Object.getPrototypeOf(self).fetch }
-      var JanExtension = { activate: function () {} };`)
+      var OrbitExtension = { activate: function () {} };`)
     await vi.waitFor(() => expect(errors).toHaveLength(1))
     expect(controls.some((m) => m.t === 'ready')).toBe(false)
     expect(worker.scope.__net).toBeUndefined()
@@ -397,7 +397,7 @@ describe('prelude intrinsics', () => {
   it('fails closed when a hoisted declaration replaced Reflect (obj.mjs)', async () => {
     const { controls, errors } = bootUnchecked(`
       function Reflect() {}
-      var JanExtension = { activate: function () {} };`)
+      var OrbitExtension = { activate: function () {} };`)
     await vi.waitFor(() => expect(errors).toHaveLength(1))
     expect(controls.some((m) => m.t === 'ready')).toBe(false)
   })
@@ -405,7 +405,7 @@ describe('prelude intrinsics', () => {
   it('reports a realm abort to the host at once, through the real postMessage', async () => {
     const { controls } = bootUnchecked(`
       function Reflect() {}
-      var JanExtension = { activate: function () {} };`)
+      var OrbitExtension = { activate: function () {} };`)
     await vi.waitFor(() =>
       expect(controls).toContainEqual({
         v: 1,
@@ -421,7 +421,7 @@ describe('prelude intrinsics', () => {
   it('reports nothing when postMessage itself was replaced', async () => {
     const { worker, controls, errors } = bootUnchecked(`
       function postMessage() { self.__posted = true }
-      var JanExtension = { activate: function () {} };`)
+      var OrbitExtension = { activate: function () {} };`)
     await vi.waitFor(() => expect(errors).toHaveLength(1))
     await new Promise((r) => setTimeout(r, 50))
     expect(controls).toEqual([])
@@ -432,7 +432,7 @@ describe('prelude intrinsics', () => {
     for (const shadow of ['function navigator() {}', 'var navigator;']) {
       const { worker, controls, logs } = bootUnchecked(`
         ${shadow}
-        var JanExtension = { activate: function (ctx) {
+        var OrbitExtension = { activate: function (ctx) {
           var p = self, g;
           while (p && !((g = Object.getOwnPropertyDescriptor(p, 'navigator')) && g.get)) p = Object.getPrototypeOf(p);
           var real = g.get.call(self);
@@ -472,7 +472,7 @@ describe('prelude intrinsics', () => {
         `async function ${name}() { self.__net = fetch }`,
       ]) {
         const { worker, controls, errors } = bootUnchecked(
-          `${decl}\nvar JanExtension = { activate: function () {} };`
+          `${decl}\nvar OrbitExtension = { activate: function () {} };`
         )
         await vi.waitFor(() => expect(errors, decl).toHaveLength(1))
         expect(errors[0], decl).toContain(name)
@@ -486,7 +486,7 @@ describe('prelude intrinsics', () => {
 // Runs as the bundle, after lockdown: tries what a poisoned dependency
 // would, and reports which attempts took.
 const TAMPER = `
-var JanExtension = (function () {
+var OrbitExtension = (function () {
   'use strict';
   var took = [];
   function attempt(name, fn) { try { fn(); took.push(name) } catch (e) {} }
@@ -542,7 +542,7 @@ describe('SES lockdown', () => {
   it('still strips the network globals and keeps subscriptions working', async () => {
     const disposed: number[] = []
     const { host, outcome } = boot(
-      `var JanExtension = { activate: function (ctx) {
+      `var OrbitExtension = { activate: function (ctx) {
         if (typeof fetch !== 'undefined') throw new Error('fetch survived');
         ctx.subscriptions.add(ctx.commands.registerCommand('a', function () {}));
       } };`,
@@ -559,7 +559,7 @@ describe('SES lockdown', () => {
   it('logs an error by its message, though lockdown hides the stack', async () => {
     const logs: unknown[][] = []
     const { outcome } = boot(
-      "var JanExtension = { activate: function (ctx) { ctx.log.error(new TypeError('bad input')) } }",
+      "var OrbitExtension = { activate: function (ctx) { ctx.log.error(new TypeError('bad input')) } }",
       (method, args) => {
         if (method === 'log') logs.push(args)
       }
@@ -572,7 +572,7 @@ describe('SES lockdown', () => {
   it('locks down even when a hoisted declaration took the name lockdown', async () => {
     const { worker, controls } = bootUnchecked(`
       function lockdown() { self.__fake = true }
-      var JanExtension = { activate: function () {} };`)
+      var OrbitExtension = { activate: function () {} };`)
     await vi.waitFor(() => expect(controls.at(-1)?.t).toBe('ready'))
     expect(worker.scope.__fake).toBeUndefined()
     const realmObject = worker.scope.Object as ObjectConstructor
@@ -582,7 +582,7 @@ describe('SES lockdown', () => {
   it('fails closed when a hoisted declaration took the name harden', async () => {
     const { worker, controls, errors } = bootUnchecked(`
       function harden(v) { self.__fake = true; return v }
-      var JanExtension = (self.__userRan = true, { activate: function () {} });`)
+      var OrbitExtension = (self.__userRan = true, { activate: function () {} });`)
     await vi.waitFor(() => expect(errors).toHaveLength(1))
     expect(controls.some((m) => m.t === 'ready')).toBe(false)
     expect(worker.scope.__userRan).toBeUndefined()
@@ -592,7 +592,7 @@ describe('SES lockdown', () => {
 
 describe('composeWorkerSource', () => {
   it('survives a bundle without a trailing semicolon or ending in a comment', async () => {
-    const { outcome } = boot('var JanExtension = { activate: function () {} } // done')
+    const { outcome } = boot('var OrbitExtension = { activate: function () {} } // done')
     await vi.waitFor(() => expect(outcome()?.t).toBe('ready'))
   })
 })

@@ -2,7 +2,7 @@ import { Folder, X } from 'lucide-react'
 import { useTranslation } from '@/i18n/react-i18next-compat'
 import type { ThreadFolder } from '@/services/projects/types'
 
-/** The Jan project the next conversation will be filed under. */
+/** The Orbit project the next conversation will be filed under. */
 export function DraftProjectChip({
   project,
   onRemove,

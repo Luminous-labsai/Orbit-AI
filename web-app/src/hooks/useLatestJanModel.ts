@@ -5,22 +5,22 @@ import { getServiceHub } from '@/hooks/useServiceHub'
 import type { CatalogModel } from '@/services/models/types'
 import { backendStorage } from '@/lib/backendStorage'
 
-type LatestJanModelState = {
+type LatestOrbitModelState = {
   model: CatalogModel | null
   lastFetchedAt: number | null
   loading: boolean
   error: boolean
-  fetchLatestJanModel: (force?: boolean) => Promise<void>
+  fetchLatestOrbitModel: (force?: boolean) => Promise<void>
 }
 
-export const useLatestJanModel = create<LatestJanModelState>()(
+export const useLatestOrbitModel = create<LatestOrbitModelState>()(
   persist(
     (set, get) => ({
       model: null,
       lastFetchedAt: null,
       loading: false,
       error: false,
-      fetchLatestJanModel: async (force = false) => {
+      fetchLatestOrbitModel: async (force = false) => {
         const { lastFetchedAt, loading } = get()
 
         if (loading) return
@@ -38,7 +38,7 @@ export const useLatestJanModel = create<LatestJanModelState>()(
         try {
           const result = await getServiceHub()
             .models()
-            .fetchLatestJanModel()
+            .fetchLatestOrbitModel()
 
           if (result) {
             set({
@@ -55,7 +55,7 @@ export const useLatestJanModel = create<LatestJanModelState>()(
       },
     }),
     {
-      name: localStorageKey.latestJanModel,
+      name: localStorageKey.latestOrbitModel,
       storage: createJSONStorage(() => backendStorage),
       skipHydration: true,
       partialize: (state) => ({

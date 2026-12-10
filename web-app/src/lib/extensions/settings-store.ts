@@ -7,9 +7,9 @@ import {
   type SettingContribution,
   type SettingValue,
   type ValidatedManifest,
-} from '@janhq/extension-api'
+} from '@orbit-ai/extension-api'
 
-/** The subset of `@janhq/core` `appSettings` the store needs. */
+/** The subset of `@orbit-ai/core` `appSettings` the store needs. */
 export interface AppSettingsBackend {
   get(key: string): Promise<string | null>
   set(key: string, value: string): Promise<void>

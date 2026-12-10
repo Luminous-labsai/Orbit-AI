@@ -1,22 +1,22 @@
 // The installed loader against a mocked guest-js registry and the real
 // host, with workers in the node:vm sandbox.
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { PermissionString } from '@janhq/extension-api'
+import type { PermissionString } from '@orbit-ai/extension-api'
 import {
   runInSandbox,
   type SandboxWorker,
-} from '@janhq/extension-runtime/testing'
+} from '@orbit-ai/extension-runtime/testing'
 import type {
   InstalledExtension,
   ListResult,
-} from '@janhq/tauri-plugin-extensions-api'
+} from '@orbit-ai/tauri-plugin-extensions-api'
 import { ExtensionHost } from '../host'
 import { applySafeMode, type InstalledRegistry } from '../installed-loader'
 import { builtin, manifest } from './fixtures'
 import { memoryAppSettings, memorySecrets } from './memory'
 
 // Registers a command, so the test can see it ran.
-const BUNDLE = `var JanExtension = { activate: function (ctx) {
+const BUNDLE = `var OrbitExtension = { activate: function (ctx) {
   ctx.subscriptions.add(ctx.commands.registerCommand('hello', function () { return 'hi' }));
 } };`
 

@@ -1,4 +1,4 @@
-# Builds the Jan Agent CLI binary for Windows aarch64.
+# Builds the Orbit Agent CLI binary for Windows aarch64.
 # Runs natively on GitHub's windows-11-arm runner; no Tauri bundler, no
 # frontend, and none of the CUDA/Vulkan/signtool provisioning the desktop
 # ARM64 build needs -- this is a plain `cargo build` against the host triple.

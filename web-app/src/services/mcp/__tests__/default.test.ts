@@ -98,9 +98,9 @@ describe('DefaultMCPService', () => {
     })
   })
 
-  describe('checkJanBrowserExtensionConnected', () => {
+  describe('checkOrbitBrowserExtensionConnected', () => {
     it('returns false', async () => {
-      const result = await svc.checkJanBrowserExtensionConnected()
+      const result = await svc.checkOrbitBrowserExtensionConnected()
       expect(result).toBe(false)
     })
   })

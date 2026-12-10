@@ -1,7 +1,7 @@
 {
-  "name": "@janhq/core",
+  "name": "@orbit-ai/core",
   "version": "0.1.10",
-  "description": "Core library for the Jan AI application framework",
+  "description": "Core library for the Orbit AI application framework",
   "keywords": [
     "jan",
     "core"
@@ -14,7 +14,7 @@
     "dist",
     "types"
   ],
-  "author": "Jan <service@jan.ai>",
+  "author": "Orbit <service@jan.ai>",
   "scripts": {
     "lint": "tslint --project tsconfig.json -t codeFrame 'src/**/*.ts' 'test/**/*.ts'",
     "test": "vitest run",
@@ -39,7 +39,7 @@
     "vitest": "^3.2.7"
   },
   "dependencies": {
-    "@janhq/extension-api": "workspace:*",
+    "@orbit-ai/extension-api": "workspace:*",
     "rxjs": "^7.8.1",
     "ulidx": "^2.3.0"
   },

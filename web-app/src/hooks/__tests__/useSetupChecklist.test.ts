@@ -13,7 +13,7 @@ const emit = async (name: string, payload?: unknown) => {
   })
 }
 
-vi.mock('@janhq/core', () => ({
+vi.mock('@orbit-ai/core', () => ({
   AppEvent: { onModelImported: 'onModelImported' },
   DownloadEvent: { onFileDownloadSuccess: 'onFileDownloadSuccess' },
   events: {

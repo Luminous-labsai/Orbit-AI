@@ -183,7 +183,7 @@ jobs:
           WINDOWS_ARM_URL="https://delta.jan.ai/nightly/${{ needs.build-windows-arm64.outputs.FILE_NAME }}"
           [ -n "$WINDOWS_ARM_SIGNATURE" ] || echo "::warning::no ARM64 build this run -- publishing latest.json without windows-aarch64"
           DARWIN_SIGNATURE="${{ needs.build-macos.outputs.MAC_UNIVERSAL_SIG }}"
-          DARWIN_URL="https://delta.jan.ai/nightly/Jan-nightly_${{ needs.get-update-version.outputs.new_version }}.app.tar.gz"
+          DARWIN_URL="https://delta.jan.ai/nightly/Orbit-nightly_${{ needs.get-update-version.outputs.new_version }}.app.tar.gz"
 
           jq --arg version "$VERSION" \
             --arg pub_date "$PUB_DATE" \

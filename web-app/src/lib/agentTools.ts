@@ -24,7 +24,7 @@ import {
   type ToolSchema,
   type WorkspaceScope,
   type WorkspaceCopy,
-} from '@janhq/tauri-plugin-agent-tools-api'
+} from '@orbit-ai/tauri-plugin-agent-tools-api'
 import { getServiceHub } from '@/hooks/useServiceHub'
 
 /**
@@ -164,7 +164,7 @@ export function invalidateMemory(): void {
 }
 
 async function loadMemorySnapshot(): Promise<MemorySnapshot> {
-  const dataFolder = await getServiceHub().app().getJanDataFolder()
+  const dataFolder = await getServiceHub().app().getOrbitDataFolder()
   if (!dataFolder) return { catalog: [], digest: '' }
   const newestFirst = (await memoryCatalog(dataFolder)).sort(
     (a, b) => b.mtimeMs - a.mtimeMs
@@ -247,7 +247,7 @@ const messageOf = (e: unknown): string =>
  * files from one conversation are invisible to the next; memory and skill tools
  * reach the permanent store instead and persist. No project path is passed --
  * the desktop has no project picker yet, so the plugin uses the permanent store
- * in the Jan data folder.
+ * in the Orbit data folder.
  *
  * `shell` additionally runs under an OS sandbox whose network access is closed
  * unless the caller opens it. Chat never does; Cowork passes its own setting.
@@ -258,7 +258,7 @@ export async function executeAgentTool(
   threadId: string,
   /**
    * A project folder to attach read-only. Rust validates it and refuses one
-   * that overlaps the workspace or the Jan data folder, rather than silently
+   * that overlaps the workspace or the Orbit data folder, rather than silently
    * dropping it, so an unusable attachment surfaces as a tool error.
    */
   readOnlyProject?: string | null,
@@ -289,8 +289,8 @@ export async function executeAgentTool(
   callId?: string
 ): Promise<AgentToolResult> {
   try {
-    const dataFolder = await getServiceHub().app().getJanDataFolder()
-    if (!dataFolder) return { error: 'Jan data folder is unavailable' }
+    const dataFolder = await getServiceHub().app().getOrbitDataFolder()
+    if (!dataFolder) return { error: 'Orbit data folder is unavailable' }
     const args =
       input && typeof input === 'object'
         ? (input as Record<string, unknown>)
@@ -344,8 +344,8 @@ export async function startAgentMonitor(
   projectWritable = false
 ): Promise<{ output: string; isError?: boolean }> {
   try {
-    const dataFolder = await getServiceHub().app().getJanDataFolder()
-    if (!dataFolder) return { output: 'ERROR: Jan data folder is unavailable', isError: true }
+    const dataFolder = await getServiceHub().app().getOrbitDataFolder()
+    if (!dataFolder) return { output: 'ERROR: Orbit data folder is unavailable', isError: true }
     const input =
       args && typeof args === 'object' ? (args as Record<string, unknown>) : {}
     const output = await startMonitor(dataFolder, sessionId, input, onUpdate, {
@@ -497,7 +497,7 @@ export async function importAttachment(
   text?: string
 ): Promise<{ path: string; textPath: string | null } | null> {
   try {
-    const dataFolder = await getServiceHub().app().getJanDataFolder()
+    const dataFolder = await getServiceHub().app().getOrbitDataFolder()
     if (!dataFolder) return null
     // Thread scope: the sandbox the conversation's tools run in.
     return await attachmentImport(dataFolder, sessionId, source, text, 'thread')
@@ -514,7 +514,7 @@ export async function importAttachment(
  */
 export async function cleanupThreadWorkspace(threadId: string): Promise<void> {
   try {
-    const dataFolder = await getServiceHub().app().getJanDataFolder()
+    const dataFolder = await getServiceHub().app().getOrbitDataFolder()
     if (!dataFolder) return
     await threadWorkspaceDelete(dataFolder, threadId)
   } catch (e) {
@@ -541,7 +541,7 @@ export async function copySessionWorkspaceToThread(
   const dataFolder = await getServiceHub()
     .core()
     .invoke<string>('get_jan_data_folder_path')
-  if (!dataFolder) throw new Error('the Jan data folder is not known yet')
+  if (!dataFolder) throw new Error('the Orbit data folder is not known yet')
   return await sessionWorkspaceCopyToThread(dataFolder, sessionId)
 }
 
@@ -553,7 +553,7 @@ export async function sweepThreadWorkspaces(
   liveThreadIds: string[]
 ): Promise<number> {
   try {
-    const dataFolder = await getServiceHub().app().getJanDataFolder()
+    const dataFolder = await getServiceHub().app().getOrbitDataFolder()
     if (!dataFolder) return 0
     return await threadWorkspaceSweep(dataFolder, liveThreadIds)
   } catch (e) {

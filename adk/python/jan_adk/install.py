@@ -1,8 +1,8 @@
-"""Installing a pinned Jan runtime, without a Rust toolchain and without Jan Desktop.
+"""Installing a pinned Orbit runtime, without a Rust toolchain and without Orbit Desktop.
 
-:class:`JanRuntime` spawns and owns a ``jan`` process, and where that process
+:class:`OrbitRuntime` spawns and owns a ``jan`` process, and where that process
 comes from is the caller's business: a PATH install, a build of their own, or
-this - the runtime Jan publishes, downloaded for this platform and checked
+this - the runtime Orbit publishes, downloaded for this platform and checked
 against the digest the manifest carries.
 
 The manifest is the only source of truth, deliberately. It names, per platform,
@@ -60,12 +60,12 @@ ARCH_ALIASES = {
 }
 
 
-class JanInstallError(RuntimeError):
+class OrbitInstallError(RuntimeError):
     """A runtime could not be installed.
 
     No artifact for this platform, a manifest that does not name what was asked
     for, a digest that does not match, or an archive that holds no binary.
-    Distinct from :class:`~jan_adk.JanRuntimeError`, which is a runtime
+    Distinct from :class:`~jan_adk.OrbitRuntimeError`, which is a runtime
     that will not run - this is a runtime that could not be fetched.
     """
 
@@ -95,7 +95,7 @@ class InstalledRuntime:
     url: str
     sha256: str
     installed_at: str
-    #: Absolute path to the runtime binary, for ``JanRuntime(bin=...)``.
+    #: Absolute path to the runtime binary, for ``OrbitRuntime(bin=...)``.
     bin: str
     dir: str
     root: str
@@ -118,8 +118,8 @@ def platform_key(system: Optional[str] = None, machine: Optional[str] = None) ->
         return f"linux-{machine}"
     if system == "windows" and machine in ("x86_64", "aarch64"):
         return f"windows-{machine}"
-    raise JanInstallError(
-        f"the Jan runtime publishes no artifact for {system}/{raw_machine or 'unknown'}; "
+    raise OrbitInstallError(
+        f"the Orbit runtime publishes no artifact for {system}/{raw_machine or 'unknown'}; "
         f"it publishes {', '.join(PLATFORM_KEYS)}",
         platform=f"{system}/{raw_machine or 'unknown'}",
     )
@@ -221,7 +221,7 @@ def install_runtime(
     manifest_url = manifest_url or os.environ.get("JAN_AGENT_MANIFEST") or MANIFEST_URL
     root = str(Path(root or runtime_root()).resolve())
     if version is not None and not _valid_version(version):
-        raise JanInstallError("version must be a single safe path component")
+        raise OrbitInstallError("version must be a single safe path component")
 
     platform = platform_key()
     if version:
@@ -232,21 +232,21 @@ def install_runtime(
     manifest = _read_manifest(manifest_url, timeout)
     published = manifest.get("version")
     if version and published != version:
-        raise JanInstallError(
+        raise OrbitInstallError(
             f"the manifest at {manifest_url} publishes {published}, not {version}: "
             "point `manifest_url` at the manifest that names the version you are pinning, or drop it",
             url=manifest_url,
         )
     entry = (manifest.get("platforms") or {}).get(platform)
     if not entry or not entry.get("url") or not entry.get("sha256"):
-        raise JanInstallError(
+        raise OrbitInstallError(
             f"the manifest at {manifest_url} (version {published}) has no entry for {platform}",
             url=manifest_url,
             platform=platform,
         )
     expected = entry["sha256"]
     if sha256 and sha256 != expected:
-        raise JanInstallError(
+        raise OrbitInstallError(
             f"the manifest publishes {expected} for {platform}, not the {sha256} this install pins",
             url=entry["url"],
             expected=sha256,
@@ -272,7 +272,7 @@ def install_runtime(
         archive = stage / (Path(urlparse(entry["url"]).path).name or "jan-runtime")
         actual = _download(entry["url"], archive, on_progress, timeout)
         if actual != expected:
-            raise JanInstallError(
+            raise OrbitInstallError(
                 f"the artifact downloaded from {entry['url']} hashes to {actual}, "
                 f"not the {expected} the manifest publishes",
                 url=entry["url"],
@@ -286,7 +286,7 @@ def install_runtime(
         name = bin_name(platform)
         binary = stage / name
         if binary.is_symlink() or not binary.is_file():
-            raise JanInstallError(
+            raise OrbitInstallError(
                 f"the {platform} archive from {entry['url']} holds no {name} at its root",
                 url=entry["url"],
                 platform=platform,
@@ -345,13 +345,13 @@ def _read_manifest(url: str, timeout: float) -> Dict[str, object]:
         with urlopen(Request(url, headers={"accept": "application/json"}), timeout=timeout) as response:
             body = response.read()
     except OSError as error:
-        raise JanInstallError(f"could not read the runtime manifest at {url}: {error}", url=url) from error
+        raise OrbitInstallError(f"could not read the runtime manifest at {url}: {error}", url=url) from error
     try:
         manifest = json.loads(body)
     except ValueError as error:
-        raise JanInstallError(f"the runtime manifest at {url} is not JSON: {error}", url=url) from error
+        raise OrbitInstallError(f"the runtime manifest at {url} is not JSON: {error}", url=url) from error
     if not isinstance(manifest, dict) or not _valid_version(manifest.get("version")) or not isinstance(manifest.get("platforms"), dict):
-        raise JanInstallError(f"the runtime manifest at {url} names no version and no platforms", url=url)
+        raise OrbitInstallError(f"the runtime manifest at {url} names no version and no platforms", url=url)
     return manifest
 
 
@@ -377,7 +377,7 @@ def _download(
                 if on_progress is not None:
                     on_progress(received, total)
     except OSError as error:
-        raise JanInstallError(f"could not download the artifact at {url}: {error}", url=url) from error
+        raise OrbitInstallError(f"could not download the artifact at {url}: {error}", url=url) from error
     return digest.hexdigest()
 
 
@@ -396,4 +396,4 @@ def _extract(archive: Path, into: Path) -> None:
         with tarfile.open(archive) as bundle:
             bundle.extractall(into, filter="data")
     except (tarfile.TarError, zipfile.BadZipFile, OSError, TypeError) as error:
-        raise JanInstallError(f"could not extract {archive.name}: {error}", url=str(archive)) from error
+        raise OrbitInstallError(f"could not extract {archive.name}: {error}", url=str(archive)) from error

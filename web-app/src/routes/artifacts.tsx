@@ -12,7 +12,7 @@ import { useTranslation } from '@/i18n/react-i18next-compat'
 import { useCoworkSessions } from '@/hooks/useCoworkSessions'
 import { useCoworkRun } from '@/hooks/useCoworkRun'
 import { getServiceHub } from '@/hooks/useServiceHub'
-import { threadWorkspacePath } from '@janhq/tauri-plugin-agent-tools-api'
+import { threadWorkspacePath } from '@orbit-ai/tauri-plugin-agent-tools-api'
 import { useThreads } from '@/hooks/useThreads'
 import { isCoworkThread } from '@/lib/threadMode'
 import { convertThreadMessagesToUIMessages } from '@/lib/messages'
@@ -65,7 +65,7 @@ function useThreadArtifacts(
     let alive = true
     const queue = key.split(',').filter(Boolean)
     const worker = async () => {
-      const dataFolder = await getServiceHub().app().getJanDataFolder()
+      const dataFolder = await getServiceHub().app().getOrbitDataFolder()
       for (let id = queue.shift(); id; id = queue.shift()) {
         try {
           const messages = await getServiceHub().messages().fetchMessages(id)
@@ -108,7 +108,7 @@ function useSessionWorkspaces(sessionIds: string[]): Record<string, string> {
   useEffect(() => {
     let alive = true
     void (async () => {
-      const dataFolder = await getServiceHub().app().getJanDataFolder()
+      const dataFolder = await getServiceHub().app().getOrbitDataFolder()
       if (!dataFolder) return
       const found = await Promise.all(
         key

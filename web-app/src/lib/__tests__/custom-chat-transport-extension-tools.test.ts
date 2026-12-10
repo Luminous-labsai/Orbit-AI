@@ -73,7 +73,7 @@ vi.mock('../model-factory', () => ({
 
 import { CustomChatTransport } from '../custom-chat-transport'
 import { toModelProvider } from '../extensions/providers'
-import type { ModelCapability } from '@janhq/extension-api'
+import type { ModelCapability } from '@orbit-ai/extension-api'
 
 // A model as an extension provider lists it, through the same mapping the
 // model picker uses, so the chat sees exactly what an extension declared.

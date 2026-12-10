@@ -117,7 +117,7 @@ vi.mock('@/hooks/useAppState', () => ({
   },
 }))
 vi.mock('@tauri-apps/api/core', () => ({ invoke: vi.fn(async () => []) }))
-vi.mock('@janhq/tauri-plugin-llamacpp-api', () => ({
+vi.mock('@orbit-ai/tauri-plugin-llamacpp-api', () => ({
   getLoadedModels: vi.fn(async () => ['llama-local']),
   unloadLlamaModel: vi.fn(),
 }))
@@ -408,7 +408,7 @@ describe('CustomChatTransport assistant completion (continuation prefill)', () =
 })
 
 // Anthropic falls back to the model's maximum max_tokens when no cap reaches
-// the SDK, and counts it against the context window (janhq/jan#9227).
+// the SDK, and counts it against the context window (orbit-ai/jan#9227).
 describe('CustomChatTransport output-token cap', () => {
   beforeEach(() => {
     streamTextCalls.length = 0

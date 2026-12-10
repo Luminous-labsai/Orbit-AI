@@ -8,7 +8,7 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip'
 import { useTokensCount, type TokenUsageSource } from '@/hooks/useTokensCount'
-import { ThreadMessage } from '@janhq/core'
+import { ThreadMessage } from '@orbit-ai/core'
 import {
   IconBrain,
   IconArrowUp,

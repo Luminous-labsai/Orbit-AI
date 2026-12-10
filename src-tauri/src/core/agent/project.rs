@@ -78,7 +78,7 @@ pub(crate) struct PromptSection {
     pub prefix_allow: Option<Vec<String>>,
 }
 
-/// `[context]` — which instructions files Jan reads besides `JAN.md`.
+/// `[context]` — which instructions files Orbit reads besides `JAN.md`.
 #[derive(Debug, Clone, Default, Deserialize)]
 pub(crate) struct ContextSection {
     /// Files read, in order, from a directory that has no non-empty `JAN.md`
@@ -94,7 +94,7 @@ pub(crate) struct ContextSection {
 /// opt-in, since it is usually written for one specific agent.
 pub(crate) const DEFAULT_CONTEXT_FALLBACK_FILES: &[&str] = &["AGENTS.md"];
 
-/// The fallback names Jan will ever read. Anything else in `fallback_files` is
+/// The fallback names Orbit will ever read. Anything else in `fallback_files` is
 /// dropped, so the list cannot be used to ingest arbitrary files.
 pub(crate) const KNOWN_CONTEXT_FALLBACK_FILES: &[&str] = &["AGENTS.md", "CLAUDE.md"];
 
@@ -333,7 +333,7 @@ pub(crate) struct ToolsSection {
 }
 
 const AGENT_TOML_TEMPLATE: &str = r#"[agent]
-# model = "Jan-V4"
+# model = "Orbit-V4"
 # context_window = 128000  # tokens; defaults to 128K if unset
 # compaction_ratio = 0.8  # share of context_window a prompt may fill before the run
 #                         # compacts ahead of the request; defaults to 0.8
@@ -352,7 +352,7 @@ const AGENT_TOML_TEMPLATE: &str = r#"[agent]
 #                        # (a provider that rejects the field is detected and stripped automatically)
 
 # Project-local provider override. Wins over ~/.jan/config.toml and any
-# provider inherited from Jan Desktop's settings.json. Most projects don't
+# provider inherited from Orbit Desktop's settings.json. Most projects don't
 # need this and should rely on the global scope instead.
 # [provider]
 # name = "openai"
@@ -458,7 +458,7 @@ pub(crate) fn jan_home() -> Option<PathBuf> {
     }
 }
 
-/// The Jan cache root (`<OS cache dir>/jan`), where session scratch lives.
+/// The Orbit cache root (`<OS cache dir>/jan`), where session scratch lives.
 /// Tests resolve a per-process temp directory instead, so no test writes into
 /// the developer's real cache.
 pub(crate) fn jan_cache_root() -> PathBuf {
@@ -472,7 +472,7 @@ pub(crate) fn jan_cache_root() -> PathBuf {
     }
 }
 
-/// `project_root`'s folder under the Jan cache root, `<cache>/jan/<slug>`,
+/// `project_root`'s folder under the Orbit cache root, `<cache>/jan/<slug>`,
 /// with the same slug as its store under `~/.jan/projects/`.
 pub(crate) fn project_cache_dir(project_root: &Path) -> PathBuf {
     tauri_plugin_agent_tools::workspace::project_cache_dir_in(&jan_cache_root(), Some(project_root))
@@ -494,7 +494,7 @@ pub(crate) async fn prepare_pkg_cache(
     tauri_plugin_agent_tools::workspace::prepare_pkg_cache(&project_cache_dir(project_root)).await
 }
 
-/// The Jan home the general tools and the sandboxed shell may not reach while
+/// The Orbit home the general tools and the sandboxed shell may not reach while
 /// `sandbox` is on (see `workspace::hidden_root`). Resolved through [`jan_home`]
 /// so tests hide their temp home, not the developer's.
 pub(crate) fn hidden_root(sandbox: bool) -> Option<PathBuf> {
@@ -742,8 +742,8 @@ pub(crate) fn ensure_project(project_root: &Path) -> Result<PathBuf, String> {
 }
 
 /// Delete keys an older scaffold wrote that nothing reads any more, in place and
-/// format-preserving. Only `[skills].inject` today (janhq/jan-internal#394): the
-/// agent.toml is Jan's own scaffold in Jan's store, so tidying it here beats a
+/// format-preserving. Only `[skills].inject` today (orbit-ai/jan-internal#394): the
+/// agent.toml is Orbit's own scaffold in Orbit's store, so tidying it here beats a
 /// warning on every launch asking the user to do the same edit by hand.
 ///
 /// Best-effort: a file that cannot be read, parsed or written is left alone,
@@ -1010,7 +1010,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&bare);
     }
 
-    /// `[skills].inject` was scaffolded but never read (janhq/jan-internal#394);
+    /// `[skills].inject` was scaffolded but never read (orbit-ai/jan-internal#394);
     /// it is gone from the template, and an agent.toml that still has it keeps
     /// parsing with the whitelist intact.
     #[test]

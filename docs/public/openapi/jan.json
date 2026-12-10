@@ -1482,7 +1482,7 @@
           "message": {
             "type": "string",
             "example": "Starting download mistral-ins-7b-q4",
-            "description": "Message indicates Jan starting download corresponding model."
+            "description": "Message indicates Orbit starting download corresponding model."
           }
         },
         "required": ["message"]
@@ -1492,7 +1492,7 @@
         "properties": {
           "source_url": {
             "type": "string",
-            "example": "https://huggingface.co/janhq/trinity-v1.2-GGUF/resolve/main/trinity-v1.2.Q4_K_M.gguf",
+            "example": "https://huggingface.co/orbit-ai/trinity-v1.2-GGUF/resolve/main/trinity-v1.2.Q4_K_M.gguf",
             "description": "URL to the source of the model."
           },
           "id": {
@@ -1566,7 +1566,7 @@
           },
           "author": {
             "type": "string",
-            "example": "Jan"
+            "example": "Orbit"
           },
           "tags": {
             "example": ["7B", "Merged", "Featured"],
@@ -1581,7 +1581,7 @@
           },
           "cover": {
             "type": "string",
-            "example": "https://raw.githubusercontent.com/janhq/jan/main/models/trinity-v1.2-7b/cover.png"
+            "example": "https://raw.githubusercontent.com/orbit-ai/jan/main/models/trinity-v1.2-7b/cover.png"
           },
           "engine": {
             "type": "string",

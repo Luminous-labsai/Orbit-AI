@@ -78,10 +78,10 @@ pub fn migrate_mcp_servers(
         }
     }
     if mcp_version < 2 {
-        log::info!("Migrating MCP schema version 2: Adding Jan Browser MCP");
+        log::info!("Migrating MCP schema version 2: Adding Orbit Browser MCP");
         let result = add_server_config(
             app_handle.clone(),
-            "Jan Browser MCP".to_string(),
+            "Orbit Browser MCP".to_string(),
             serde_json::json!({
                 "command": "npx",
                 "args": ["-y", "search-mcp-server@latest"],
@@ -94,7 +94,7 @@ pub fn migrate_mcp_servers(
             }),
         );
         if let Err(e) = result {
-            log::error!("Failed to add Jan Browser MCP server config: {e}");
+            log::error!("Failed to add Orbit Browser MCP server config: {e}");
         }
     }
     if mcp_version < 3 {
@@ -455,7 +455,7 @@ fn proxy_server_running<R: Runtime>(app: &AppHandle<R>) -> bool {
 
 #[cfg(feature = "desktop")]
 pub fn setup_tray<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<TrayIcon<R>> {
-    let show_i = MenuItem::with_id(app, "open", "Open Jan", true, None::<&str>)?;
+    let show_i = MenuItem::with_id(app, "open", "Open Orbit", true, None::<&str>)?;
     let quit_i = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
     let separator_i = PredefinedMenuItem::separator(app)?;
     let menu = Menu::with_items(app, &[&show_i, &separator_i, &quit_i])?;

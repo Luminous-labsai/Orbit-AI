@@ -8,7 +8,7 @@ const host = vi.hoisted(() => ({
   unload: vi.fn(async () => undefined),
 }))
 
-vi.mock('@janhq/core', () => ({
+vi.mock('@orbit-ai/core', () => ({
   joinPath: async (parts: string[]) => parts.join('/'),
   fs: {
     readFileSync: async (path: string) => {
@@ -39,7 +39,7 @@ const pkg = (jan: Record<string, unknown> = {}) => ({
   },
 })
 
-const BUNDLE = 'var JanExtension = { activate: function () {} }'
+const BUNDLE = 'var OrbitExtension = { activate: function () {} }'
 
 const writePkg = (value: unknown) =>
   files.map.set(`${DIR}/package.json`, JSON.stringify(value))
@@ -60,10 +60,10 @@ beforeEach(() => {
 describe('readUnpacked', () => {
   it('reads the manifest and the jan.main bundle from the folder', async () => {
     writePkg(pkg())
-    files.map.set(`${DIR}/dist/index.js`, 'var JanExtension = {}')
+    files.map.set(`${DIR}/dist/index.js`, 'var OrbitExtension = {}')
     const unpacked = await readUnpacked(DIR)
     expect(unpacked.manifest).toMatchObject({ id: 'acme.hello', version: '0.1.0' })
-    expect(unpacked.bundle).toBe('var JanExtension = {}')
+    expect(unpacked.bundle).toBe('var OrbitExtension = {}')
   })
 
   it('accepts a ./ prefix and a trailing separator on the folder', async () => {
@@ -101,7 +101,7 @@ describe('readUnpacked', () => {
     }
   )
 
-  it('refuses a bundle that is not a single var JanExtension (hoisted declarations)', async () => {
+  it('refuses a bundle that is not a single var OrbitExtension (hoisted declarations)', async () => {
     writePkg(pkg())
     files.map.set(
       `${DIR}/dist/index.js`,
@@ -111,7 +111,7 @@ describe('readUnpacked', () => {
     expect(error.code).toBe('invalidBundle')
     expect(error.params).toMatchObject({
       file: 'dist/index.js',
-      error: expect.stringContaining('JanExtension'),
+      error: expect.stringContaining('OrbitExtension'),
     })
   })
 

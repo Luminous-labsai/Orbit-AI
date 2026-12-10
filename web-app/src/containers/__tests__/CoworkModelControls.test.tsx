@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { EngineManager } from '@janhq/core'
-import type { AIEngine } from '@janhq/core'
+import { EngineManager } from '@orbit-ai/core'
+import type { AIEngine } from '@orbit-ai/core'
 import { DefaultModelsService } from '@/services/models/default'
 import { useModelProvider } from '@/hooks/useModelProvider'
 import { useCoworkSessions } from '@/hooks/useCoworkSessions'
@@ -81,7 +81,7 @@ beforeEach(() => {
   useCoworkRun.setState({ runId: {} })
 })
 
-// janhq/jan-internal#517: Cowork runs tools without asking, so a model an
+// orbit-ai/jan-internal#517: Cowork runs tools without asking, so a model an
 // extension serves could reach any host through them.
 describe('Cowork providers', () => {
   it('refuses a provider an extension contributed', () => {

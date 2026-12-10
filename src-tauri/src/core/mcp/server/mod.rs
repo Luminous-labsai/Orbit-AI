@@ -1,4 +1,4 @@
-//! Jan as an MCP *server*: the built-in agent toolset offered to any other
+//! Orbit as an MCP *server*: the built-in agent toolset offered to any other
 //! agent that speaks MCP (Claude Code, Codex CLI, a custom orchestrator).
 //!
 //! This is the mirror of `core::mcp::helpers`, which consumes other people's
@@ -127,20 +127,20 @@ impl ServeOptions {
     }
 }
 
-/// The MCP server: Jan's built-in toolset behind a `ServerHandler`.
+/// The MCP server: Orbit's built-in toolset behind a `ServerHandler`.
 ///
 /// Cheap to clone (an `Arc` and one path), which is what the Streamable HTTP
 /// transport needs -- it builds a fresh handler per session from a factory.
 #[derive(Debug, Clone)]
-pub struct JanToolServer {
+pub struct OrbitToolServer {
     opts: Arc<ServeOptions>,
-    /// The Jan home, refused to every served tool whether or not `bash` is
+    /// The Orbit home, refused to every served tool whether or not `bash` is
     /// sandboxed: a served client is a program, not a user at the terminal,
     /// and there is no one here to approve reaching keys or hooks.
     hidden_root: Option<std::path::PathBuf>,
 }
 
-impl JanToolServer {
+impl OrbitToolServer {
     pub fn new(opts: ServeOptions) -> Self {
         Self {
             hidden_root: crate::core::agent::project::hidden_root(true),
@@ -234,7 +234,7 @@ impl JanToolServer {
         if !self.opts.served.is_served(name) {
             return (
                 format!(
-                    "ERROR: tool '{name}' is not served by this Jan MCP server. \
+                    "ERROR: tool '{name}' is not served by this Orbit MCP server. \
                      Mutating filesystem tools and the shell are opt-in."
                 ),
                 Vec::new(),
@@ -277,7 +277,7 @@ impl JanToolServer {
                 return (
                     tauri_plugin_agent_tools::tools::hidden_home_refusal(
                         name,
-                        "was refused: the Jan home",
+                        "was refused: the Orbit home",
                         &offered,
                     ),
                     Vec::new(),
@@ -335,12 +335,12 @@ fn image_block(data_url: &str) -> Option<ContentBlock> {
     Some(ContentBlock::image(payload.to_string(), mime.to_string()))
 }
 
-impl ServerHandler for JanToolServer {
+impl ServerHandler for OrbitToolServer {
     fn get_info(&self) -> ServerInfo {
         ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
             .with_server_info(Implementation::new("jan", env!("CARGO_PKG_VERSION")))
             .with_instructions(
-                "Jan's built-in agent tools, confined to one project root. Filesystem paths \
+                "Orbit's built-in agent tools, confined to one project root. Filesystem paths \
                  are resolved against that root and a path escaping it is refused. Tools that \
                  would need an interactive approval return an error instead of blocking.",
             )

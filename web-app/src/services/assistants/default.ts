@@ -3,7 +3,7 @@
  */
 
 import { getExtensionHost } from '@/lib/extensions/host'
-import { ServiceKeys, type Assistant } from '@janhq/core'
+import { ServiceKeys, type Assistant } from '@orbit-ai/core'
 import type { AssistantsService } from './types'
 
 const assistants = () => getExtensionHost().services.get(ServiceKeys.Assistants)

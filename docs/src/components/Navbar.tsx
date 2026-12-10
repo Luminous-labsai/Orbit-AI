@@ -6,7 +6,7 @@ import { FaDiscord, FaGithub } from 'react-icons/fa'
 import { FaXTwitter, FaLinkedinIn } from 'react-icons/fa6'
 import { ChevronDown } from 'lucide-react'
 import { Button } from './ui/button'
-import LogoJanSVG from '@/assets/icons/logo-jan.svg'
+import LogoOrbitSVG from '@/assets/icons/logo-jan.svg'
 import DocSearch from './DocSearch'
 import { useDownloadLink } from '@/hooks/useDownloadLink'
 
@@ -19,14 +19,14 @@ type MenuItem = {
 
 const MENU_ITEMS: MenuItem[] = [
   {
-    name: 'Jan',
+    name: 'Orbit',
     href: 'https://docs.jan.ai/desktop/quickstart',
     children: [
       {
-        name: 'Jan Desktop',
+        name: 'Orbit Desktop',
         href: 'https://docs.jan.ai/desktop/quickstart',
       },
-      { name: 'Jan Agent', href: 'https://docs.jan.ai/agent/quickstart' },
+      { name: 'Orbit Agent', href: 'https://docs.jan.ai/agent/quickstart' },
     ],
   },
   { name: 'Research', href: '/research' },
@@ -93,11 +93,11 @@ const Navbar = ({ noScroll }: { noScroll?: boolean }) => {
       <div className="flex nextra-wrap-container w-full mx-auto h-full justify-between items-center">
         <div>
           <a href="/" className="flex items-center gap-2">
-            <img src={LogoJanSVG.src} alt="Jan" className="w-6 h-6" />
+            <img src={LogoOrbitSVG.src} alt="Orbit" className="w-6 h-6" />
             <span
               className={cn('text-xl font-bold', !isLanding && '!text-black')}
             >
-              Jan
+              Orbit
             </span>
           </a>
         </div>
@@ -176,7 +176,7 @@ const Navbar = ({ noScroll }: { noScroll?: boolean }) => {
                       : 'bg-white text-black hover:bg-white hover:text-black'
                   )}
                 >
-                  Download Jan
+                  Download Orbit
                 </Button>
               </a>
             </li>
@@ -200,7 +200,7 @@ const Navbar = ({ noScroll }: { noScroll?: boolean }) => {
                   <FaXTwitter className="size-5" />
                 </a>
                 <a
-                  href="https://github.com/janhq/jan"
+                  href="https://github.com/orbit-ai/jan"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="rounded-lg flex items-center justify-center"
@@ -267,8 +267,8 @@ const Navbar = ({ noScroll }: { noScroll?: boolean }) => {
               {/* Header with close button */}
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-2">
-                  <img src={LogoJanSVG.src} alt="Jan" className="w-6 h-6" />
-                  <span className="text-2xl font-bold text-black">Jan</span>
+                  <img src={LogoOrbitSVG.src} alt="Orbit" className="w-6 h-6" />
+                  <span className="text-2xl font-bold text-black">Orbit</span>
                 </div>
                 <button
                   className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200"
@@ -353,7 +353,7 @@ const Navbar = ({ noScroll }: { noScroll?: boolean }) => {
                   <FaXTwitter className="size-5" />
                 </a>
                 <a
-                  href="https://github.com/janhq/jan"
+                  href="https://github.com/orbit-ai/jan"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-black rounded-lg flex items-center justify-center"

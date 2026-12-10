@@ -1,10 +1,10 @@
-import { ExtensionError, type ExtensionErrorCode } from '@janhq/extension-api'
-import type * as Plugin from '@janhq/tauri-plugin-extensions-api'
+import { ExtensionError, type ExtensionErrorCode } from '@orbit-ai/extension-api'
+import type * as Plugin from '@orbit-ai/tauri-plugin-extensions-api'
 
 /**
  * The network path of installed extensions: the http commands of
  * tauri-plugin-extensions. Rust re-reads the grants from extensions.json,
- * keeps no cookie jar, refuses Jan's local API port and follows no
+ * keeps no cookie jar, refuses Orbit's local API port and follows no
  * redirect; the host follows them here, checking every hop.
  */
 export type ExtensionHttp = Pick<
@@ -170,7 +170,7 @@ const abortReason = (signal: AbortSignal): unknown =>
 
 /**
  * Aborts when any of `signals` does. `AbortSignal.any` needs WebKitGTK
- * 2.44 / Safari 17.4, older than some webviews Jan runs in. `dispose`
+ * 2.44 / Safari 17.4, older than some webviews Orbit runs in. `dispose`
  * detaches from the inputs, which may outlive the request (the extension's
  * stop signal does).
  */

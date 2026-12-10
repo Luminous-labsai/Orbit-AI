@@ -1,4 +1,4 @@
-"""Give Jan Agent a tool that your Python code executes.
+"""Give Orbit Agent a tool that your Python code executes.
 
 Declares `get_weather` with `--host-tools`, checks the run advertised it,
 approves the permission prompt for it (the run is started with `--safe`, so
@@ -19,7 +19,7 @@ import tempfile
 
 JAN = os.environ.get("JAN_BIN", "jan")
 
-# What the model sees, as `host__get_weather`. Jan validates the declaration
+# What the model sees, as `host__get_weather`. Orbit validates the declaration
 # before the run starts; the arguments are validated by your code, below.
 TOOLS = [
     {

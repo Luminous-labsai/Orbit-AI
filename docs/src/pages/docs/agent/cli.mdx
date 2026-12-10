@@ -1,10 +1,10 @@
 ---
 title: CLI Reference
-description: Every Jan Agent flag and subcommand, including headless runs for scripts and CI.
+description: Every Orbit Agent flag and subcommand, including headless runs for scripts and CI.
 keywords:
   [
-    Jan,
-    Jan Agent,
+    Orbit,
+    Orbit Agent,
     CLI,
     command line,
     headless,
@@ -254,7 +254,7 @@ record is identity, not content:
 | `run_id` | The run that made the request. Absent for the main run, set to the subagent's own id for a child's turns |
 | `session_id` | The session the request belongs to, as the `init` record names it. The correlation id the request itself carries is derived from it |
 | `provider`, `model`, `api_type` | The configured provider the model resolved to, the bare model id the upstream receives, and the wire API the body is built for (`anthropic`, `google`, `openai-responses`; absent when the body is chat/completions) |
-| `request_sha256` | SHA-256 of the request body as Jan built it, as canonical JSON: every object's keys sorted, recursively, so re-encoding the same members in another order gives the same digest. The whole request's identity, so two runs are comparable even when something this record does not itemize changed |
+| `request_sha256` | SHA-256 of the request body as Orbit built it, as canonical JSON: every object's keys sorted, recursively, so re-encoding the same members in another order gives the same digest. The whole request's identity, so two runs are comparable even when something this record does not itemize changed |
 | `body_bytes` | The canonical body's serialized length, measured before the provider adapter serializes it its own way. Key order does not change it, so it describes the built body either way |
 | `tools_sha256` | SHA-256 of the `tools` array as sent, canonical JSON in the same sense. Absent when the request carries no non-empty tool list. The tool array can change while the model id does not, which is why it is hashed separately from the body |
 | `images` | One entry per image in the body, in order. Absent when there are none |
@@ -276,7 +276,7 @@ flight -- the TUI's `/compact`, a `/goal` evaluation between turns -- has no run
 is not reported.
 
 The record deliberately carries no prompt, completion, header, or credential -- `request_sha256` is
-how the two sides agree they are talking about the same request. The digest covers the body Jan
+how the two sides agree they are talking about the same request. The digest covers the body Orbit
 built, before the provider's adapter serializes it into that provider's own shape and appends the
 transport fields it owns (`stream`, `stream_options`), so it is stable for a given run and
 comparable across runs against the same provider -- and a harness that records what the provider
@@ -461,7 +461,7 @@ It takes the same `--provider`, `--api-key` and `--base-url` flags as `run`. The
 
 ### `rpc`
 
-Run one long-lived Jan process with multiple addressable sessions over LF-delimited JSON-RPC on stdin/stdout. `jan cli agent rpc` prints **protocol lines only** to stdout. The first request is `initialize` with `protocolVersion: 1` and a `clientInfo` name/version; wait for its response, then send the `initialized` notification before any other method. Calling a method early returns `-32002`.
+Run one long-lived Orbit process with multiple addressable sessions over LF-delimited JSON-RPC on stdin/stdout. `jan cli agent rpc` prints **protocol lines only** to stdout. The first request is `initialize` with `protocolVersion: 1` and a `clientInfo` name/version; wait for its response, then send the `initialized` notification before any other method. Calling a method early returns `-32002`.
 
 ```bash
 jan cli agent rpc
@@ -676,7 +676,7 @@ jan cli models list
 ]
 ```
 
-This includes providers inherited from Jan Desktop, so it can list models even when
+This includes providers inherited from Orbit Desktop, so it can list models even when
 `jan config list` shows none of its own.
 
 `info` carries whatever the provider published about the model the last time its list was
@@ -702,7 +702,7 @@ so, rather than leaving you to meet it as a 404 on the next run. The command exi
 provider could not be listed - including a `--provider` that names nothing refreshable - so a
 partial refresh is never reported as a complete one.
 
-Only providers with an entry in `~/.jan/config.toml` are refreshed. A provider inherited from Jan
+Only providers with an entry in `~/.jan/config.toml` are refreshed. A provider inherited from Orbit
 Desktop has nothing here to rewrite, so it is left alone; add it with `jan config set` first if you
 want its list kept current.
 
@@ -714,10 +714,10 @@ way. <kbd>Ctrl</kbd>+<kbd>R</kbd> inside the picker runs the full replacing refr
 
 ## `jan cli mcp`
 
-Manage Model Context Protocol servers in the shared `mcp_config.json` -- the same store Jan
+Manage Model Context Protocol servers in the shared `mcp_config.json` -- the same store Orbit
 Desktop and the interactive console read. Servers you add or enable here are available in both.
 
-The desktop-only `Jan Browser MCP` bridge is never listed or editable from the CLI.
+The desktop-only `Orbit Browser MCP` bridge is never listed or editable from the CLI.
 
 ```bash
 jan cli mcp list                            # JSON, env/header values redacted
@@ -758,7 +758,7 @@ See [MCP](/docs/agent/mcp).
 
 ## `jan mcp serve`
 
-The other direction: serve Jan's own built-in tools to another MCP client. One project root, fixed
+The other direction: serve Orbit's own built-in tools to another MCP client. One project root, fixed
 at startup; a path argument that escapes it is refused.
 
 ```bash
@@ -782,7 +782,7 @@ The default set touches no project file, and the two classes that can change the
 the caller is another program, so anything that would wait for an approval returns an error rather
 than blocking. On `http` the listener is loopback-only and every request must carry the token.
 
-See [Serving Jan's own tools](/docs/agent/mcp#serving-jans-own-tools).
+See [Serving Orbit's own tools](/docs/agent/mcp#serving-jans-own-tools).
 
 ## `jan acp`
 

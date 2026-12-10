@@ -1,29 +1,29 @@
 ---
-title: Jan-v3.5-4B
-description: The first Jan personality — a 4B model fine-tuned for math reasoning with a distinct conversational identity.
+title: Orbit-v3.5-4B
+description: The first Orbit personality — a 4B model fine-tuned for math reasoning with a distinct conversational identity.
 ---
 
 import ResearchPostLayout from '@/components/ResearchPostLayout'
-import OpenInJanButton from '@/components/OpenInJanButton'
+import OpenInOrbitButton from '@/components/OpenInOrbitButton'
 
-<ResearchPostLayout title="Jan-v3.5-4B">
+<ResearchPostLayout title="Orbit-v3.5-4B">
 
-![Jan-v3.5-4B](/assets/images/research/jan-v3-5-4b-banner.png)
+![Orbit-v3.5-4B](/assets/images/research/jan-v3-5-4b-banner.png)
 
-Jan-v3.5-4B is the first Jan personality: a 4-billion parameter fine-tuned
-variant of [Jan-v3-4B-base-instruct](/research/jan-v3-4b), specialized in
+Orbit-v3.5-4B is the first Orbit personality: a 4-billion parameter fine-tuned
+variant of [Orbit-v3-4B-base-instruct](/research/jan-v3-4b), specialized in
 mathematical reasoning while incorporating a distinct conversational personality
 developed by Menlo Research.
 
 This model enhances the base Qwen3-4B architecture with improved math
 problem-solving capabilities and a deliberately crafted identity. Rather than
-functioning as a neutral assistant, Jan-v3.5-4B uses casual, direct language
+functioning as a neutral assistant, Orbit-v3.5-4B uses casual, direct language
 with lowercase-by-default styling and maintains an authentic conversational
 tone.
 
-<OpenInJanButton href="https://huggingface.co/janhq/Jan-v3.5-4B">
+<OpenInOrbitButton href="https://huggingface.co/orbit-ai/Orbit-v3.5-4B">
   View on Hugging Face →
-</OpenInJanButton>
+</OpenInOrbitButton>
 
 ## Key Features
 
@@ -33,7 +33,7 @@ tone.
 - **Distinctive voice**: self-aware humor, direct communication style, avoids corporate phrasing
 - **Attention mechanism**: 32 query heads with 8 key-value heads (GQA)
 
-![Jan-v3.5-4B before/after comparison](/assets/images/research/jan-v3-5-4b-comparison.png)
+![Orbit-v3.5-4B before/after comparison](/assets/images/research/jan-v3-5-4b-comparison.png)
 
 ## Recommended Parameters
 
@@ -45,12 +45,12 @@ top_k: 20
 
 ## Usage
 
-Jan-v3.5-4B supports deployment via:
+Orbit-v3.5-4B supports deployment via:
 
 - Transformers library with pipeline or direct model loading
 - vLLM server with tool-calling capabilities
 - llama.cpp with quantized variants
-- Jan Desktop application integration
+- Orbit Desktop application integration
 
 ## Limitations & Scope
 
@@ -60,9 +60,9 @@ Jan-v3.5-4B supports deployment via:
 
 ## Links
 
-- [Hugging Face model card](https://huggingface.co/janhq/Jan-v3.5-4B)
-- [GitHub](https://github.com/janhq/jan)
-- [Jan App](https://jan.ai/)
+- [Hugging Face model card](https://huggingface.co/orbit-ai/Orbit-v3.5-4B)
+- [GitHub](https://github.com/orbit-ai/jan)
+- [Orbit App](https://jan.ai/)
 - License: Apache 2.0
 
 </ResearchPostLayout>

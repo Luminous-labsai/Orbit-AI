@@ -1,7 +1,7 @@
 ---
 title: Project Config
 description: AGENTS.md and agent.toml - per-project instructions, model, budget, and tool policy.
-keywords: [Jan, Jan Agent, agent.toml, AGENTS.md, JAN.md, project config, instructions, budget]
+keywords: [Orbit, Orbit Agent, agent.toml, AGENTS.md, JAN.md, project config, instructions, budget]
 ---
 
 import { Callout } from 'nextra/components'
@@ -40,13 +40,13 @@ jan cli agent status --project .
 ```
 
 <Callout type="tip">
-Commit `AGENTS.md` so the whole team gets the same instructions. It is the only file Jan keeps in the
+Commit `AGENTS.md` so the whole team gets the same instructions. It is the only file Orbit keeps in the
 project; everything in the store is per user and stays out of your repository.
 </Callout>
 
 ## Where state lives / migration
 
-Older versions kept this state inside the project, in `<project>/.jan/agent/`. When Jan starts in a
+Older versions kept this state inside the project, in `<project>/.jan/agent/`. When Orbit starts in a
 workspace that still has one, it moves `.jan/agent` into the project's store automatically and says
 so. It never merges: if the store already has content, the old folder is left alone with a warning,
 for you to merge or delete by hand. Any other files in `.jan/` are left in place and listed. A
@@ -70,15 +70,15 @@ This is a Rust workspace. `cargo test` must pass before you call anything done.
 Write it as rules, not prose. Things that are true every time belong here; a procedure for one kind
 of task belongs in a [skill](/docs/agent/skills).
 
-Jan reads it from the project root and each of its ancestors; the nearest file wins. Write one by
+Orbit reads it from the project root and each of its ancestors; the nearest file wins. Write one by
 hand or with `/init`, which writes `AGENTS.md`. Other coding agents read `AGENTS.md` too, so one file
 serves them all.
 
 ### JAN.md and CLAUDE.md
 
-Jan reads one file per directory on that same walk:
+Orbit reads one file per directory on that same walk:
 
-1. `JAN.md`, if it is there and not empty. This is Jan's legacy name. It still wins, so a project
+1. `JAN.md`, if it is there and not empty. This is Orbit's legacy name. It still wins, so a project
    that already has one loads exactly what it did before, and `/init` keeps editing it. Rename it to
    `AGENTS.md` whenever you like.
 2. Otherwise `AGENTS.md`.
@@ -103,7 +103,7 @@ Only `AGENTS.md` and `CLAUDE.md` are recognised. The files are re-read at the st
 `/reload system-prompt` lists what the next run will load, with fallbacks marked.
 
 <Callout type="warning">
-A file written for another agent can mention that agent's own tools or commands. If Jan follows
+A file written for another agent can mention that agent's own tools or commands. If Orbit follows
 something meant for another tool, edit the file, write a `JAN.md` (it shadows the other file), or
 set `fallback_files = []`.
 </Callout>
@@ -112,7 +112,7 @@ set `fallback_files = []`.
 
 ```toml
 [agent]
-# model = "Jan-V4"
+# model = "Orbit-V4"
 # context_window = 128000
 # compaction_ratio = 0.8  # share of the window a prompt may fill before compacting
 # compaction_reserve_tokens = 16384  # absolute headroom instead, in tokens; wins over compaction_ratio
@@ -186,7 +186,7 @@ The TUI then prunes at startup under that project's `thread_retention_days` and 
 
 ### `[provider]`
 
-A project-local provider override, winning over `~/.jan/config.toml` and anything inherited from Jan
+A project-local provider override, winning over `~/.jan/config.toml` and anything inherited from Orbit
 Desktop. Most projects don't need it. See [Providers](/docs/agent/providers#per-project-override).
 
 | Key | Default | Description |

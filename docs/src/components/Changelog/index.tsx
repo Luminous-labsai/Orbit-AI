@@ -15,7 +15,7 @@ const Changelog = () => {
         </h1>
         <div className="text-black/60 dark:text-white/60">
           <p className="text-base mt-2 leading-relaxed">
-            Latest release updates from the Jan team.
+            Latest release updates from the Orbit team.
           </p>
         </div>
         <div className="w-full lg:w-3/4 mx-auto text-left">
@@ -55,7 +55,7 @@ const Changelog = () => {
                               </p>
                             )}
                             <p className="mt-2 text-black/60 dark:text-white/60 text-medium">
-                              New release Jan App v{log?.version}
+                              New release Orbit App v{log?.version}
                             </p>
                           </div>
                         </div>
@@ -71,7 +71,7 @@ const Changelog = () => {
 
       <div className="text-center">
         <Link
-          href="https://github.com/janhq/jan/releases"
+          href="https://github.com/orbit-ai/jan/releases"
           target="_blank"
           className="dark:nx-bg-neutral-900 dark:text-white bg-black text-white hover:text-white justify-center dark:border dark:border-neutral-800 flex-shrink-0 px-4 py-3 rounded-xl inline-flex items-center"
         >

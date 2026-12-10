@@ -176,8 +176,8 @@ vi.mock('@/hooks/useChatAttachments', () => ({
   ),
 }))
 
-vi.mock('@/hooks/useJanBrowserExtension', () => ({
-  useJanBrowserExtension: () => ({
+vi.mock('@/hooks/useOrbitBrowserExtension', () => ({
+  useOrbitBrowserExtension: () => ({
     hasConfig: false,
     isActive: false,
     isLoading: false,
@@ -224,7 +224,7 @@ vi.mock('@/stores/message-queue-store', () => ({
   useMessageQueue: useMessageQueueImpl,
 }))
 
-vi.mock('@janhq/core', () => ({
+vi.mock('@orbit-ai/core', () => ({
   ServiceKeys: { VectorDB: { id: 'vector-db' } },
   fs: {
     existsSync: vi.fn().mockResolvedValue(false),
@@ -261,7 +261,7 @@ vi.mock('@/containers/DropdownToolsAvailable', () => ({
 vi.mock('@/containers/AvatarEmoji', () => ({
   AvatarEmoji: () => <span data-testid="stub-avatar" />,
 }))
-vi.mock('@/containers/dialogs/JanBrowserExtensionDialog', () => ({
+vi.mock('@/containers/dialogs/OrbitBrowserExtensionDialog', () => ({
   __esModule: true,
   default: () => null,
 }))

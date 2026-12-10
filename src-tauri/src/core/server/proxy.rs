@@ -2416,7 +2416,7 @@ fn is_insecure_public_bind(host: &str, api_key: &str) -> bool {
 
 /// Convert a TCP bind failure into a user-facing message. Address-in-use
 /// (Windows error 10048 / WSAEADDRINUSE, Unix EADDRINUSE) almost always means
-/// a leftover Jan process or another service still owns the port after a
+/// a leftover Orbit process or another service still owns the port after a
 /// restart, so name the port and the remedy instead of surfacing a bare OS
 /// errno. Any other error is passed through unchanged.
 fn map_bind_error(
@@ -2425,7 +2425,7 @@ fn map_bind_error(
 ) -> Box<dyn std::error::Error + Send + Sync> {
     if err.kind() == std::io::ErrorKind::AddrInUse {
         let msg = format!(
-            "Port {port} ({addr}) is already in use. A previous Jan process may still be \
+            "Port {port} ({addr}) is already in use. A previous Orbit process may still be \
              running or another application may be using the port. Close the leftover \
              process and try again, or pick a different port in Settings > Local API Server.",
             port = addr.port()
@@ -2586,7 +2586,7 @@ async fn start_server_internal(
             return Err(map_bind_error(addr, e));
         }
     };
-    log::info!("Jan API server started on http://{addr}");
+    log::info!("Orbit API server started on http://{addr}");
 
     let server_task = tokio::spawn(async move {
         loop {
@@ -2655,7 +2655,7 @@ async fn start_server_internal(
 
     *handle_guard = Some(server_task);
     let actual_port = addr.port();
-    log::info!("Jan API server started successfully on port {actual_port}");
+    log::info!("Orbit API server started successfully on port {actual_port}");
     Ok(actual_port)
 }
 
@@ -2667,7 +2667,7 @@ pub async fn stop_server(
     if let Some(handle) = handle_guard.take() {
         handle.abort();
         *handle_guard = None;
-        log::info!("Jan API server stopped");
+        log::info!("Orbit API server stopped");
     } else {
         log::debug!("Server was not running");
     }

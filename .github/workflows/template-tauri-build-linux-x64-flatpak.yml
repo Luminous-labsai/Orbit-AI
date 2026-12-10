@@ -142,7 +142,7 @@ jobs:
             cat ./src-tauri/tauri.conf.json
 
             # Update Cargo.toml
-            ctoml ./src-tauri/Cargo.toml package.name "Jan-${{ inputs.channel }}"
+            ctoml ./src-tauri/Cargo.toml package.name "Orbit-${{ inputs.channel }}"
             ctoml ./src-tauri/Cargo.toml dependencies.tauri.features[] "devtools"
             echo "------------------"
             cat ./src-tauri/Cargo.toml
@@ -188,8 +188,8 @@ jobs:
         id: packageinfo
         run: |
           cd ./src-tauri/target/release/bundle
-          DEB_FILE_NAME=Jan_${{ inputs.new_version }}_amd64.deb
-          DEB_SIG=$(cat deb/Jan_${{ inputs.new_version }}_amd64.deb.sig)
+          DEB_FILE_NAME=Orbit_${{ inputs.new_version }}_amd64.deb
+          DEB_SIG=$(cat deb/Orbit_${{ inputs.new_version }}_amd64.deb.sig)
 
           echo "DEB_SIG=$DEB_SIG" >> $GITHUB_OUTPUT
           echo "DEB_FILE_NAME=$DEB_FILE_NAME" >> $GITHUB_OUTPUT

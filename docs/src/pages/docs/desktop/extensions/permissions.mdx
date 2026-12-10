@@ -1,9 +1,9 @@
 ---
 title: Extension Permissions
-description: Every permission a Jan extension can request, its risk level and what it allows.
+description: Every permission a Orbit extension can request, its risk level and what it allows.
 keywords:
   [
-    Jan,
+    Orbit,
     extensions,
     permissions,
     network access,
@@ -15,7 +15,7 @@ import { Callout } from 'nextra/components'
 # Extension Permissions
 
 An extension lists the permissions it needs in the `jan.permissions` field of its
-manifest. Jan shows them with a risk level before you install it, and every call
+manifest. Orbit shows them with a risk level before you install it, and every call
 the extension makes is checked against what you granted. Installing means
 granting everything the extension requests; afterwards you can revoke
 individual permissions on its Details page.
@@ -61,13 +61,13 @@ Host names are lowercase. Rules that apply to every request:
   http.
 - URLs with a user name or password are refused.
 - Ports are not checked: a grant for a host covers every port on it.
-- **Jan's own Local API Server is always blocked.** Its port on `localhost` and
+- **Orbit's own Local API Server is always blocked.** Its port on `localhost` and
   `127.0.0.1` is refused whatever the grant, because it serves requests with
   your provider keys. The consent dialog notes this next to `network:*` and a
   local grant, and says that every other local port is reachable. `[::1]` and
-  other loopback addresses are reachable only over https, which Jan's server
+  other loopback addresses are reachable only over https, which Orbit's server
   does not speak.
-- Redirects are not followed automatically. Jan checks every hop against the
+- Redirects are not followed automatically. Orbit checks every hop against the
   grants (at most 5 redirects) and drops non-safelisted headers once a redirect
   leaves the original origin.
 - No cookies are sent or stored, and the extension cannot set `Host`,
@@ -86,13 +86,13 @@ honouring `NO_PROXY`) or your system proxy, including requests to local hosts.
   the tool toggles and approval prompts, so an extension cannot pose as an MCP
   server you already trust. The model sees them under a hashed name of the
   form `x_<hash>__<tool name>`.
-- A contributed provider is listed as `<extension id>/<provider id>`. Jan runs
+- A contributed provider is listed as `<extension id>/<provider id>`. Orbit runs
   inference against the provider's `baseUrl` itself, on the extension's network
   path, so revoking the `network:` grant for that host stops it.
 
 ## Development folders
 
 A folder loaded with **Load unpacked** (development builds only) is granted
-everything its manifest requests after you confirm the list, until Jan
+everything its manifest requests after you confirm the list, until Orbit
 restarts. It has no network path: `ctx.http.fetch` fails and its providers
 cannot be chatted with. See [Build an Extension](/docs/desktop/extensions/develop).

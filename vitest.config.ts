@@ -18,7 +18,7 @@ export default defineConfig({
       './extensions/assistant-extension',
       './extensions/download-extension',
       './extensions/llamacpp-extension',
-      // mlx depends on @janhq/tauri-plugin-mlx-api, which only resolves on
+      // mlx depends on @orbit-ai/tauri-plugin-mlx-api, which only resolves on
       // macOS; skip its project elsewhere to avoid a resolve failure.
       ...(process.platform === 'darwin' ? ['./extensions/mlx-extension'] : []),
       './extensions/rag-extension',
@@ -27,7 +27,7 @@ export default defineConfig({
       // extension so it runs on every OS, including where mlx is skipped.
       {
         test: {
-          name: '@janhq/extensions',
+          name: '@orbit-ai/extensions',
           root: './extensions',
           include: ['*.test.ts'],
           environment: 'node',

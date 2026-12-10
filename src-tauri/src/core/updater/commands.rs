@@ -30,7 +30,7 @@ pub async fn check_for_app_updates(
 
     // Only return update info if the version is actually newer
     if let Some(ref info) = update_info {
-        // The feed leaves out platforms Jan no longer supports (Intel Macs).
+        // The feed leaves out platforms Orbit no longer supports (Intel Macs).
         // Offering the version anyway would show the update dialog and then
         // fail the download, since tauri-plugin-updater picks the asset by
         // the same platform key and returns TargetNotFound.
@@ -116,7 +116,7 @@ mod tests {
     use serde_json::json;
 
     fn entry() -> serde_json::Value {
-        json!({ "url": "https://example.com/Jan.app.tar.gz", "signature": "sig" })
+        json!({ "url": "https://example.com/Orbit.app.tar.gz", "signature": "sig" })
     }
 
     #[test]

@@ -22,8 +22,8 @@ describe('api-report.d.ts', () => {
       .replace(/\r\n/g, '\n')
     expect(
       committed,
-      'The public API of @janhq/extension-api changed. Review the change, then ' +
-        'run `yarn workspace @janhq/extension-api api-report` and commit ' +
+      'The public API of @orbit-ai/extension-api changed. Review the change, then ' +
+        'run `yarn workspace @orbit-ai/extension-api api-report` and commit ' +
         'api-report.d.ts.'
     ).toBe(fresh)
   }, 60_000)

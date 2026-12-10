@@ -38,7 +38,7 @@ describe('buildCoworkSystemPrompt', () => {
 
   // #8882: an attached folder is the working directory, so the prompt names it
   // as the root relative paths resolve against -- not the sandbox, which would
-  // send bare-named artifacts into Jan's data folder.
+  // send bare-named artifacts into Orbit's data folder.
   it('makes the attached folder the working directory relative paths resolve against', () => {
     const p = buildCoworkSystemPrompt(opts({ readOnlyFolder: '/home/u/repo' }))
     expect(p).toMatch(/working directory[^]*\/home\/u\/repo/)
@@ -99,7 +99,7 @@ describe('buildCoworkSystemPrompt', () => {
     )
     expect(p).toContain('# Environment')
     expect(p).toContain('- OS: linux (x86_64)')
-    expect(p).toContain('- App: Jan v0.7.0 (desktop)')
+    expect(p).toContain('- App: Orbit v0.7.0 (desktop)')
     expect(p).toContain("- Today's date: Tue Sep 02 2026")
     expect(p).toContain('- User locale: en-US')
     expect(buildCoworkSystemPrompt(opts())).not.toContain('# Environment')

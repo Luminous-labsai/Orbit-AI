@@ -33,7 +33,7 @@ import { useAppState } from '@/hooks/useAppState'
 import { SESSION_STORAGE_PREFIX, TEMPORARY_CHAT_ID } from '@/constants/chat'
 import { useChat } from '@/hooks/use-chat'
 import { useModelProvider } from '@/hooks/useModelProvider'
-import { engineSlotsIdle } from '@janhq/tauri-plugin-llamacpp-api'
+import { engineSlotsIdle } from '@orbit-ai/tauri-plugin-llamacpp-api'
 import { useInterfaceSettings } from '@/hooks/useInterfaceSettings'
 import {
   deriveToolOutputCap,
@@ -77,7 +77,7 @@ import {
   ThreadMessage,
   MessageStatus,
   ChatCompletionRole,
-} from '@janhq/core'
+} from '@orbit-ai/core'
 import {
   createImageAttachment,
   createAudioAttachment,
@@ -113,7 +113,7 @@ import {
 } from '@/lib/chatFinish'
 import { Button } from '@/components/ui/button'
 import { IconAlertCircle, IconRefresh, IconLoader2 } from '@tabler/icons-react'
-import { consentConsume } from '@janhq/tauri-plugin-agent-tools-api'
+import { consentConsume } from '@orbit-ai/tauri-plugin-agent-tools-api'
 import {
   useToolApprovalRequests,
   type ApprovalOptions,
@@ -135,7 +135,7 @@ import { route } from '@/constants/routes'
 import { CoworkWorkspacePill } from '@/containers/CoworkWorkspacePill'
 import { getExtensionHost } from '@/lib/extensions/host'
 import { extensionAuthorOf } from '@/lib/extensions/authorship'
-import { ServiceKeys } from '@janhq/core'
+import { ServiceKeys } from '@orbit-ai/core'
 import { Shimmer } from '@/components/ai-elements/shimmer'
 import { useMessageQueue } from '@/stores/message-queue-store'
 import { generateThreadTitle } from '@/lib/thread-title-summarizer'
@@ -424,7 +424,7 @@ function webRoute(toolName: string): 'builtin' | 'disabled' | 'other' {
   )
 }
 
-// Internal tools never prompt: RAG and the native web tools are Jan's own, and
+// Internal tools never prompt: RAG and the native web tools are Orbit's own, and
 // the built-in tools are gated in Rust (execute_tool refuses anything needing
 // approval), so only workspace-confined calls ever reach here. Two exceptions
 // ask. The web tools on a turn an extension's provider serves: there the model

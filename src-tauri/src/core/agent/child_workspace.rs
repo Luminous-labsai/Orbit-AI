@@ -35,7 +35,7 @@
 //! own worktrees.
 //!
 //! Beside the checkouts, out of every child's reach, `.meta/<id>.json` records
-//! what Jan made and `.meta/<id>.lock` is held by the process that owns it, so
+//! what Orbit made and `.meta/<id>.lock` is held by the process that owns it, so
 //! a startup sweep can settle what a crashed session left without touching a
 //! live one's. Removed checkouts are renamed into `.trash`, which that sweep
 //! empties, so nobody waits on deleting them.
@@ -267,7 +267,7 @@ pub(crate) struct ChildScope {
 
 /// `~/.jan/worktrees/<slug>` for the repository `root` belongs to: its
 /// subagents' worktrees and their shared build directory. Keyed on the main
-/// checkout's top level, so a session running in a Jan worktree or in any
+/// checkout's top level, so a session running in a Orbit worktree or in any
 /// subdirectory finds the same one, and so the slug is the one `project_key`
 /// checks a clone's alternates (which name that top level) against.
 pub(crate) fn project_worktrees_dir(root: &Path) -> Option<PathBuf> {
@@ -421,7 +421,7 @@ fn lock_build_cache(dir: &Path) -> Option<std::fs::File> {
 
 /// The directory the parent's sandboxed tools may read its children's
 /// worktrees through, created so the sandbox has something to bind. `None`
-/// outside the CLI build or when there is no Jan home.
+/// outside the CLI build or when there is no Orbit home.
 pub(crate) fn parent_read_root(root: &Path) -> Option<PathBuf> {
     if !cfg!(feature = "cli") {
         return None;
@@ -716,7 +716,7 @@ pub(crate) enum CheckoutState {
     /// Clean, and everything it committed (if anything) is in the user's
     /// repository: removing it loses nothing.
     Removable { commits: u64 },
-    /// No longer what Jan made, or git cannot read it: never removed.
+    /// No longer what Orbit made, or git cannot read it: never removed.
     Unreadable { why: String },
 }
 
@@ -821,7 +821,7 @@ fn plus_build_output(bytes: u64) -> String {
 /// anything: what `/worktrees` shows, and what every removal decides by.
 #[cfg(feature = "cli")]
 fn classify(wt: &ChildWorktree) -> CheckoutState {
-    // A checkout that is no longer what Jan made is never removed: what it
+    // A checkout that is no longer what Orbit made is never removed: what it
     // holds cannot be read without trusting it.
     let checkout = match checkout(wt) {
         Ok(checkout) => checkout,
@@ -881,7 +881,7 @@ fn in_users_branch(wt: &ChildWorktree, checkout: &crate::core::agent::git::Check
         .is_some_and(|tip| checkout.commits_anywhere(&tip) == Some(0))
 }
 
-/// Where Jan keeps what it knows of each checkout of a project: beside the
+/// Where Orbit keeps what it knows of each checkout of a project: beside the
 /// checkouts, out of every child's write roots (a child can rewrite anything
 /// in its own checkout, so nothing there may say what to fetch from).
 const META_DIR: &str = ".meta";
@@ -915,7 +915,7 @@ fn forget_meta_at(dir: &Path, id: &str) {
     let _ = std::fs::remove_file(meta_file(dir, id, "lock"));
 }
 
-/// What Jan recorded about a subagent checkout when it made it, so a later
+/// What Orbit recorded about a subagent checkout when it made it, so a later
 /// process can settle it after this one died.
 #[cfg(feature = "cli")]
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
@@ -1097,8 +1097,8 @@ fn worktree_branch(_wt: &ChildWorktree) -> Option<String> {
     None
 }
 
-/// `wt` as Jan's git must be run in it: opened only while it is still the
-/// repository Jan made. Every git call Jan makes in a child's checkout goes
+/// `wt` as Orbit's git must be run in it: opened only while it is still the
+/// repository Orbit made. Every git call Orbit makes in a child's checkout goes
 /// through here, unsandboxed, so it never honors what the child rewrote. The
 /// error says why not, for the user.
 #[cfg(feature = "cli")]
@@ -1153,7 +1153,7 @@ fn create(
         },
     };
     let dir = project_worktrees_dir(parent_root)
-        .ok_or_else(|| "could not resolve the Jan home for worktrees".to_string())?;
+        .ok_or_else(|| "could not resolve the Orbit home for worktrees".to_string())?;
     let mut last = String::new();
     for _ in 0..4 {
         let hex: String = uuid::Uuid::new_v4().simple().to_string()[..4].to_string();
@@ -1706,7 +1706,7 @@ pub(crate) fn trim_build_cache(root: &Path, cap: u64) -> Option<String> {
     }
     let dir = project_worktrees_dir(root)?;
     let target = dir.join(CARGO_TARGET);
-    // A link there is not Jan's to move.
+    // A link there is not Orbit's to move.
     if !std::fs::symlink_metadata(&target).is_ok_and(|m| m.is_dir()) || !larger_than(&target, cap)
     {
         return None;
@@ -1937,7 +1937,7 @@ impl CheckoutInfo {
 #[cfg(feature = "cli")]
 #[derive(Debug, Clone, Default, PartialEq, Eq, serde::Serialize)]
 pub(crate) struct WorktreesReport {
-    /// `~/.jan/worktrees/<slug>`, `None` without a Jan home.
+    /// `~/.jan/worktrees/<slug>`, `None` without a Orbit home.
     pub(crate) dir: Option<PathBuf>,
     pub(crate) checkouts: Vec<CheckoutInfo>,
     /// The shared build cache's size, `None` when there is none.
@@ -1959,7 +1959,7 @@ impl WorktreesReport {
     pub(crate) fn lines(&self) -> Vec<String> {
         let mut lines: Vec<String> = match &self.dir {
             Some(dir) => vec![format!("subagent worktrees in {}", display(dir))],
-            None => return vec!["no Jan home: there are no subagent worktrees".to_string()],
+            None => return vec!["no Orbit home: there are no subagent worktrees".to_string()],
         };
         if self.checkouts.is_empty() {
             lines.push("  no subagent checkouts".to_string());
@@ -2021,7 +2021,7 @@ fn worktrees_dir(root: &Path) -> Option<PathBuf> {
 }
 
 /// Every recorded checkout in `dir`, in id order, each held as [`Hold`]
-/// says. One without a record that describes it is not Jan's to judge, so is
+/// says. One without a record that describes it is not Orbit's to judge, so is
 /// left out, as the startup sweep leaves it.
 #[cfg(feature = "cli")]
 fn found_checkouts(dir: &Path, session: Option<&Session>) -> Vec<Found> {
@@ -3021,7 +3021,7 @@ mod git_tests {
     }
 
     /// A writer can swap its checkout's `.git` for a file `gitdir: <a dir it
-    /// made>` whose config runs a program (`core.fsmonitor`). Jan's own git in
+    /// made>` whose config runs a program (`core.fsmonitor`). Orbit's own git in
     /// that checkout runs unsandboxed, so it must neither follow the redirect
     /// nor remove the checkout, and the session-end line must say why it was
     /// kept.
@@ -3064,7 +3064,7 @@ mod git_tests {
         let _ = std::fs::remove_dir_all(wt.path.with_extension("orig.git"));
         let _ = std::fs::remove_dir_all(&wt.path);
         let _ = std::fs::remove_dir_all(&root);
-        assert!(!ran, "Jan's git ran the redirected repository's fsmonitor");
+        assert!(!ran, "Orbit's git ran the redirected repository's fsmonitor");
         assert!(still_there, "a tampered checkout is never removed");
         assert_eq!(kept.len(), 1, "{kept:?}");
         for line in live.iter().chain(&kept) {
@@ -3278,7 +3278,7 @@ mod git_tests {
     }
 
     /// Whatever a writer leaves in its own checkout's config, attributes,
-    /// hooks or a repository nested in it, Jan's own git (the listing, the
+    /// hooks or a repository nested in it, Orbit's own git (the listing, the
     /// session-end sweep, bringing the branch back) runs none of it, and the
     /// user's repository gains the branch and nothing else.
     #[cfg(unix)]
@@ -3346,7 +3346,7 @@ mod git_tests {
         let _ = std::fs::remove_file(&hook);
         let _ = std::fs::remove_file(&marker);
         let _ = std::fs::remove_dir_all(&root);
-        assert!(!ran, "Jan's git ran a program the child configured");
+        assert!(!ran, "Orbit's git ran a program the child configured");
         assert_eq!(kept.len(), 1, "{kept:?}");
         assert!(live[0].contains("2 commit(s)"), "{live:?}");
         assert_eq!(branch.as_deref(), Some(tip.as_str()), "the branch is in the user's repo");
@@ -4404,7 +4404,7 @@ mod git_tests {
         assert!(took < Duration::from_secs(4), "settling took {took:?}");
     }
 
-    /// What Jan needs to settle a worktree later is recorded beside it, where
+    /// What Orbit needs to settle a worktree later is recorded beside it, where
     /// the child cannot rewrite it, and marked once the worktree was reported.
     #[test]
     fn each_worktree_records_its_metadata_beside_not_inside_its_checkout() {

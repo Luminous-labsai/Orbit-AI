@@ -145,8 +145,8 @@ mod tests {
         assert_eq!(strip_verbatim_prefix(r"\\?\d:\"), r"d:\");
         assert_eq!(strip_verbatim_prefix(r"\\?\C:"), r"C:");
         assert_eq!(
-            strip_verbatim_prefix(r"\\?\UNC\server\share\Jan"),
-            r"\\server\share\Jan"
+            strip_verbatim_prefix(r"\\?\UNC\server\share\Orbit"),
+            r"\\server\share\Orbit"
         );
         assert_eq!(
             strip_verbatim_prefix(r"\\?\unc\server\share"),
@@ -154,11 +154,11 @@ mod tests {
         );
         // Already plain, or a verbatim form with no plain equivalent: unchanged.
         for same in [
-            r"C:\Users\u\Jan",
-            r"\\server\share\Jan",
-            r"\\?\Volume{0b1c2d3e-0000-0000-0000-100000000000}\Jan",
+            r"C:\Users\u\Orbit",
+            r"\\server\share\Orbit",
+            r"\\?\Volume{0b1c2d3e-0000-0000-0000-100000000000}\Orbit",
             r"\\?\GLOBALROOT\Device\x",
-            r"/Users/u/Jan",
+            r"/Users/u/Orbit",
             r"UNC\server\share",
             "",
         ] {

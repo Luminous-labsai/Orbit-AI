@@ -14,8 +14,8 @@ import {
   type PermissionString,
   type ProviderModel,
   type ValidatedManifest,
-} from '@janhq/extension-api'
-import { CancellationTokenSource } from '@janhq/extension-runtime'
+} from '@orbit-ai/extension-api'
+import { CancellationTokenSource } from '@orbit-ai/extension-runtime'
 import { z } from 'zod'
 import {
   appSettings,
@@ -26,13 +26,13 @@ import {
   fs,
   type InternalToolRegistry,
   type ServiceRegistry,
-} from '@janhq/core'
+} from '@orbit-ai/core'
 import { toast } from 'sonner'
 import { getServiceHub } from '@/hooks/useServiceHub'
 import { useLocalApiServer } from '@/hooks/useLocalApiServer'
 import { i18n } from '@/i18n/react-i18next-compat'
 import { loopbackFetch } from '@/lib/loopback-fetch'
-import * as extensionsPlugin from '@janhq/tauri-plugin-extensions-api'
+import * as extensionsPlugin from '@orbit-ai/tauri-plugin-extensions-api'
 import type { BuiltinExtension } from './builtins'
 import { createContext } from './context'
 import {
@@ -99,7 +99,7 @@ export interface HostedExtension {
 
 export interface SpawnWorkerOptions {
   manifest: ValidatedManifest
-  /** The extension's IIFE bundle (`format: 'iife', name: 'JanExtension'`). */
+  /** The extension's IIFE bundle (`format: 'iife', name: 'OrbitExtension'`). */
   bundle: string
   /** What the user granted; never more than the manifest requests. */
   grants: readonly PermissionString[]
@@ -119,7 +119,7 @@ export interface ExtensionHostOptions {
   installed?: InstalledRegistry
   /** Defaults to a blob-URL `Worker`; tests pass the sandbox harness. */
   createWorker?: CreateWorker
-  /** The port of Jan's local API server, which no extension may reach. */
+  /** The port of Orbit's local API server, which no extension may reach. */
   localApiPort?: () => number | undefined
 }
 
@@ -274,7 +274,7 @@ export class ExtensionHost {
       )
         throw new ExtensionError(
           'E_PERMISSION',
-          `The id '${manifest.id}' is reserved for Jan's built-in extensions`
+          `The id '${manifest.id}' is reserved for Orbit's built-in extensions`
         )
       const existing = this.entries.get(manifest.id)?.hosted
       if (existing?.state === 'active' || existing?.state === 'activating')
@@ -678,7 +678,7 @@ export class ExtensionHost {
 /**
  * The title of an extension's toast. The display name is the extension's
  * own claim, so it never stands alone: a fixed prefix keeps an extension
- * named "Jan" from passing for the app.
+ * named "Orbit" from passing for the app.
  */
 export const toastTitle = (extensionName: string) =>
   i18n.t('extensions:extensionLabel', { extension: extensionName })

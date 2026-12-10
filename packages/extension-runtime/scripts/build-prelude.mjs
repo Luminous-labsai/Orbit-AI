@@ -1,6 +1,6 @@
 // Bundles src/worker/prelude.ts into the IIFE that starts every extension
 // worker, and wraps it as a JS module whose default export is the source
-// text (`@janhq/extension-runtime/prelude-source`). The host needs the text,
+// text (`@orbit-ai/extension-runtime/prelude-source`). The host needs the text,
 // not the code: it composes prelude and bundle into one worker script.
 import { mkdir, rename, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'

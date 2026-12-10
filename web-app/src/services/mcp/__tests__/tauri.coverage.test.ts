@@ -119,12 +119,12 @@ describe('TauriMCPService – coverage', () => {
     })
   })
 
-  describe('checkJanBrowserExtensionConnected', () => {
+  describe('checkOrbitBrowserExtensionConnected', () => {
     it('invokes check_jan_browser_extension_connected', async () => {
       const { invoke } = await import('@tauri-apps/api/core')
       vi.mocked(invoke).mockResolvedValue(true)
 
-      const result = await svc.checkJanBrowserExtensionConnected()
+      const result = await svc.checkOrbitBrowserExtensionConnected()
 
       expect(invoke).toHaveBeenCalledWith('check_jan_browser_extension_connected')
       expect(result).toBe(true)

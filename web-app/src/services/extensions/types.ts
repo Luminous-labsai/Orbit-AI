@@ -11,14 +11,14 @@
 import type {
   PermissionString,
   ValidatedManifest,
-} from '@janhq/extension-api'
-import type * as Plugin from '@janhq/tauri-plugin-extensions-api'
+} from '@orbit-ai/extension-api'
+import type * as Plugin from '@orbit-ai/tauri-plugin-extensions-api'
 import type {
   Catalog,
   ExtensionSource,
   IndexSourceEntry as IndexSource,
   SourceList,
-} from '@janhq/tauri-plugin-extensions-api'
+} from '@orbit-ai/tauri-plugin-extensions-api'
 
 export type {
   Catalog,
@@ -30,7 +30,7 @@ export type {
   RemovedPin,
   SourceList,
   SourcesNotice,
-} from '@janhq/tauri-plugin-extensions-api'
+} from '@orbit-ai/tauri-plugin-extensions-api'
 
 /** What an update asks for beyond, and no longer needs from, the old grants. */
 export interface PermissionDiff {

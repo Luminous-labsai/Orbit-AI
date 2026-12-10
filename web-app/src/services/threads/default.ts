@@ -2,8 +2,8 @@
  * Default Threads Service - Web implementation
  */
 
-import type { Thread as StoredThread } from '@janhq/core'
-import { Emitter } from '@janhq/extension-api'
+import type { Thread as StoredThread } from '@orbit-ai/core'
+import { Emitter } from '@orbit-ai/extension-api'
 import type { ThreadsService } from './types'
 import { TEMPORARY_CHAT_ID } from '@/constants/chat'
 
@@ -130,7 +130,7 @@ export class DefaultThreadsService implements ThreadsService {
           ...e,
           model: toModelPayload(thread.model),
         })) ?? [
-          { model: toModelPayload(thread.model), id: 'jan', name: 'Jan' },
+          { model: toModelPayload(thread.model), id: 'jan', name: 'Orbit' },
         ],
         metadata: {
           ...thread.metadata,

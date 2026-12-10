@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "Jan Browser MCP": {
+    "Orbit Browser MCP": {
       "command": "npx",
       "args": ["-y", "search-mcp-server@latest"],
       "env": {

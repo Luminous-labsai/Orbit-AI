@@ -1,6 +1,6 @@
-import { validateManifest, type ValidatedManifest } from '@janhq/extension-api'
-import { assertBundleShape } from '@janhq/extension-runtime'
-import { fs, joinPath } from '@janhq/core'
+import { validateManifest, type ValidatedManifest } from '@orbit-ai/extension-api'
+import { assertBundleShape } from '@orbit-ai/extension-runtime'
+import { fs, joinPath } from '@orbit-ai/core'
 import { getExtensionHost, type HostedExtension } from './host'
 
 /**

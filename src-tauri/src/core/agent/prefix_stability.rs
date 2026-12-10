@@ -198,7 +198,7 @@ impl Project {
             "---\nname: example\ndescription: An example skill\n---\n\nSkill body.\n",
         )
         .unwrap();
-        // A user-scope skill (`~/.jan/skills`, janhq/jan-internal#394): the
+        // A user-scope skill (`~/.jan/skills`, orbit-ai/jan-internal#394): the
         // catalog layers it in, and it must be as byte-stable as a project one.
         // The test home is shared by the whole process, so the skill lives as
         // long as any fixture does and no longer.
@@ -875,7 +875,7 @@ impl ModelInvoker for RecordingSummarizer {
     }
 }
 
-/// (a) janhq/jan-internal#516: the compaction request is the request the run
+/// (a) orbit-ai/jan-internal#516: the compaction request is the request the run
 /// was about to send plus one instruction, so every byte of it -- tools,
 /// `tool_choice`, the volatile tail -- is a prefix the provider cached. The
 /// serialized side request starts with the serialized next request up to the

@@ -5,7 +5,7 @@ import {
   type Assistant,
   type AssistantService,
   type InternalExtensionContext,
-} from '@janhq/core'
+} from '@orbit-ai/core'
 import { activate } from './index'
 
 // In-memory filesystem behind ctx.internal.fs. Keys are the virtual paths the
@@ -91,7 +91,7 @@ const DEFAULT_PARAMETERS = {
 }
 
 const IDENTITY_LINE =
-  'You are Jan, a helpful AI assistant who assists users with their requests. Jan is trained by Menlo Research (https://www.menlo.ai).'
+  'You are Orbit, a helpful AI assistant who assists users with their requests. Orbit is trained by Menlo Research (https://www.menlo.ai).'
 
 // The seeded default, read back from a fresh activation.
 async function defaultAssistant(): Promise<Assistant> {
@@ -131,7 +131,7 @@ describe('activate', () => {
   it('seeds the default assistant with parameters when none are persisted', async () => {
     await activated()
     const seeded = readAssistant('jan')
-    expect(seeded.name).toBe('Jan')
+    expect(seeded.name).toBe('Orbit')
     expect(seeded.avatar).toBe('\u{1F44B}')
     expect(seeded.parameters).toEqual(DEFAULT_PARAMETERS)
   })
@@ -150,7 +150,7 @@ describe('getAssistants', () => {
     const result = await service.getAssistants()
     expect(result).toHaveLength(1)
     expect(result[0].id).toBe('jan')
-    expect(result[0].name).toBe('Jan')
+    expect(result[0].name).toBe('Orbit')
   })
 
   it('reads and parses stored assistants', async () => {
@@ -230,7 +230,7 @@ describe('migrations', () => {
   it('v2 adds default parameters; v3 then strips the identity preamble it added', async () => {
     seedAssistant('b', {
       id: 'b',
-      instructions: 'You are Jan, a helpful AI assistant. old body',
+      instructions: 'You are Orbit, a helpful AI assistant. old body',
     })
     const { instructions } = await defaultAssistant()
     await activated()

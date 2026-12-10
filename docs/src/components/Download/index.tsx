@@ -7,7 +7,7 @@ const Download = () => {
     <div className="nextra-wrap-container py-20">
       <div className="text-center">
         <h1 className="text-6xl !font-semibold leading-tight lg:leading-tight mt-2 font-serif">
-          Download Jan for your desktop
+          Download Orbit for your desktop
         </h1>
         <p className="text-xl mt-2 leading-relaxed text-black/60 dark:text-white/60">
           Turn your computer into an AI computer

@@ -678,7 +678,7 @@ pub fn read_entry(state: &ExtensionsState, id: &str) -> Result<EntrySource> {
 /// runs on the async runtime, where file I/O (and waiting on the registry
 /// lock held across an install) would block other tasks. Every change goes
 /// through `save_registry`, so a revoke applies to the next request; an
-/// edit of `extensions.json` behind Jan's back is seen after the next
+/// edit of `extensions.json` behind Orbit's back is seen after the next
 /// command that reads it.
 pub(crate) fn network_grants(state: &ExtensionsState, id: &str) -> Result<Vec<String>> {
     checked_id(id)?;

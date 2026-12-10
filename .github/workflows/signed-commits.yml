@@ -33,7 +33,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             const MARKER = '<!-- signed-commits-check -->';
-            const DOCS = 'https://github.com/janhq/jan/blob/main/CONTRIBUTING.md#signed-commits';
+            const DOCS = 'https://github.com/orbit-ai/jan/blob/main/CONTRIBUTING.md#signed-commits';
             const { owner, repo } = context.repo;
             const pr = context.payload.pull_request;
 
@@ -96,7 +96,7 @@ jobs:
               ...rows,
               ...unchecked,
               ``,
-              `If the reason is about a key or an email, fix that on GitHub first (add the key as a **signing key**, verify the email). Then replace the branch's commits with one signed commit with the same content and force-push (\`upstream\` is your remote for janhq/jan, \`origin\` your fork; PRs are squash-merged, so nothing is lost):`,
+              `If the reason is about a key or an email, fix that on GitHub first (add the key as a **signing key**, verify the email). Then replace the branch's commits with one signed commit with the same content and force-push (\`upstream\` is your remote for orbit-ai/jan, \`origin\` your fork; PRs are squash-merged, so nothing is lost):`,
               ``,
               '```bash',
               `git status --short   # must print nothing: commit or stash your changes first`,

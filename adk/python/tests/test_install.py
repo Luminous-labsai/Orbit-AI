@@ -29,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from jan_adk import (  # noqa: E402
     MANIFEST_URL,
     PLATFORM_KEYS,
-    JanInstallError,
+    OrbitInstallError,
     bin_name,
     find_runtime,
     install_runtime,
@@ -143,7 +143,7 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(platform_key("Linux", "aarch64"), "linux-aarch64")
         self.assertEqual(platform_key("Windows", "AMD64"), "windows-x86_64")
         self.assertEqual(platform_key("Windows", "ARM64"), "windows-aarch64")
-        with self.assertRaises(JanInstallError) as caught:
+        with self.assertRaises(OrbitInstallError) as caught:
             platform_key("SunOS", "sparc")
         self.assertIn("sunos/sparc", str(caught.exception))
         self.assertIn("darwin-universal", str(caught.exception))
@@ -232,7 +232,7 @@ class InstallTests(unittest.TestCase):
     def test_a_digest_that_does_not_match_is_an_error_and_leaves_nothing_behind(self) -> None:
         published = _Channel(make_archive(self.source), digest="f" * 64)
         self.addCleanup(published.close)
-        with self.assertRaises(JanInstallError) as caught:
+        with self.assertRaises(OrbitInstallError) as caught:
             install_runtime(manifest_url=published.url, root=str(self.root))
         error = caught.exception
         self.assertEqual(error.expected, "f" * 64)
@@ -245,10 +245,10 @@ class InstallTests(unittest.TestCase):
     def test_a_version_or_digest_the_manifest_does_not_publish_is_refused_not_substituted(self) -> None:
         published = _Channel(make_archive(self.source))
         self.addCleanup(published.close)
-        with self.assertRaises(JanInstallError) as caught:
+        with self.assertRaises(OrbitInstallError) as caught:
             install_runtime(version="0.0.0-other", manifest_url=published.url, root=str(self.root))
         self.assertIn("publishes 0.0.0-test, not 0.0.0-other", str(caught.exception))
-        with self.assertRaises(JanInstallError) as caught:
+        with self.assertRaises(OrbitInstallError) as caught:
             install_runtime(sha256="a" * 64, manifest_url=published.url, root=str(self.root))
         self.assertIn(f"not the {'a' * 64} this install pins", str(caught.exception))
         self.assertEqual(published.artifacts, 0, "nothing was downloaded for a refused pin")
@@ -256,7 +256,7 @@ class InstallTests(unittest.TestCase):
     def test_a_manifest_without_this_platform_is_an_error_naming_what_it_has(self) -> None:
         published = _Channel(make_archive(self.source), omit_platform=True)
         self.addCleanup(published.close)
-        with self.assertRaises(JanInstallError) as caught:
+        with self.assertRaises(OrbitInstallError) as caught:
             install_runtime(manifest_url=published.url, root=str(self.root))
         self.assertIn(f"no entry for {platform_key()}", str(caught.exception))
         self.assertEqual(caught.exception.platform, platform_key())
@@ -292,7 +292,7 @@ class InstallTests(unittest.TestCase):
     def test_untrusted_version_path_is_refused_before_download(self) -> None:
         published = _Channel(make_archive(self.source), version="../escaped")
         self.addCleanup(published.close)
-        with self.assertRaises(JanInstallError):
+        with self.assertRaises(OrbitInstallError):
             install_runtime(root=str(self.root / "cache"), manifest_url=published.url)
         self.assertEqual(published.artifacts, 0)
 
@@ -300,7 +300,7 @@ class InstallTests(unittest.TestCase):
         published = _Channel(make_archive(self.source))
         self.addCleanup(published.close)
         with patch.object(tarfile.TarFile, "extractall", side_effect=TypeError("no filter")) as extract:
-            with self.assertRaises(JanInstallError):
+            with self.assertRaises(OrbitInstallError):
                 install_runtime(root=str(self.root), manifest_url=published.url)
         self.assertEqual(extract.call_count, 1)
 
@@ -317,7 +317,7 @@ class InstallTests(unittest.TestCase):
         archive = make_archive(self.source, member="../escaped")
         published = _Channel(archive)
         self.addCleanup(published.close)
-        with self.assertRaises(JanInstallError) as caught:
+        with self.assertRaises(OrbitInstallError) as caught:
             install_runtime(manifest_url=published.url, root=str(self.root))
         self.assertIn("could not extract", str(caught.exception))
         self.assertFalse((self.root / VERSION / "escaped").exists())

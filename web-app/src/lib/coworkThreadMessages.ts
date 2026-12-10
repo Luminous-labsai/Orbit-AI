@@ -1,5 +1,5 @@
-import { ContentType, MessageStatus, ChatCompletionRole } from '@janhq/core'
-import type { ThreadContent, ThreadMessage } from '@janhq/core'
+import { ContentType, MessageStatus, ChatCompletionRole } from '@orbit-ai/core'
+import type { ThreadContent, ThreadMessage } from '@orbit-ai/core'
 import type { CoworkSession } from '@/hooks/useCoworkSessions'
 import { coworkTurnsToUIMessages } from '@/lib/coworkTurns'
 import { STOPPED_TOOL_ERROR } from '@/lib/stopped-tool-calls'

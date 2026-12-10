@@ -1,7 +1,7 @@
 import { isPlatformTauri } from '@/lib/platform/utils'
 import { getServiceHub } from '@/hooks/useServiceHub'
 import { localStorageKey } from '@/constants/localStorage'
-import { HUGGINGFACE_TOKEN_SECRET_KEY } from '@janhq/core'
+import { HUGGINGFACE_TOKEN_SECRET_KEY } from '@orbit-ai/core'
 import type { Invoke } from '@/lib/migrateCoworkSessions'
 
 /**
@@ -32,7 +32,7 @@ const MIGRATED_KEYS: string[] = [
   localStorageKey.settingProxyConfig,
   localStorageKey.settingVulkan,
   localStorageKey.favoriteModels,
-  localStorageKey.latestJanModel,
+  localStorageKey.latestOrbitModel,
   localStorageKey.janModelPromptDismissed,
   localStorageKey.defaultEmbeddingModel,
   localStorageKey.agentMode,

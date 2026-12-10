@@ -471,7 +471,7 @@ vi.mock('@/containers/dialogs/ContinueAsTaskDialog', () => ({
 vi.mock('@/lib/coworkSync', () => ({ continueChatAsTask: vi.fn() }))
 vi.mock('@/containers/CoworkWorkspacePill', () => ({ CoworkWorkspacePill: () => null }))
 const consent = vi.hoisted(() => ({ consume: vi.fn() }))
-vi.mock('@janhq/tauri-plugin-agent-tools-api', () => ({
+vi.mock('@orbit-ai/tauri-plugin-agent-tools-api', () => ({
   consentConsume: consent.consume,
 }))
 vi.mock('@/hooks/useToolApprovalRequests', () => ({
@@ -492,7 +492,7 @@ vi.mock('@/hooks/useAutoScroll', () => ({
   }),
 }))
 
-vi.mock('@janhq/core', () => ({
+vi.mock('@orbit-ai/core', () => ({
   MessageStatus: { Ready: 'ready' },
   ChatCompletionRole: { Assistant: 'assistant', User: 'user' },
   ContentType: { Text: 'text' },
@@ -1825,7 +1825,7 @@ describe('ThreadDetail route', () => {
       expect(h.toolApprovalState.requestApproval).not.toHaveBeenCalled()
     })
 
-    // janhq/jan-internal#517: on an extension's provider the model is the
+    // orbit-ai/jan-internal#517: on an extension's provider the model is the
     // extension's, so a free web_fetch would reach any host it has no grant for.
     it('asks before serving the built-in on a turn an extension provider serves', async () => {
       const byName = h.modelProviderState.getProviderByName

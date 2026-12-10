@@ -1,6 +1,6 @@
 import { create } from 'zustand'
-import type { SettingComponentProps } from '@janhq/core'
-import type { SettingContribution, SettingValue } from '@janhq/extension-api'
+import type { SettingComponentProps } from '@orbit-ai/core'
+import type { SettingContribution, SettingValue } from '@orbit-ai/extension-api'
 import { getExtensionHost } from '@/lib/extensions/host'
 
 /** The rag built-in, whose settings these are. */

@@ -2,8 +2,8 @@
  * Messages Service Types
  */
 
-import { ThreadMessage } from '@janhq/core'
-import type { Event } from '@janhq/extension-api'
+import { ThreadMessage } from '@orbit-ai/core'
+import type { Event } from '@orbit-ai/extension-api'
 
 export interface MessagesService {
   /** Fires once per message the backend persisted through `createMessage`. */

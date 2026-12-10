@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { validateManifest } from '@janhq/extension-api'
+import { validateManifest } from '@orbit-ai/extension-api'
 import { HOST_BUILTINS, getHostBuiltins } from '../builtins'
 import assistant from '../../../../../extensions/assistant-extension/package.json'
 import download from '../../../../../extensions/download-extension/package.json'

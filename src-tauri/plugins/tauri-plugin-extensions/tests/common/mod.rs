@@ -50,7 +50,7 @@ pub fn tgz(files: &[(&str, &[u8])]) -> Vec<u8> {
 /// A tarball of a valid extension.
 pub fn extension(id: &str, version: &str, permissions: &[&str]) -> Vec<u8> {
     let pkg = serde_json::to_vec(&package_json(id, version, permissions)).unwrap();
-    let code = format!("var JanExtension = {{ version: '{version}' }}");
+    let code = format!("var OrbitExtension = {{ version: '{version}' }}");
     tgz(&[("package.json", &pkg), ("dist/index.js", code.as_bytes())])
 }
 

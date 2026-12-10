@@ -576,7 +576,7 @@ export function validateManifest(
   )
     c.fail(
       'jan.id',
-      `uses the publisher '${RESERVED_PUBLISHER}', which is reserved for Jan's built-in extensions`
+      `uses the publisher '${RESERVED_PUBLISHER}', which is reserved for Orbit's built-in extensions`
     )
   c.string(jan, 'displayName', 'jan')
   c.string(jan, 'description', 'jan', { optional: true })

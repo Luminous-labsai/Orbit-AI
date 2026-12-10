@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import type { StatusItemContribution } from '@janhq/extension-api'
+import type { StatusItemContribution } from '@orbit-ai/extension-api'
 import {
   Tooltip,
   TooltipContent,

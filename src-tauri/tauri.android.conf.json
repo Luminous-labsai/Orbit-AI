@@ -1,5 +1,5 @@
 {
-  "identifier": "jan.ai.app",
+  "identifier": "ai.luminouslabs.orbit",
   "build": {
     "devUrl": null,
     "frontendDist": "../web-app/dist",

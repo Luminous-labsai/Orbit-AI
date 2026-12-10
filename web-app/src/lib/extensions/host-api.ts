@@ -7,15 +7,15 @@ import {
   type Logger,
   type NotifyLevel,
   type ValidatedManifest,
-} from '@janhq/extension-api'
+} from '@orbit-ai/extension-api'
 import {
   MAX_MESSAGE_BYTES,
   type HostArgs,
   type HostMethod,
   type HostResult,
   type LogLevel,
-} from '@janhq/extension-runtime'
-import type { HttpResponse as PluginHttpResponse } from '@janhq/tauri-plugin-extensions-api'
+} from '@orbit-ai/extension-runtime'
+import type { HttpResponse as PluginHttpResponse } from '@orbit-ai/tauri-plugin-extensions-api'
 import { own, type ContributionStore } from './contributions'
 import type { HostConversations } from './conversations'
 import type { PermissionDispatcher } from './dispatcher'
@@ -119,7 +119,7 @@ function logText(value: unknown): string {
 }
 
 /**
- * The limits a worker extension runs under. Built-ins are Jan's own code
+ * The limits a worker extension runs under. Built-ins are Orbit's own code
  * and get none: a download built-in may toast progress, hold many
  * listeners or run many requests (see `createHostApi`).
  */

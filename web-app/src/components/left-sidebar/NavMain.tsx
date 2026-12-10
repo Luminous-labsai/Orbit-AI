@@ -72,7 +72,7 @@ const getNavMainItems = (
   onNewProject: () => void,
   onSearch: () => void,
   onNewChat: () => void,
-  onJanClaw: () => void
+  onOrbitClaw: () => void
 ): NavMainItem[] => [
   {
     title: 'common:newChat',
@@ -91,7 +91,7 @@ const getNavMainItems = (
   {
     title: 'common:newAgentChat',
     animatedIcon: BotIcon,
-    onClick: onJanClaw,
+    onClick: onOrbitClaw,
     shortcut: (
       <KbdGroup className="ml-auto shrink-0 scale-90 gap-0">
         <Kbd className="bg-transparent size-3">

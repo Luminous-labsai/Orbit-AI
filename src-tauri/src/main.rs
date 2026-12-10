@@ -4,10 +4,10 @@
 /// Windows: from here on, every DLL the process loads is resolved from System32 only,
 /// including the dependencies that System32 DLLs load lazily (e.g. `windows.storage.dll`
 /// pulling in `profapi.dll` the first time a shell folder is queried). Without it those
-/// loads search the install folder first, so a DLL planted there runs inside Jan.
+/// loads search the install folder first, so a DLL planted there runs inside Orbit.
 /// The `/DEPENDENTLOADFLAG` link arg in build.rs only covers the exe's own static
 /// imports, which are resolved before `main`. The setting is per process and is not
-/// inherited by the engine worker or other helpers Jan spawns.
+/// inherited by the engine worker or other helpers Orbit spawns.
 #[cfg(windows)]
 fn restrict_dll_search_to_system32() {
     use windows_sys::Win32::System::LibraryLoader::{

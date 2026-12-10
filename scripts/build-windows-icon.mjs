@@ -51,7 +51,7 @@ function build(repoRoot) {
  try {
   // Run the CLI's JS entry with this node, not the `tauri` shim: on Windows the
   // shim is a .cmd that needs `shell: true`, and a shell splits a repo path
-  // containing a space (C:\Users\Jane Doe\...) into two arguments.
+  // containing a space (C:\Users\Orbite Doe\...) into two arguments.
   const tauriCli = createRequire(join(repoRoot, 'package.json')).resolve(
    '@tauri-apps/cli/tauri.js'
   )

@@ -12,10 +12,10 @@ const subagentResultReserve = vi.fn()
 const subagentResultFill = vi.fn()
 const attachmentImport = vi.fn()
 const startMonitor = vi.fn()
-const getJanDataFolder = vi.fn()
+const getOrbitDataFolder = vi.fn()
 const coreInvoke = vi.fn()
 
-vi.mock('@janhq/tauri-plugin-agent-tools-api', () => ({
+vi.mock('@orbit-ai/tauri-plugin-agent-tools-api', () => ({
   toolSchemas: () => toolSchemas(),
   executeTool: (...args: unknown[]) => executeTool(...args),
   threadWorkspaceDelete: (...args: unknown[]) => threadWorkspaceDelete(...args),
@@ -33,7 +33,7 @@ vi.mock('@janhq/tauri-plugin-agent-tools-api', () => ({
 
 vi.mock('@/hooks/useServiceHub', () => ({
   getServiceHub: () => ({
-    app: () => ({ getJanDataFolder }),
+    app: () => ({ getOrbitDataFolder }),
     core: () => ({ invoke: coreInvoke }),
   }),
 }))
@@ -62,7 +62,7 @@ describe('agentTools', () => {
     subagentResultFill.mockReset()
     attachmentImport.mockReset()
     startMonitor.mockReset()
-    getJanDataFolder.mockReset().mockResolvedValue('/data')
+    getOrbitDataFolder.mockReset().mockResolvedValue('/data')
     coreInvoke.mockReset().mockImplementation(async (cmd: string) =>
       cmd === 'get_jan_data_folder_path' ? '/data' : undefined
     )
@@ -376,7 +376,7 @@ describe('agentTools', () => {
   })
 
   it('errors when the data folder is unavailable', async () => {
-    getJanDataFolder.mockResolvedValue(undefined)
+    getOrbitDataFolder.mockResolvedValue(undefined)
     const { executeAgentTool } = await import('../agentTools')
     const result = await executeAgentTool('read', {}, 'thread-1')
     expect(result.error).toBeTruthy()

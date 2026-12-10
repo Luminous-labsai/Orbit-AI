@@ -1,5 +1,5 @@
 """The harness the ADK suite drives: a stub provider on loopback and a scratch
-home, so the tests need no credentials, no network and no Jan Desktop.
+home, so the tests need no credentials, no network and no Orbit Desktop.
 
 The provider is the same shape the Rust CLI tests use: the first request is
 answered with a tool call, the second with prose, and the bodies are kept so a
@@ -298,9 +298,9 @@ class Scratch:
         )
 
     def start(self, **options: Any):
-        from jan_adk import JanRuntime
+        from jan_adk import OrbitRuntime
 
-        return JanRuntime.start(bin=self.bin, env=self.env, **options)
+        return OrbitRuntime.start(bin=self.bin, env=self.env, **options)
 
     def cleanup(self) -> None:
         import shutil

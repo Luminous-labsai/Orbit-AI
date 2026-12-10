@@ -12,7 +12,7 @@ import type {
   ThreadSummary,
   ToolHandler,
   ValidatedManifest,
-} from '@janhq/extension-api'
+} from '@orbit-ai/extension-api'
 import { isErrorCode, type RpcError } from './errors.js'
 
 /** The protocol version every message carries. */

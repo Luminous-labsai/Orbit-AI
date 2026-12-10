@@ -46,7 +46,7 @@ import {
 } from '@/lib/agentTools'
 import { routeRefusedToolCalls } from '@/lib/disabledToolCalls'
 import { useAppState, type ModelLoadProgress } from '@/hooks/useAppState'
-import { unloadLlamaModel, getLoadedModels } from '@janhq/tauri-plugin-llamacpp-api'
+import { unloadLlamaModel, getLoadedModels } from '@orbit-ai/tauri-plugin-llamacpp-api'
 import { engineFailure } from '@/lib/engineError'
 import { getExtensionHost } from '@/lib/extensions/host'
 import { extensionAuthorMetadata } from '@/lib/extensions/authorship'
@@ -56,7 +56,7 @@ import {
   isThinkingBudgetLevelKey,
 } from '@/lib/thinkingBudget'
 import { buildReasoningProviderOptions } from '@/lib/reasoningProviderOptions'
-import { ServiceKeys, type MCPTool } from '@janhq/core'
+import { ServiceKeys, type MCPTool } from '@orbit-ai/core'
 import {
   trimMessages,
   compactMessages,
@@ -752,7 +752,7 @@ const LOOPBACK_HOSTS: Record<string, true> = {
 }
 
 /**
- * Jan's own engines and any server on this machine (Ollama, LM Studio, a
+ * Orbit's own engines and any server on this machine (Ollama, LM Studio, a
  * local llama-server). Their 5xx is deterministic and a retry re-runs the
  * whole prompt, so such requests are not retried.
  */
@@ -1411,7 +1411,7 @@ export class CustomChatTransport implements ChatTransport<UIMessage> {
           // model aborted mid-load is still in the "loading" state (not
           // "loaded") and would never resolve to a session -- silently
           // skipping the unload and leaking the still-loading llama-server.
-          // See https://github.com/janhq/jan/issues/8432.
+          // See https://github.com/orbit-ai/jan/issues/8432.
           unloadLlamaModel(modelId).catch(() => {
             // Best-effort: model may not have started loading yet, or may
             // already have finished/failed on its own.

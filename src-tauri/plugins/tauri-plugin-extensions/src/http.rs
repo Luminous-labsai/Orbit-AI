@@ -14,7 +14,7 @@
 //! **DNS rebinding.** A `network:<host>` grant is checked against the URL's
 //! host name; the address it resolves to is not checked. Every host other
 //! than `localhost` and `127.0.0.1` must be https with a certificate that
-//! verifies for that name, and Jan's local API server speaks plain http, so
+//! verifies for that name, and Orbit's local API server speaks plain http, so
 //! a name rebound to loopback cannot complete a TLS handshake with it. What
 //! remains is an internal https service that holds a valid certificate for
 //! the granted public name, which an extension cannot arrange.

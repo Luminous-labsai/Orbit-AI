@@ -1,6 +1,6 @@
 /**
  * Guards which Tauri capability may reach the extensions plugin
- * (janhq/jan-internal#470).
+ * (orbit-ai/jan-internal#470).
  *
  * The plugin installs and runs third-party code and is built only with the
  * `desktop` cargo feature, so `extensions:` permissions live in their own

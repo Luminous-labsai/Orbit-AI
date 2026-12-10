@@ -6,7 +6,7 @@ import { isWindowsArm } from '@/utils/platform'
 
 // The releases page — used as the initial value and as the fallback when the
 // latest-release lookup fails, so the button always works.
-const RELEASES_PAGE = 'https://github.com/janhq/jan/releases/latest'
+const RELEASES_PAGE = 'https://github.com/orbit-ai/jan/releases/latest'
 
 // Mirrors DropdownDownload's per-OS asset mapping: Mac gets the universal dmg,
 // Windows the x64 or ARM64 installer, Linux goes to Flathub (same default as
@@ -18,25 +18,25 @@ const assetHref = (
 ): string => {
   const tagName = release.tag_name
   const version = tagName.startsWith('v') ? tagName.slice(1) : tagName
-  const base = `https://github.com/janhq/jan/releases/download/${tagName}`
+  const base = `https://github.com/orbit-ai/jan/releases/download/${tagName}`
 
   if (userAgent.includes('Windows')) {
     // Only point at the ARM64 installer when this release ships one; the x64
     // build still runs on Windows on ARM under emulation.
-    const armFile = `Jan_${version}_arm64-setup.exe`
+    const armFile = `Orbit_${version}_arm64-setup.exe`
     if (windowsArm && release.assets?.some((a) => a.name === armFile)) {
       return `${base}/${armFile}`
     }
-    return `${base}/Jan_${version}_x64-setup.exe`
+    return `${base}/Orbit_${version}_x64-setup.exe`
   }
   if (userAgent.includes('Mac')) {
-    return `${base}/Jan_${version}_universal.dmg`
+    return `${base}/Orbit_${version}_universal.dmg`
   }
   if (userAgent.includes('Linux')) {
-    return 'https://flathub.org/apps/ai.jan.Jan'
+    return 'https://flathub.org/apps/ai.jan.Orbit'
   }
   // Unknown OS: default to the Windows installer, matching the hero.
-  return `${base}/Jan_${version}_x64-setup.exe`
+  return `${base}/Orbit_${version}_x64-setup.exe`
 }
 
 type LatestRelease = { tag_name: string; assets?: { name: string }[] }
@@ -45,7 +45,7 @@ type LatestRelease = { tag_name: string; assets?: { name: string }[] }
 // (and keeps us well under GitHub's unauthenticated rate limit).
 let cachedRelease: LatestRelease | null = null
 
-// Resolves the direct, OS-specific download link for the latest Jan release.
+// Resolves the direct, OS-specific download link for the latest Orbit release.
 // Detects the OS in the browser and points straight at the matching asset,
 // falling back to the releases page until (or unless) the lookup resolves.
 export const useDownloadLink = (): string => {
@@ -69,7 +69,7 @@ export const useDownloadLink = (): string => {
 
     axios
       .get<LatestRelease>(
-        'https://api.github.com/repos/janhq/jan/releases/latest'
+        'https://api.github.com/repos/orbit-ai/jan/releases/latest'
       )
       .then(({ data }) => {
         if (data?.tag_name) {

@@ -1,6 +1,6 @@
 //! The agent's upstream chat client, built on `genai`.
 //!
-//! Every provider the agent talks to routes through here: cloud providers, a Jan
+//! Every provider the agent talks to routes through here: cloud providers, a Orbit
 //! desktop API server, a local llama.cpp router, an MLX session. The wire format
 //! stays OpenAI `/chat/completions` -- `genai` is used for its provider handling
 //! (field-name variance, SSE correctness, tool-call merging), not to change the
@@ -122,7 +122,7 @@ fn client_for(
     if let Some(key) = api_key.filter(|k| !k.is_empty()) {
         headers.push(("Authorization".to_string(), format!("Bearer {key}")));
     }
-    // The provider's custom headers and Jan's own (User-Agent, correlation and
+    // The provider's custom headers and Orbit's own (User-Agent, correlation and
     // session ids) have to go in here rather than through
     // `ChatOptions::with_extra_headers`: genai overwrites the whole header map
     // with this override's when `RequestOverride` is set, which it always is on

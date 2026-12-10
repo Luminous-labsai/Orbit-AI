@@ -3,8 +3,8 @@
  * through the guest-js of tauri-plugin-extensions.
  */
 
-import { validateManifest } from '@janhq/extension-api'
-import * as plugin from '@janhq/tauri-plugin-extensions-api'
+import { validateManifest } from '@orbit-ai/extension-api'
+import * as plugin from '@orbit-ai/tauri-plugin-extensions-api'
 import {
   errorText,
   installedManifest,

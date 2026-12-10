@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 import { toast } from 'sonner'
-import type { CommandContext } from '@janhq/extension-api'
+import type { CommandContext } from '@orbit-ai/extension-api'
 import { useTranslation } from '@/i18n/react-i18next-compat'
 import { getExtensionHost } from '@/lib/extensions/host'
 import { own, useContributions } from '@/lib/extensions/contributions'

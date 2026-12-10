@@ -51,7 +51,7 @@ jobs:
     timeout-minutes: 60
 
     env:
-      DEFAULT_JAN_APP_URL: 'https://catalog.jan.ai/windows/Jan-nightly_0.6.5-758_x64-setup.exe'
+      DEFAULT_JAN_APP_URL: 'https://catalog.jan.ai/windows/Orbit-nightly_0.6.5-758_x64-setup.exe'
       DEFAULT_IS_NIGHTLY: 'true'
 
     steps:
@@ -70,12 +70,12 @@ jobs:
           name: ${{ inputs.artifact_name_windows }}
           path: ${{ runner.temp }}/windows-artifact
 
-      - name: Clean existing Jan installations
+      - name: Clean existing Orbit installations
         shell: powershell
         run: |
           .\autoqa\scripts\windows_cleanup.ps1 -IsNightly "${{ inputs.is_nightly }}"
 
-      - name: Download/Prepare Jan app
+      - name: Download/Prepare Orbit app
         shell: powershell
         run: |
           if ("${{ inputs.source_type }}" -eq "local") {
@@ -102,7 +102,7 @@ jobs:
               -DefaultIsNightly "$env:DEFAULT_IS_NIGHTLY"
           }
 
-      - name: Install Jan app
+      - name: Install Orbit app
         shell: powershell
         run: |
           .\autoqa\scripts\windows_install.ps1 -IsNightly "$env:IS_NIGHTLY"
@@ -125,15 +125,15 @@ jobs:
           DELAY_BETWEEN_TESTS: '3'
           LAUNCH_NAME: 'CI AutoQA Run Windows - ${{ github.run_number }} - ${{ github.ref_name }}'
         run: |
-          .\scripts\run_tests.ps1 -JanAppPath "$env:JAN_APP_PATH" -ProcessName "$env:JAN_PROCESS_NAME" -RpToken "$env:RP_TOKEN"
+          .\scripts\run_tests.ps1 -OrbitAppPath "$env:JAN_APP_PATH" -ProcessName "$env:JAN_PROCESS_NAME" -RpToken "$env:RP_TOKEN"
 
-      - name: Collect Jan logs for artifact upload
+      - name: Collect Orbit logs for artifact upload
         if: always()
         shell: powershell
         run: |
           $logDirs = @(
-            "$env:APPDATA\Jan-nightly\data\logs",
-            "$env:APPDATA\Jan\data\logs"
+            "$env:APPDATA\Orbit-nightly\data\logs",
+            "$env:APPDATA\Orbit\data\logs"
           )
           $dest = "autoqa\jan-logs"
           mkdir $dest -Force | Out-Null
@@ -151,7 +151,7 @@ jobs:
           name: ${{ inputs.is_nightly && 'jan-nightly' || 'jan' }}-recordings-${{ github.run_number }}-${{ runner.os }}
           path: autoqa/recordings/
 
-      - name: Upload Jan logs
+      - name: Upload Orbit logs
         if: always()
         uses: actions/upload-artifact@v4.6.2
         with:
@@ -169,7 +169,7 @@ jobs:
     timeout-minutes: 60
 
     env:
-      DEFAULT_JAN_APP_URL: 'https://delta.jan.ai/nightly/Jan-nightly_0.6.4-728_amd64.deb'
+      DEFAULT_JAN_APP_URL: 'https://delta.jan.ai/nightly/Orbit-nightly_0.6.4-728_amd64.deb'
       DEFAULT_IS_NIGHTLY: 'true'
 
     steps:
@@ -217,11 +217,11 @@ jobs:
           chmod +x autoqa/scripts/setup_permissions.sh
           ./autoqa/scripts/setup_permissions.sh
 
-      - name: Clean existing Jan installations
+      - name: Clean existing Orbit installations
         run: |
           ./autoqa/scripts/ubuntu_cleanup.sh
 
-      - name: Download/Prepare Jan app
+      - name: Download/Prepare Orbit app
         run: |
           if [ "${{ inputs.source_type }}" = "local" ]; then
             # Find the deb file in the artifact
@@ -233,9 +233,9 @@ jobs:
               echo "JAN_APP_PATH=/tmp/jan-installer.deb" >> $GITHUB_ENV
               echo "IS_NIGHTLY=${{ inputs.is_nightly }}" >> $GITHUB_ENV
               if [ "${{ inputs.is_nightly }}" = "true" ]; then
-                echo "JAN_PROCESS_NAME=Jan-Desktop-nightly" >> $GITHUB_ENV
+                echo "JAN_PROCESS_NAME=Orbit-Desktop-nightly" >> $GITHUB_ENV
               else
-                echo "JAN_PROCESS_NAME=Jan-Desktop" >> $GITHUB_ENV
+                echo "JAN_PROCESS_NAME=Orbit-Desktop" >> $GITHUB_ENV
               fi
             else
               echo "[FAILED] No .deb file found in artifact"
@@ -254,13 +254,13 @@ jobs:
             # Set the correct environment variables for the test runner
             echo "JAN_APP_PATH=/tmp/jan-installer.deb" >> $GITHUB_ENV
             if [ "${{ inputs.is_nightly }}" = "true" ]; then
-              echo "JAN_PROCESS_NAME=Jan-Desktop-nightly" >> $GITHUB_ENV
+              echo "JAN_PROCESS_NAME=Orbit-Desktop-nightly" >> $GITHUB_ENV
             else
-              echo "JAN_PROCESS_NAME=Jan-Desktop" >> $GITHUB_ENV
+              echo "JAN_PROCESS_NAME=Orbit-Desktop" >> $GITHUB_ENV
             fi
           fi
 
-      - name: Install Jan app
+      - name: Install Orbit app
         run: |
           ./autoqa/scripts/ubuntu_install.sh "$IS_NIGHTLY"
 
@@ -283,12 +283,12 @@ jobs:
         run: |
           ./scripts/run_tests.sh "$JAN_APP_PATH" "$JAN_PROCESS_NAME" "$RP_TOKEN" "ubuntu"
 
-      - name: Collect Jan logs for artifact upload
+      - name: Collect Orbit logs for artifact upload
         if: always()
         run: |
           mkdir -p autoqa/jan-logs
-          cp ~/.local/share/Jan-nightly/data/logs/*.log autoqa/jan-logs/ 2>/dev/null || true
-          cp ~/.local/share/Jan/data/logs/*.log autoqa/jan-logs/ 2>/dev/null || true
+          cp ~/.local/share/Orbit-nightly/data/logs/*.log autoqa/jan-logs/ 2>/dev/null || true
+          cp ~/.local/share/Orbit/data/logs/*.log autoqa/jan-logs/ 2>/dev/null || true
 
       - name: Upload screen recordings
         if: always()
@@ -298,7 +298,7 @@ jobs:
           name: ${{ inputs.is_nightly && 'jan-nightly' || 'jan' }}-recordings-${{ github.run_number }}-${{ runner.os }}
           path: autoqa/recordings/
 
-      - name: Upload Jan logs
+      - name: Upload Orbit logs
         if: always()
         uses: actions/upload-artifact@v4.6.2
         with:
@@ -315,7 +315,7 @@ jobs:
     timeout-minutes: 60
 
     env:
-      DEFAULT_JAN_APP_URL: 'https://delta.jan.ai/nightly/Jan-nightly_0.6.4-728_universal.dmg'
+      DEFAULT_JAN_APP_URL: 'https://delta.jan.ai/nightly/Orbit-nightly_0.6.4-728_universal.dmg'
       DEFAULT_IS_NIGHTLY: 'true'
 
     steps:
@@ -339,11 +339,11 @@ jobs:
           chmod +x autoqa/scripts/setup_permissions.sh
           ./autoqa/scripts/setup_permissions.sh
 
-      - name: Clean existing Jan installations
+      - name: Clean existing Orbit installations
         run: |
           ./autoqa/scripts/macos_cleanup.sh
 
-      - name: Download/Prepare Jan app
+      - name: Download/Prepare Orbit app
         run: |
           if [ "${{ inputs.source_type }}" = "local" ]; then
             # Find the dmg file in the artifact
@@ -355,9 +355,9 @@ jobs:
               echo "JAN_APP_PATH=/tmp/jan-installer.dmg" >> $GITHUB_ENV
               echo "IS_NIGHTLY=${{ inputs.is_nightly }}" >> $GITHUB_ENV
               if [ "${{ inputs.is_nightly }}" = "true" ]; then
-                echo "PROCESS_NAME=Jan-Desktop-nightly" >> $GITHUB_ENV
+                echo "PROCESS_NAME=Orbit-Desktop-nightly" >> $GITHUB_ENV
               else
-                echo "PROCESS_NAME=Jan-Desktop" >> $GITHUB_ENV
+                echo "PROCESS_NAME=Orbit-Desktop" >> $GITHUB_ENV
               fi
             else
               echo "[FAILED] No .dmg file found in artifact"
@@ -376,13 +376,13 @@ jobs:
             # Set the correct environment variables for the test runner
             echo "JAN_APP_PATH=/tmp/jan-installer.dmg" >> $GITHUB_ENV
             if [ "${{ inputs.is_nightly }}" = "true" ]; then
-              echo "PROCESS_NAME=Jan-Desktop-nightly" >> $GITHUB_ENV
+              echo "PROCESS_NAME=Orbit-Desktop-nightly" >> $GITHUB_ENV
             else
-              echo "PROCESS_NAME=Jan-Desktop" >> $GITHUB_ENV
+              echo "PROCESS_NAME=Orbit-Desktop" >> $GITHUB_ENV
             fi
           fi
 
-      - name: Install Jan app
+      - name: Install Orbit app
         run: |
           ./autoqa/scripts/macos_install.sh
 
@@ -443,12 +443,12 @@ jobs:
 
           ./scripts/run_tests.sh "$JAN_APP_PATH" "$PROCESS_NAME" "$RP_TOKEN" "macos"
 
-      - name: Collect Jan logs for artifact upload
+      - name: Collect Orbit logs for artifact upload
         if: always()
         run: |
           mkdir -p autoqa/jan-logs
-          cp ~/Library/Application\ Support/Jan-nightly/data/logs/*.log autoqa/jan-logs/ 2>/dev/null || true
-          cp ~/Library/Application\ Support/Jan/data/logs/*.log autoqa/jan-logs/ 2>/dev/null || true
+          cp ~/Library/Application\ Support/Orbit-nightly/data/logs/*.log autoqa/jan-logs/ 2>/dev/null || true
+          cp ~/Library/Application\ Support/Orbit/data/logs/*.log autoqa/jan-logs/ 2>/dev/null || true
 
       - name: Upload screen recordings
         if: always()
@@ -458,7 +458,7 @@ jobs:
           name: ${{ inputs.is_nightly && 'jan-nightly' || 'jan' }}-recordings-${{ github.run_number }}-${{ runner.os }}
           path: autoqa/recordings/
 
-      - name: Upload Jan logs
+      - name: Upload Orbit logs
         if: always()
         uses: actions/upload-artifact@v4.6.2
         with:

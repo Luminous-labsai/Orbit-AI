@@ -1,4 +1,4 @@
-//! The built-in agent toolset, shared by the Jan desktop app and the headless
+//! The built-in agent toolset, shared by the Orbit desktop app and the headless
 //! `jan` CLI.
 //!
 //! The toolset is Tauri-free: executing a tool needs nothing but

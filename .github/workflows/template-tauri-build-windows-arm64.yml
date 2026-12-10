@@ -374,12 +374,12 @@ jobs:
             fi
             mv /tmp/c.json ./src-tauri/tauri.conf.json
 
-            jq --arg name "Jan-$CHANNEL" '.productName = $name' ./src-tauri/tauri.conf.json > /tmp/c.json
+            jq --arg name "Orbit-$CHANNEL" '.productName = $name' ./src-tauri/tauri.conf.json > /tmp/c.json
             mv /tmp/c.json ./src-tauri/tauri.conf.json
             chmod +x .github/scripts/rename-tauri-app.sh .github/scripts/rename-workspace.sh
             .github/scripts/rename-tauri-app.sh ./src-tauri/tauri.conf.json "$CHANNEL"
             .github/scripts/rename-workspace.sh ./package.json "$CHANNEL"
-            ctoml ./src-tauri/Cargo.toml package.name "Jan-$CHANNEL"
+            ctoml ./src-tauri/Cargo.toml package.name "Orbit-$CHANNEL"
           fi
 
       # The checked-in NSIS "template" is a rendered Handlebars dump: every
@@ -421,12 +421,12 @@ jobs:
           $c = $c.Replace('jan_version', $base).Replace('jan_build', $build)
 
           if ($env:CHANNEL -eq 'stable') {
-            $c = $c.Replace('jan_productname', 'Jan').
-                    Replace('jan_mainbinaryname', 'Jan-Desktop').
-                    Replace('jan_bundleid', 'jan.ai.app')
+            $c = $c.Replace('jan_productname', 'Orbit').
+                    Replace('jan_mainbinaryname', 'Orbit-Desktop').
+                    Replace('jan_bundleid', 'ai.luminouslabs.orbit')
           } else {
-            $c = $c.Replace('jan_productname', "Jan-$env:CHANNEL").
-                    Replace('jan_mainbinaryname', "Jan-Desktop-$env:CHANNEL").
+            $c = $c.Replace('jan_productname', "Orbit-$env:CHANNEL").
+                    Replace('jan_mainbinaryname', "Orbit-Desktop-$env:CHANNEL").
                     Replace('jan_bundleid', "jan-$env:CHANNEL.ai.app")
           }
 
@@ -565,9 +565,9 @@ jobs:
         run: |
           cd ./src-tauri/target/release/bundle/nsis
           if [ "$CHANNEL" != "stable" ]; then
-            FILE_NAME="Jan-${CHANNEL}_${NEW_VERSION}_arm64-setup.exe"
+            FILE_NAME="Orbit-${CHANNEL}_${NEW_VERSION}_arm64-setup.exe"
           else
-            FILE_NAME="Jan_${NEW_VERSION}_arm64-setup.exe"
+            FILE_NAME="Orbit_${NEW_VERSION}_arm64-setup.exe"
           fi
 
           # Fails here rather than in the updater, where a missing signature

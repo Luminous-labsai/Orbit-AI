@@ -111,7 +111,7 @@ vi.mock('@/lib/coworkSubagentRegistry', () => ({
   listSubagents: async () => [],
 }))
 vi.mock('@/lib/model-factory', () => ({ ModelFactory: {} }))
-vi.mock('@janhq/tauri-plugin-agent-tools-api', () => ({
+vi.mock('@orbit-ai/tauri-plugin-agent-tools-api', () => ({
   threadWorkspacePath: async () => '/sandbox',
 }))
 vi.mock('@/containers/ChatInput', () => ({

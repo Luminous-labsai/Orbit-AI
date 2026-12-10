@@ -1,9 +1,9 @@
 ---
 title: Build an Extension
-description: Write, bundle, debug and package a Jan Desktop extension, starting from the hello-provider sample.
+description: Write, bundle, debug and package a Orbit Desktop extension, starting from the hello-provider sample.
 keywords:
   [
-    Jan,
+    Orbit,
     extensions,
     extension development,
     extension API,
@@ -15,15 +15,15 @@ import { Callout, Steps } from 'nextra/components'
 
 # Build an Extension
 
-A Jan extension is an npm-style package: a `package.json` with a
+A Orbit extension is an npm-style package: a `package.json` with a
 [`jan` manifest](/docs/desktop/extensions/manifest) and one JavaScript bundle
-that exports `activate(ctx)`. Jan runs the bundle in a sandboxed Web Worker and
+that exports `activate(ctx)`. Orbit runs the bundle in a sandboxed Web Worker and
 hands it an [`ExtensionContext`](/docs/desktop/extensions/api).
 
 ## Quick start from the sample
 
-The Jan repository contains a sample that uses every contribution point:
-[`extensions-samples/hello-provider`](https://github.com/janhq/jan/tree/main/extensions-samples/hello-provider).
+The Orbit repository contains a sample that uses every contribution point:
+[`extensions-samples/hello-provider`](https://github.com/orbit-ai/jan/tree/main/extensions-samples/hello-provider).
 It contributes two commands, a setting, a status item, a tool (`echo_upper`) and
 an OpenAI-compatible provider at `http://127.0.0.1:11999/v1`.
 
@@ -34,18 +34,18 @@ From the repository root (Yarn 4, Node 20 or newer):
 ```bash
 yarn install
 yarn build:extension-api && yarn build:extension-runtime
-yarn workspace @janhq/sample-hello-provider build   # type-check + dist/index.js
-yarn vitest run --project @janhq/sample-hello-provider
+yarn workspace @orbit-ai/sample-hello-provider build   # type-check + dist/index.js
+yarn vitest run --project @orbit-ai/sample-hello-provider
 ```
 
 ### Load it unpacked
-Start a development build of Jan with `yarn dev:tauri`, open
+Start a development build of Orbit with `yarn dev:tauri`, open
 **Settings > Extensions**, click **Load unpacked** and pick the folder that
 holds `package.json`.
 
 ### Package and install it
 ```bash
-yarn workspace @janhq/sample-hello-provider pack --out /tmp/%s-%v.tgz
+yarn workspace @orbit-ai/sample-hello-provider pack --out /tmp/%s-%v.tgz
 ```
 Then use **Install from file...** in **Settings > Extensions** and pick the
 `.tgz`.
@@ -53,12 +53,12 @@ Then use **Install from file...** in **Settings > Extensions** and pick the
 
 ## The entry module
 
-Import **only types** from `@janhq/extension-api`. Everything the extension does
+Import **only types** from `@orbit-ai/extension-api`. Everything the extension does
 goes through `ctx`, and every registration goes into `ctx.subscriptions`, which
-Jan disposes when the extension stops.
+Orbit disposes when the extension stops.
 
 ```ts
-import type { ExtensionContext } from '@janhq/extension-api'
+import type { ExtensionContext } from '@orbit-ai/extension-api'
 
 export async function activate(ctx: ExtensionContext): Promise<void> {
   const greeting = (await ctx.settings.get<string>('greeting')) ?? 'Hello'
@@ -83,17 +83,17 @@ The bundle must be a single classic script that is **exactly one top-level
 statement**:
 
 ```js
-var JanExtension = (function (exports) { /* ... */ return exports })({})
+var OrbitExtension = (function (exports) { /* ... */ return exports })({})
 ```
 
 optionally preceded by a `'use strict'` directive, with comments anywhere.
-Jan parses the file before it starts a worker and refuses anything else with
+Orbit parses the file before it starts a worker and refuses anything else with
 "is not a valid extension bundle". In practice:
 
-- Bundle to one file with `format: 'iife'` and `name: 'JanExtension'`
+- Bundle to one file with `format: 'iife'` and `name: 'OrbitExtension'`
   (rolldown or esbuild).
 - No runtime imports. Bundle your dependencies; import only types from
-  `@janhq/extension-api`.
+  `@orbit-ai/extension-api`.
 - No `banner`, `footer` or `intro` that adds top-level code, and no other
   top-level `function`, `class`, `var`, `let` or `const`.
 - The entry file (`jan.main`) must be a `.js` file inside the package, at most
@@ -109,7 +109,7 @@ export default defineConfig({
   platform: 'browser',
   output: {
     format: 'iife',
-    name: 'JanExtension',
+    name: 'OrbitExtension',
     file: 'dist/index.js',
   },
 })
@@ -117,7 +117,7 @@ export default defineConfig({
 
 ### What the worker does not have
 
-Before your bundle runs, Jan removes these globals from the worker: `fetch`,
+Before your bundle runs, Orbit removes these globals from the worker: `fetch`,
 `XMLHttpRequest`, `WebSocket`, `WebSocketStream`, `WebTransport`, `EventSource`,
 `importScripts`, `Worker`, `SharedWorker`, `BroadcastChannel`, `Notification`,
 `indexedDB`, `caches`, the Tauri globals, and `navigator.storage`, `navigator.locks` and
@@ -130,7 +130,7 @@ the manifest.
 
 ### Frozen built-ins
 
-Your bundle runs after Jan has locked the worker down with
+Your bundle runs after Orbit has locked the worker down with
 [SES](https://github.com/endojs/endo/tree/master/packages/ses): every built-in
 (`Object.prototype`, `Array.prototype`, `Promise`, `JSON`, ...) is frozen,
 `eval` and `new Function` throw, and the `ctx` passed to `activate` is frozen.
@@ -144,11 +144,11 @@ Your bundle runs after Jan has locked the worker down with
 ## Load unpacked (development builds)
 
 **Load unpacked** appears only in development builds (`yarn dev:tauri`); release
-builds never show it. Jan reads `package.json`, validates the manifest and the
+builds never show it. Orbit reads `package.json`, validates the manifest and the
 bundle shape, lists the permissions the extension requests, and starts it after
 you confirm. A folder loaded this way:
 
-- is labelled **Development** and is gone after Jan restarts (use **Unload** to
+- is labelled **Development** and is gone after Orbit restarts (use **Unload** to
   stop it, then load it again after a rebuild);
 - is granted every permission it requests;
 - may opt into [proposed APIs](/docs/desktop/extensions/api#stable-and-proposed-apis);
@@ -157,7 +157,7 @@ you confirm. A folder loaded this way:
 
 ## Package it
 
-`yarn pack` (or `npm pack`) produces the `.tgz` Jan installs. Jan reads it
+`yarn pack` (or `npm pack`) produces the `.tgz` Orbit installs. Orbit reads it
 without running anything; `scripts` are ignored. The archive rules:
 
 | Rule | Limit |
@@ -174,23 +174,23 @@ Only regular files and directories are allowed (no links or devices), no path
 may contain `..` or be absolute, and no two paths may differ only in letter
 case. Execute bits are dropped.
 
-Jan also checks that `jan.apiVersion` accepts its extension API version and,
+Orbit also checks that `jan.apiVersion` accepts its extension API version and,
 when present, that `engines.jan` accepts the app version.
 
 ## Debugging
 
 - `ctx.log.debug/info/warn/error` write to the app log
-  (`<Jan data folder>/logs/app.log`), tagged `[ext:<id>]`. In a development
+  (`<Orbit data folder>/logs/app.log`), tagged `[ext:<id>]`. In a development
   build they also show in the webview devtools console.
 - The extension's card shows its state (**Starting**, **Active**, **Failed**,
   **Crashed**) and the reason it failed or was stopped.
 - Errors from the host are `ExtensionError` instances with a
   [`code`](/docs/desktop/extensions/api#errors), such as `E_PERMISSION` when a
   grant is missing.
-- Validate a manifest the same way Jan does:
+- Validate a manifest the same way Orbit does:
 
 ```ts
-import { validateManifest } from '@janhq/extension-api/manifest'
+import { validateManifest } from '@orbit-ai/extension-api/manifest'
 
 const result = validateManifest(JSON.parse(packageJsonText))
 if (!result.ok) console.error(result.errors) // [{ path, message }]
@@ -219,7 +219,7 @@ Third-party extensions run under these limits (built-in extensions are exempt):
 
 ### Do not block the event loop
 
-Jan pings each worker every 5 seconds and stops it after 3 unanswered pings in a
+Orbit pings each worker every 5 seconds and stops it after 3 unanswered pings in a
 row. The worker answers from its event loop, so **no synchronous task may run
 for more than about 15 seconds**: a busy loop, a large synchronous parse or a
 long `Atomics.wait` gets the worker terminated after 15-20 seconds and marked
@@ -227,7 +227,7 @@ long `Atomics.wait` gets the worker terminated after 15-20 seconds and marked
 between them.
 
 A crashed extension is restarted. After 3 crashes in 10 minutes it stays off
-until Jan restarts.
+until Orbit restarts.
 
 <Callout type="info">
 Tools receive a `CancellationToken`. When the user presses Stop, the token

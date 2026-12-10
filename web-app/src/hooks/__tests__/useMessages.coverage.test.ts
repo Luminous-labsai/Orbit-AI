@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
 import { useMessages, __resetMessageWritesForTests } from '../useMessages'
-import { ThreadMessage } from '@janhq/core'
+import { ThreadMessage } from '@orbit-ai/core'
 
 const mockCreateMessage = vi.fn()
 const mockModifyMessage = vi.fn()

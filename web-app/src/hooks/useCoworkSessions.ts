@@ -49,7 +49,7 @@ export type CoworkSession = {
    * (persisted in `metadata.folderAccess`), not host-enforced consent.
    */
   folderAccess?: 'read' | 'write'
-  /** Optional Jan project associated with this conversation. */
+  /** Optional Orbit project associated with this conversation. */
   project?: { id: string; name: string; updated_at: number; assistantId?: string }
   turns: CoworkTurn[]
   /** The authoritative conversation, sent to the model each turn. */

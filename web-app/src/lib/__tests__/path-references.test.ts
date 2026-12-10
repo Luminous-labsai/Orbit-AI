@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { fs } from '@janhq/core'
+import { fs } from '@orbit-ai/core'
 import {
   expandPromptReferences,
   parsePromptForReferences,
   stripPromptReferences,
 } from '../path-references'
 
-vi.mock('@janhq/core', () => ({
+vi.mock('@orbit-ai/core', () => ({
   fs: {
     fileStat: vi.fn(),
     readFileSync: vi.fn(),

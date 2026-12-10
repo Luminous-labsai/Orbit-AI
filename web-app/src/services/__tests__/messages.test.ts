@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import type { ThreadMessage } from '@janhq/core'
+import type { ThreadMessage } from '@orbit-ai/core'
 import { DefaultMessagesService } from '../messages/default'
 
 // The service calls the backend routes on window.core.api directly; no

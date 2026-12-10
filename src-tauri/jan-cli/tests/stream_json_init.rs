@@ -358,12 +358,12 @@ fn a_setup_failure_reports_the_envelope_without_a_handshake() {
 }
 
 /// Every request a run sends is preceded by a `request_provenance` record, and
-/// the record's digest is a deterministic function of the request Jan built.
+/// the record's digest is a deterministic function of the request Orbit built.
 /// That is the property a harness relies on to say two runs sent the same
 /// thing, so it is the property pinned here: two identical runs report one
 /// digest, and a different task does not.
 ///
-/// The digest covers the body Jan built, before the provider adapter's own
+/// The digest covers the body Orbit built, before the provider adapter's own
 /// serialization -- the record is identity for comparing runs, not a byte
 /// audit of what a particular client put on the wire.
 #[test]

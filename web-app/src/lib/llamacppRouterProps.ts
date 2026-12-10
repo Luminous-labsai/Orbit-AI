@@ -3,7 +3,7 @@ import {
   type LlamacppService,
   type LocalEngineService,
   type MlxService,
-} from '@janhq/core'
+} from '@orbit-ai/core'
 import { getExtensionHost } from '@/lib/extensions/host'
 
 /** Post-fit `nCtx` is only available once the router has actually loaded the

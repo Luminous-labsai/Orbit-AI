@@ -3,9 +3,9 @@ pub const CONFIGURATION_FILE_NAME: &str = "settings.json";
 
 /// Tauri bundle `identifier` from `tauri.conf.json`. Used only as a fallback
 /// source for legacy config recovery.
-pub const TAURI_BUNDLE_IDENTIFIER: &str = "jan.ai.app";
+pub const TAURI_BUNDLE_IDENTIFIER: &str = "ai.luminouslabs.orbit";
 
-// Categorised lists of Jan data directories and files.
+// Categorised lists of Orbit data directories and files.
 // The factory-reset logic selectively deletes by category based on user choices.
 // Add new entries to the appropriate category so they are picked up automatically.
 
@@ -63,7 +63,7 @@ mod tests {
 
     #[test]
     fn tauri_bundle_identifier_is_stable() {
-        assert_eq!(TAURI_BUNDLE_IDENTIFIER, "jan.ai.app");
+        assert_eq!(TAURI_BUNDLE_IDENTIFIER, "ai.luminouslabs.orbit");
     }
 
     #[test]

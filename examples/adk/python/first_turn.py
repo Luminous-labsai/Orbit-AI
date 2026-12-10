@@ -1,4 +1,4 @@
-"""Run one Jan Agent task from Python and stream the answer.
+"""Run one Orbit Agent task from Python and stream the answer.
 
 Starts `jan cli agent run` with `--output-format stream-json`, prints the answer
 as it streams, and reads the terminal `result` record. Standard library only.
@@ -18,7 +18,7 @@ JAN = os.environ.get("JAN_BIN", "jan")
 
 
 def main() -> int:
-    task = sys.argv[1] if len(sys.argv) > 1 else "Reply with one short sentence: what is Jan Agent?"
+    task = sys.argv[1] if len(sys.argv) > 1 else "Reply with one short sentence: what is Orbit Agent?"
     # A fresh, empty project: the agent's own file and shell tools are confined
     # to it, so an example cannot touch the directory you ran it from.
     with tempfile.TemporaryDirectory() as project:

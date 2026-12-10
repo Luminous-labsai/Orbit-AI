@@ -1,23 +1,23 @@
 ---
 title: MCP Servers
-description: Extend Jan with Model Context Protocol servers
-keywords: [Jan, MCP, Model Context Protocol, tools, integrations, agents]
+description: Extend Orbit with Model Context Protocol servers
+keywords: [Orbit, MCP, Model Context Protocol, tools, integrations, agents]
 ---
 
 import { Steps, Callout } from 'nextra/components'
 
 # MCP Servers
 
-Jan supports the [Model Context Protocol](https://modelcontextprotocol.io), letting you connect any MCP-compatible server to extend what your AI can do — web search, browser control, code execution, databases, and more.
+Orbit supports the [Model Context Protocol](https://modelcontextprotocol.io), letting you connect any MCP-compatible server to extend what your AI can do — web search, browser control, code execution, databases, and more.
 
 ![MCP Servers Settings](../_assets/mcp-server-settings.png)
 
 ## Settings
 
 - **Allow All MCP Tool Permissions** — When enabled, all MCP tool calls are automatically approved without showing permission dialogs. Applies globally to all conversations.
-- **Saved tool permissions** - The servers and tools you chose **Always allow** for. They run without asking in every conversation until you select **Revoke**. **Allow in thread** answers are never saved: they end when you close Jan.
+- **Saved tool permissions** - The servers and tools you chose **Always allow** for. They run without asking in every conversation until you select **Revoke**. **Allow in thread** answers are never saved: they end when you close Orbit.
 - **Tool call timeout** — Maximum time (in seconds) to wait for an MCP tool response before timing out. Default is 30 seconds.
-- **Smart MCP tool routing** — When enabled, Jan narrows which MCP servers are queried for tools on each turn when you have more than a small number of connected servers, reducing context size. You can optionally use a **dedicated lightweight model** for that routing step.
+- **Smart MCP tool routing** — When enabled, Orbit narrows which MCP servers are queried for tools on each turn when you have more than a small number of connected servers, reducing context size. You can optionally use a **dedicated lightweight model** for that routing step.
 - **Routing model** — Single picker for provider + model; only lightweight models are listed. Requires smart routing and “Use a dedicated model for routing” to be on.
 
 For developers tuning routing behavior (latency, fallbacks, token usage), see [MCP routing](../mcp-routing-telemetry).
@@ -53,7 +53,7 @@ Toggle the server on. It will appear in the list with a green indicator when act
 Each remote (`HTTP` / `SSE`) server shows an **Auth** line with its current state and the actions
 that state allows.
 
-- **Sign in** runs OAuth against the server: Jan discovers the provider's metadata, registers itself
+- **Sign in** runs OAuth against the server: Orbit discovers the provider's metadata, registers itself
   dynamically, and completes the authorization-code flow with PKCE against a loopback redirect. Your
   browser opens automatically; if it does not, use the **Open the sign-in page** link that appears
   while the flow is pending. The wait times out after five minutes.
@@ -62,9 +62,9 @@ that state allows.
   again.
 
 A server that fails to connect purely for want of a sign-in says so, instead of showing a transport
-error - Jan asks the server whether it advertises OAuth rather than guessing from the failure.
+error - Orbit asks the server whether it advertises OAuth rather than guessing from the failure.
 
-Tokens are stored in `mcp_oauth.json` in the Jan data folder, next to `mcp_config.json` and never
+Tokens are stored in `mcp_oauth.json` in the Orbit data folder, next to `mcp_config.json` and never
 inside it, with owner-only permissions. They are refreshed automatically shortly before they expire
 when the provider issued a refresh token. Changing a server's URL invalidates its tokens rather than
 sending credentials issued for a different endpoint, and removing a server clears them too.

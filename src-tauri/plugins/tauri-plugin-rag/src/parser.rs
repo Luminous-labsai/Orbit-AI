@@ -867,13 +867,13 @@ mod tests {
             "jan-rag-parse-csv-{}.csv",
             std::process::id()
         ));
-        fs::write(&path, "name,note\n\"Doe, Jane\",\"say \"\"hi\"\"\nthere\"\nplain,x\n")
+        fs::write(&path, "name,note\n\"Doe, Orbite\",\"say \"\"hi\"\"\nthere\"\nplain,x\n")
             .unwrap();
         let out = parse_csv(path.to_str().unwrap());
         let _ = fs::remove_file(&path);
         assert_eq!(
             out.unwrap(),
-            "name,note\n\"Doe, Jane\",\"say \"\"hi\"\"\nthere\"\nplain,x\n"
+            "name,note\n\"Doe, Orbite\",\"say \"\"hi\"\"\nthere\"\nplain,x\n"
         );
     }
 }

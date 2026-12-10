@@ -1,4 +1,4 @@
-name: Jan Agent CLI - Nightly Build
+name: Orbit Agent CLI - Nightly Build
 
 on:
   schedule:

@@ -36,7 +36,7 @@ async fn tool_call_timeout(state: &AppState) -> Duration {
 /// A server counts as "enabled" if it's in `mcp_active_servers`, regardless of
 /// whether it's currently connected — a transiently disconnected server still
 /// contributes its last successfully listed tools (`mcp_last_known_tools`), so
-/// the tool schema Jan sends stays present and stable across reconnects instead
+/// the tool schema Orbit sends stays present and stable across reconnects instead
 /// of shrinking/growing and invalidating the downstream KV-cache prefix.
 /// `mcp_last_known_tools` is only cleared by explicit user deactivation
 /// (`deactivate_mcp_server`), never by a transient list-tools failure here.
@@ -197,7 +197,7 @@ pub async fn deactivate_mcp_server<R: Runtime>(
     log::info!("Deactivating MCP server: {name}");
 
     // Get port from config before removing (for lock file cleanup later)
-    let bridge_port = if name == "Jan Browser MCP" {
+    let bridge_port = if name == "Orbit Browser MCP" {
         let active_servers = state.mcp_active_servers.lock().await;
         active_servers.get(&name).and_then(|config| {
             config
@@ -245,7 +245,7 @@ pub async fn deactivate_mcp_server<R: Runtime>(
         pids.remove(&name)
     };
     // Reap the process group and confirm the port is released, then drop the lock.
-    if name == "Jan Browser MCP" {
+    if name == "Orbit Browser MCP" {
         if let Some(port) = bridge_port {
             use crate::core::mcp::lockfile::delete_lock_file;
 
@@ -730,7 +730,7 @@ pub async fn authorize_mcp_server<R: Runtime>(
     // to the system opener, which would otherwise launch whatever handles the
     // scheme.
     if !oauth::is_allowed_oauth_url(&pending.authorization_url) {
-        return Err(format!("'{name}' produced a sign-in URL Jan will not open"));
+        return Err(format!("'{name}' produced a sign-in URL Orbit will not open"));
     }
     if let Err(e) = app.opener().open_url(&pending.authorization_url, None::<&str>) {
         log::warn!("Could not open the browser for '{name}': {e}");
@@ -796,16 +796,16 @@ pub async fn get_mcp_configs<R: Runtime>(app: AppHandle<R>) -> Result<String, St
         mutated = true;
     }
 
-    // Migration: Add Jan Browser MCP if not present
+    // Migration: Add Orbit Browser MCP if not present
     let mcp_servers = config_object
         .get_mut("mcpServers")
         .and_then(|v| v.as_object_mut())
         .ok_or("mcpServers is not an object")?;
 
-    if !mcp_servers.contains_key("Jan Browser MCP") {
-        log::info!("Migrating config: Adding 'Jan Browser MCP' server");
+    if !mcp_servers.contains_key("Orbit Browser MCP") {
+        log::info!("Migrating config: Adding 'Orbit Browser MCP' server");
         mcp_servers.insert(
-            "Jan Browser MCP".to_string(),
+            "Orbit Browser MCP".to_string(),
             json!({
                 "command": "npx",
                 "args": ["-y", "search-mcp-server@latest"],
@@ -870,13 +870,13 @@ fn get_result_text(result: &rmcp::model::CallToolResult) -> Option<&str> {
         .map(|t| t.text.as_str())
 }
 
-/// Check if Jan Browser extension is connected via MCP
+/// Check if Orbit Browser extension is connected via MCP
 #[tauri::command]
 pub async fn check_jan_browser_extension_connected(
     state: State<'_, AppState>,
 ) -> Result<bool, String> {
     let servers = state.mcp_servers.lock().await;
-    let service = match servers.get("Jan Browser MCP") {
+    let service = match servers.get("Orbit Browser MCP") {
         Some(s) => s,
         None => return Ok(false),
     };

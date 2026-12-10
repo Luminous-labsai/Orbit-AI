@@ -29,33 +29,33 @@ const systemsTemplate: SystemType[] = [
   {
     name: 'Download for Mac',
     logo: FaApple,
-    fileFormat: 'Jan_{tag}_universal.dmg',
+    fileFormat: 'Orbit_{tag}_universal.dmg',
   },
   {
     name: 'Download for Windows (x64)',
     logo: FaWindows,
-    fileFormat: 'Jan_{tag}_x64-setup.exe',
+    fileFormat: 'Orbit_{tag}_x64-setup.exe',
   },
   {
     name: 'Download for Windows (ARM64)',
     logo: FaWindows,
-    fileFormat: 'Jan_{tag}_arm64-setup.exe',
+    fileFormat: 'Orbit_{tag}_arm64-setup.exe',
   },
   {
     name: 'Download for Linux (Flatpak)',
     logo: FaLinux,
     fileFormat: '',
-    href: 'https://flathub.org/apps/ai.jan.Jan',
+    href: 'https://flathub.org/apps/ai.jan.Orbit',
   },
   {
     name: 'Download for Linux (AppImage)',
     logo: FaLinux,
-    fileFormat: 'Jan_{tag}_amd64.AppImage',
+    fileFormat: 'Orbit_{tag}_amd64.AppImage',
   },
   {
     name: 'Download for Linux (deb)',
     logo: FaLinux,
-    fileFormat: 'Jan_{tag}_amd64.deb',
+    fileFormat: 'Orbit_{tag}_amd64.deb',
   },
 ]
 
@@ -155,7 +155,7 @@ const DropdownDownload = ({ lastRelease }: Props) => {
 
           return {
             ...system,
-            href: `https://github.com/janhq/jan/releases/download/${lastRelease.tag_name}/${downloadUrl}`,
+            href: `https://github.com/orbit-ai/jan/releases/download/${lastRelease.tag_name}/${downloadUrl}`,
             size: asset ? formatFileSize(asset.size) : undefined,
           }
         })
@@ -194,7 +194,7 @@ const DropdownDownload = ({ lastRelease }: Props) => {
     let cancelled = false
     const fetchFlatpakSize = async () => {
       try {
-        const res = await fetch('https://flathub.org/api/v2/summary/ai.jan.Jan')
+        const res = await fetch('https://flathub.org/api/v2/summary/ai.jan.Orbit')
         const data = await res.json()
         const downloadSize =
           data?.branches?.stable?.download_size ?? data?.download_size

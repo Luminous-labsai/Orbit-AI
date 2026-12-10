@@ -18,7 +18,7 @@
 //! MCP servers a client passes in `session/new`/`session/load` are connected
 //! alongside the project's own, over stdio (the transport every ACP agent must
 //! support); HTTP and SSE are not advertised. Out of scope for this cut:
-//! consuming the client's `fs/*` and `terminal/*` (Jan's own tools serve the
+//! consuming the client's `fs/*` and `terminal/*` (Orbit's own tools serve the
 //! filesystem) and `session/set_mode`. Neither is advertised.
 
 use std::collections::HashMap;
@@ -179,7 +179,7 @@ pub async fn serve() -> Result<(), String> {
         .map_err(|e| format!("ACP connection failed: {e}"))
 }
 
-/// What Jan advertises. Only what is consumed: no client `fs`/`terminal`, no
+/// What Orbit advertises. Only what is consumed: no client `fs`/`terminal`, no
 /// MCP transports, so a client never assumes its unsaved buffers are read.
 fn initialize_response(req: &InitializeRequest) -> InitializeResponse {
     // Echo a version this build speaks, else the latest it does; a client that
@@ -189,7 +189,7 @@ fn initialize_response(req: &InitializeRequest) -> InitializeResponse {
     // one. It relaunches `jan acp --login`, the interactive sign-in.
     let auth_methods = if req.client_capabilities.auth.terminal {
         vec![AuthMethod::Terminal(
-            AuthMethodTerminal::new("jan-login", "Sign in to Jan")
+            AuthMethodTerminal::new("jan-login", "Sign in to Orbit")
                 .description("Opens `jan login` to sign in to Tokamak and save an API key".to_string())
                 .args(vec![LOGIN_ARG.to_string()]),
         )]
@@ -206,7 +206,7 @@ fn initialize_response(req: &InitializeRequest) -> InitializeResponse {
         .agent_info(Implementation::new("jan", env!("CARGO_PKG_VERSION")))
 }
 
-/// Jan's credentials live in `~/.jan/config.toml`, filled by `jan login` or
+/// Orbit's credentials live in `~/.jan/config.toml`, filled by `jan login` or
 /// `jan config set`, so authenticating is checking that one is usable.
 async fn authenticate() -> Result<AuthenticateResponse, Error> {
     if super::providers::has_usable_provider(None) {

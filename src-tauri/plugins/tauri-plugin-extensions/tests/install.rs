@@ -214,7 +214,7 @@ fn read_entry_refuses_when_disabled_in_safe_mode_or_modified() {
     install_version(&state, files.path(), "0.1.0", &["ui:notify"]);
 
     let entry = install::read_entry(&state, ID).unwrap();
-    assert!(entry.code.starts_with("var JanExtension"));
+    assert!(entry.code.starts_with("var OrbitExtension"));
     assert_eq!(entry.sha512, registry::load(root.path()).unwrap().registry.extensions[ID].current.entry_sha512);
 
     install::set_enabled(&state, ID, false).unwrap();
@@ -228,7 +228,7 @@ fn read_entry_refuses_when_disabled_in_safe_mode_or_modified() {
     install::set_safe_mode(&state, false).unwrap();
     assert!(install::read_entry(&state, ID).is_ok());
 
-    fs::write(root.path().join("acme.hello/0.1.0/dist/index.js"), "var JanExtension = evil").unwrap();
+    fs::write(root.path().join("acme.hello/0.1.0/dist/index.js"), "var OrbitExtension = evil").unwrap();
     assert!(matches!(install::read_entry(&state, ID), Err(Error::Tampered(_))));
 }
 
@@ -477,7 +477,7 @@ fn a_failed_entry_check_after_rename_keeps_rollback_and_allows_a_retry() {
     two_versions(&state, files.path());
     let staged = stage_0_3_0(&state, files.path());
     let staged_entry = root.path().join(STAGING_DIR).join(&staged.stage_id).join("dist/index.js");
-    fs::write(&staged_entry, "var JanExtension = swapped").unwrap();
+    fs::write(&staged_entry, "var OrbitExtension = swapped").unwrap();
     let err = install::confirm_install(&state, &staged.stage_id, &strings(&["ui:notify"])).unwrap_err();
     assert!(matches!(err, Error::Tampered(_)), "{err}");
     assert_still_at_0_2_0(root.path());

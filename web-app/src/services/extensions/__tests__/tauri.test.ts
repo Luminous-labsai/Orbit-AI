@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type {
   InstalledExtension,
   StagedInstall,
-} from '@janhq/tauri-plugin-extensions-api'
+} from '@orbit-ai/tauri-plugin-extensions-api'
 
 const plugin = vi.hoisted(() => ({
   stageBundle: vi.fn(),
@@ -25,7 +25,7 @@ const plugin = vi.hoisted(() => ({
   getCatalog: vi.fn(),
   acceptNextKey: vi.fn(),
 }))
-vi.mock('@janhq/tauri-plugin-extensions-api', () => plugin)
+vi.mock('@orbit-ai/tauri-plugin-extensions-api', () => plugin)
 
 import { TauriExtensionsService } from '../tauri'
 

@@ -292,7 +292,7 @@ function ClaudeCodeIntegration() {
                   />
                 }
                 descriptionOutside={
-                  <JanCodeRecommendation
+                  <OrbitCodeRecommendation
                     selectedModel={helperModels.small}
                     onSelect={(modelId: string) =>
                       setHelperModel('small', modelId)
@@ -569,7 +569,7 @@ function HelperModelSelector({
   )
 }
 
-function JanCodeRecommendation({
+function OrbitCodeRecommendation({
   selectedModel,
   onSelect,
 }: {
@@ -581,7 +581,7 @@ function JanCodeRecommendation({
     useDownloadStore()
   const { getProviderByName } = useModelProvider()
   const huggingfaceToken = useGeneralSetting((state) => state.huggingfaceToken)
-  const [janCodeCatalog, setJanCodeCatalog] = useState<CatalogModel | null>(
+  const [janCodeCatalog, setOrbitCodeCatalog] = useState<CatalogModel | null>(
     null
   )
 
@@ -591,7 +591,7 @@ function JanCodeRecommendation({
       .fetchHuggingFaceRepo(JAN_CODE_HF_REPO, huggingfaceToken)
       .then((repo) => {
         if (repo)
-          setJanCodeCatalog(
+          setOrbitCodeCatalog(
             serviceHub.models().convertHfRepoToCatalogModel(repo)
           )
       })
@@ -652,7 +652,7 @@ function JanCodeRecommendation({
     <div className="p-2.5 rounded-lg min-h-[54px] border border-primary/20 bg-primary/5 flex items-center justify-between gap-3">
       <div className="flex flex-col gap-0.5">
         <span className="text-xs font-medium text-foreground">
-          Use Jan-Code for a quick start
+          Use Orbit-Code for a quick start
         </span>
       </div>
       <div className="shrink-0">

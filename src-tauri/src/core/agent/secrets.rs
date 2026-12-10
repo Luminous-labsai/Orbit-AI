@@ -643,7 +643,7 @@ mod tests {
             "model": "m",
             "tools": [{"type":"function","function":{"name":"bash","description":"tok-1234567890abc"}}],
             "messages": [
-                {"role":"system","content":"you are Jan"},
+                {"role":"system","content":"you are Orbit"},
                 {"role":"user","content":[{"type":"text","text":"use tok-1234567890abc"},
                                           {"type":"image_url","image_url":{"url":"data:image/png;base64,AAAA"}}]},
                 {"role":"assistant","content":null,"tool_calls":[

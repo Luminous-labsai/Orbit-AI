@@ -1,16 +1,16 @@
 #!/usr/bin/env pwsh
-# Windows cleanup script for Jan app
+# Windows cleanup script for Orbit app
 
 param(
     [string]$IsNightly = "false"
 )
 
-Write-Host "Cleaning existing Jan installations..."
+Write-Host "Cleaning existing Orbit installations..."
 
-# Remove Jan data folders (both regular and nightly)
-$janAppData = "$env:APPDATA\Jan"
-$janNightlyAppData = "$env:APPDATA\Jan-nightly"
-$janLocalAppData = "$env:LOCALAPPDATA\jan.ai.app"
+# Remove Orbit data folders (both regular and nightly)
+$janAppData = "$env:APPDATA\Orbit"
+$janNightlyAppData = "$env:APPDATA\Orbit-nightly"
+$janLocalAppData = "$env:LOCALAPPDATA\ai.luminouslabs.orbit"
 $janNightlyLocalAppData = "$env:LOCALAPPDATA\jan-nightly.ai.app"
 
 if (Test-Path $janAppData) {
@@ -34,17 +34,17 @@ if (Test-Path $janNightlyLocalAppData) {
 }
 
 
-# Kill any running Jan processes (both regular and nightly)
-Get-Process -Name "Jan" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+# Kill any running Orbit processes (both regular and nightly)
+Get-Process -Name "Orbit" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 Get-Process -Name "jan" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
-Get-Process -Name "Jan-nightly" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+Get-Process -Name "Orbit-nightly" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 Get-Process -Name "jan-nightly" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 
-# Remove Jan extensions folder
+# Remove Orbit extensions folder
 $janExtensionsPath = "$env:USERPROFILE\jan\extensions"
 if (Test-Path $janExtensionsPath) {
     Write-Host "Removing $janExtensionsPath"
     Remove-Item -Path $janExtensionsPath -Recurse -Force -ErrorAction SilentlyContinue
 }
 
-Write-Host "Jan cleanup completed"
+Write-Host "Orbit cleanup completed"

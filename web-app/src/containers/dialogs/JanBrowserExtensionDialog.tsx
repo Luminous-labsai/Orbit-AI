@@ -16,24 +16,24 @@ import { isPlatformTauri } from '@/lib/platform/utils'
 
 const CHROME_STORE_URL = 'https://chromewebstore.google.com/detail/jan-browser-mcp/mkciifcjehgnpaigoiaakdgabbpfppal'
 
-export type JanBrowserExtensionDialogState =
+export type OrbitBrowserExtensionDialogState =
   | 'closed'
   | 'checking'
   | 'not_installed'
 
-interface JanBrowserExtensionDialogProps {
+interface OrbitBrowserExtensionDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
-  state: JanBrowserExtensionDialogState
+  state: OrbitBrowserExtensionDialogState
   onCancel?: () => void
 }
 
-export default function JanBrowserExtensionDialog({
+export default function OrbitBrowserExtensionDialog({
   open,
   onOpenChange,
   state,
   onCancel,
-}: JanBrowserExtensionDialogProps) {
+}: OrbitBrowserExtensionDialogProps) {
   const { t } = useTranslation()
 
   const handleOpenChromeStore = useCallback(async () => {

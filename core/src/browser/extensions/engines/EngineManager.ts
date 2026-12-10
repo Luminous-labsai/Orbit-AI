@@ -1,4 +1,4 @@
-import { toDisposable, type Disposable } from '@janhq/extension-api'
+import { toDisposable, type Disposable } from '@orbit-ai/extension-api'
 import { AIEngine } from './AIEngine'
 
 /**

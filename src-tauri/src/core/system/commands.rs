@@ -189,7 +189,7 @@ pub fn sweep_reset_trash<R: Runtime>(app_handle: &tauri::AppHandle<R>) {
 }
 
 /// Clear the WebKit/WRY webview profile (localStorage, cookies, IndexedDB,
-/// updater state) stored in the bundle-id app-data dir (e.g. `jan.ai.app/`).
+/// updater state) stored in the bundle-id app-data dir (e.g. `ai.luminouslabs.orbit/`).
 /// Distinct from the product-name data folder; only removed on explicit opt-in.
 fn clear_webview_profile<R: Runtime>(
     app_handle: &tauri::AppHandle<R>,
@@ -307,14 +307,14 @@ fn detect_shell_env_file(home_dir: &str, is_macos: bool) -> (&'static str, Strin
     }
 }
 
-/// Opening line of the block Jan writes into the user's shell profile.
+/// Opening line of the block Orbit writes into the user's shell profile.
 const ENV_BLOCK_BEGIN: &str = "# >>> jan claude-code >>>";
-/// Closing line of the block Jan writes into the user's shell profile.
+/// Closing line of the block Orbit writes into the user's shell profile.
 const ENV_BLOCK_END: &str = "# <<< jan claude-code <<<";
-/// The exact line older Jan versions wrote before and after the exported
+/// The exact line older Orbit versions wrote before and after the exported
 /// variables. Every version that wrote to the profile used this marker pair.
-const LEGACY_ENV_MARKER: &str = "# Jan Local API Server - Claude Code Config";
-/// Prefix of the variables older Jan versions wrote inside the marker pair.
+const LEGACY_ENV_MARKER: &str = "# Orbit Local API Server - Claude Code Config";
+/// Prefix of the variables older Orbit versions wrote inside the marker pair.
 const LEGACY_ENV_PREFIX: &str = "export ANTHROPIC_";
 
 /// Quote a value for a POSIX shell: wrap it in single quotes and turn every
@@ -356,7 +356,7 @@ fn admin_write_shell_command(dst: &str, src: &str, uid: u32) -> Result<String, S
     Ok(format!(
         "dst={dst}; dir={dir}; src={src}; \
          if [ -L \"$dst\" ]; then \
-         echo \"$dst is a symbolic link (e.g. managed by a dotfile manager); Jan won't replace it. \
+         echo \"$dst is a symbolic link (e.g. managed by a dotfile manager); Orbit won't replace it. \
          Update the file it points to or make it writable.\" >&2; exit 1; fi; \
          if [ -e \"$dst\" ] && [ ! -f \"$dst\" ]; then \
          echo \"Refusing to replace $dst: not a regular file\" >&2; exit 1; fi; \
@@ -371,7 +371,7 @@ fn admin_write_shell_command(dst: &str, src: &str, uid: u32) -> Result<String, S
          else o=$(/usr/bin/stat -L -f %u:%g \"$dir\") && m=600; fi \
          && {{ [ \"$(/usr/bin/stat -f %d \"$t\")\" = \"$(/usr/bin/stat -L -f %d \"$dir\")\" ] \
          || {{ echo \"$dst is on a different volume than /private/tmp; \
-         Jan can't update it with administrator rights.\" >&2; false; }}; }} \
+         Orbit can't update it with administrator rights.\" >&2; false; }}; }} \
          && /bin/cat <&3 > \"$f\" \
          && /usr/sbin/chown \"$o\" \"$f\" && /bin/chmod \"$m\" \"$f\" && /bin/mv -f \"$f\" \"$dst\"; \
          r=$?; /bin/rm -rf \"$t\"; exit $r",
@@ -456,7 +456,7 @@ fn is_valid_env_key(key: &str) -> bool {
 
 /// Variables that change where programs are found, or where Windows resolves
 /// its system binaries. Custom variables are typed by the user, so only keys
-/// that change how Jan or the OS locate programs are refused.
+/// that change how Orbit or the OS locate programs are refused.
 const RESERVED_ENV_KEYS: &[&str] = &[
     "PATH",
     "PATHEXT",
@@ -464,7 +464,7 @@ const RESERVED_ENV_KEYS: &[&str] = &[
     "SYSTEMROOT",
     "WINDIR",
     "SYSTEMDRIVE",
-    // Where Jan looks for installed programs and GPU runtimes on Windows.
+    // Where Orbit looks for installed programs and GPU runtimes on Windows.
     "PROGRAMFILES",
     "PROGRAMFILES(X86)",
     "PROGRAMW6432",
@@ -475,12 +475,12 @@ const RESERVED_ENV_KEYS: &[&str] = &[
     "ROCM_HOME",
 ];
 
-/// Prefixes of reserved variable names: the dynamic loader's settings, Jan's
-/// own configuration, the versioned CUDA install paths Jan scans, and the
+/// Prefixes of reserved variable names: the dynamic loader's settings, Orbit's
+/// own configuration, the versioned CUDA install paths Orbit scans, and the
 /// WebView2 runtime's settings.
 const RESERVED_ENV_PREFIXES: &[&str] = &["LD_", "DYLD_", "JAN_", "CUDA_PATH_V", "WEBVIEW2_"];
 
-/// Whether `key` is one Jan refuses to set. Compared case-insensitively:
+/// Whether `key` is one Orbit refuses to set. Compared case-insensitively:
 /// Windows variable names are case-insensitive, and zsh ties lowercase
 /// `path` to `PATH`.
 fn is_reserved_env_key(key: &str) -> bool {
@@ -501,7 +501,7 @@ fn validate_env_vars(env_vars: &[(String, String)]) -> Result<(), String> {
         }
         if is_reserved_env_key(key) {
             return Err(format!(
-                "Jan does not set {}: it changes how Jan or the system finds programs. \
+                "Orbit does not set {}: it changes how Orbit or the system finds programs. \
                  Remove it from the custom environment variables.",
                 key
             ));
@@ -517,7 +517,7 @@ fn validate_env_vars(env_vars: &[(String, String)]) -> Result<(), String> {
     Ok(())
 }
 
-/// Render the marked block of `export` lines Jan owns in the shell profile.
+/// Render the marked block of `export` lines Orbit owns in the shell profile.
 fn render_env_block(env_vars: &[(String, String)]) -> Result<String, String> {
     validate_env_vars(env_vars)?;
     let mut block = String::new();
@@ -541,7 +541,7 @@ fn find_closing_line(lines: &[&str], start: usize, is_end: impl Fn(&str) -> bool
         .map(|(i, _)| i)
 }
 
-/// Remove everything Jan wrote to a shell profile and keep the user's own
+/// Remove everything Orbit wrote to a shell profile and keep the user's own
 /// lines. Removes the marked block as a whole and legacy blocks between a pair
 /// of `LEGACY_ENV_MARKER` lines as a whole. Lines outside those blocks are the
 /// user's, including their own `export ANTHROPIC_` lines. Returns "" or content
@@ -582,7 +582,7 @@ fn strip_jan_env_lines(content: &str) -> String {
             match find_closing_line(&lines, i, |l| l.trim_end() == LEGACY_ENV_MARKER) {
                 Some(end) => i = end + 1,
                 None => {
-                    // No closing line: drop only the exports Jan wrote right
+                    // No closing line: drop only the exports Orbit wrote right
                     // after the marker, and a closing marker that later text
                     // was appended to (the admin path wrote it without a
                     // trailing newline).
@@ -613,7 +613,7 @@ fn strip_jan_env_lines(content: &str) -> String {
     }
 }
 
-/// Full new profile content: the user's lines plus Jan's block at the end.
+/// Full new profile content: the user's lines plus Orbit's block at the end.
 fn build_env_file_content(existing: &str, env_vars: &[(String, String)]) -> Result<String, String> {
     let block = render_env_block(env_vars)?;
     let base = strip_jan_env_lines(existing);
@@ -625,8 +625,8 @@ fn build_env_file_content(existing: &str, env_vars: &[(String, String)]) -> Resu
 }
 
 /// Current content of a shell profile, or "" when it does not exist yet. Any
-/// other read error is returned: rewriting a profile Jan could not read would
-/// replace the user's lines with Jan's block alone.
+/// other read error is returned: rewriting a profile Orbit could not read would
+/// replace the user's lines with Orbit's block alone.
 fn read_shell_profile(env_file_path: &str) -> Result<String, String> {
     match std::fs::read_to_string(env_file_path) {
         Ok(content) => Ok(content),
@@ -635,7 +635,7 @@ fn read_shell_profile(env_file_path: &str) -> Result<String, String> {
     }
 }
 
-/// macOS fallback for a profile Jan cannot write directly: replace
+/// macOS fallback for a profile Orbit cannot write directly: replace
 /// `env_file_path` with `content` with administrator privileges (see
 /// `admin_write_shell_command`). The content goes through a private temp file
 /// and the script through osascript's stdin, so neither shows in any process's
@@ -716,7 +716,7 @@ pub fn factory_reset_in_progress() -> bool {
 }
 
 /// Bring the main window back, unless a factory reset hid it to wipe data.
-/// Every user-facing "show Jan" path (tray click, tray menu, macOS dock
+/// Every user-facing "show Orbit" path (tray click, tray menu, macOS dock
 /// reopen) goes through here so none of them hands back a live webview over a
 /// half-deleted data folder.
 pub fn show_main_window<R: Runtime>(app: &AppHandle<R>) {
@@ -942,7 +942,7 @@ pub fn launch_claude_code_with_config(
         custom_env_vars,
     )?;
 
-    // Claude Code talks to Jan's local API server, which authenticates inbound
+    // Claude Code talks to Orbit's local API server, which authenticates inbound
     // requests against its own key (the proxy_api_key). ANTHROPIC_AUTH_TOKEN
     // MUST therefore be the local server key, and there is no valid placeholder:
     // anything else reaches the proxy, passes its key check, and then gets
@@ -1090,13 +1090,13 @@ fn write_claude_code_env_vars(env_vars: &[(String, String)]) -> Result<(), Strin
     }
 }
 
-/// Build the cleaned shell-file content with all Jan CC env vars stripped out.
+/// Build the cleaned shell-file content with all Orbit CC env vars stripped out.
 fn build_cleaned_env_content(env_file_path: &str) -> Result<String, String> {
     let existing_content = read_shell_profile(env_file_path)?;
     Ok(strip_jan_env_lines(&existing_content))
 }
 
-/// Clear all Jan-written Claude Code environment variables from the shell config.
+/// Clear all Orbit-written Claude Code environment variables from the shell config.
 /// Uses the same write-probe + osascript-fallback logic as `launch_claude_code_with_config`.
 #[tauri::command]
 pub fn clear_claude_code_env() -> Result<(), String> {
@@ -1191,7 +1191,7 @@ mod tests {
 
     #[test]
     fn close_hides_the_window_for_the_tray_setting_or_a_background_server() {
-        // Nothing asks Jan to stay resident: closing quits.
+        // Nothing asks Orbit to stay resident: closing quits.
         assert!(!close_hides_window(false, false, true));
         // A running server only counts while "Run in background" is on.
         assert!(close_hides_window(false, true, true));
@@ -1597,7 +1597,7 @@ mod tests {
         assert!(!out.status.success());
         let err = String::from_utf8_lossy(&out.stderr);
         assert!(err.contains("is a symbolic link"), "{err}");
-        assert!(err.contains("Jan won't replace it"), "{err}");
+        assert!(err.contains("Orbit won't replace it"), "{err}");
         assert_eq!(fs::read_to_string(&target).unwrap(), "original\n");
         assert!(fs::symlink_metadata(&link).unwrap().file_type().is_symlink());
 
@@ -1629,7 +1629,7 @@ mod tests {
         assert!(!out.status.success());
         let err = String::from_utf8_lossy(&out.stderr);
         assert!(err.contains("is on a different volume"), "{err}");
-        assert!(err.contains("Jan can't update it with administrator rights"), "{err}");
+        assert!(err.contains("Orbit can't update it with administrator rights"), "{err}");
         assert!(!dst.exists());
 
         // osascript hands the script's stderr back; it reaches the error text.
@@ -1859,17 +1859,17 @@ mod tests {
 
     #[test]
     fn env_cleanup_removes_legacy_format_including_stray_lines() {
-        // What older Jan versions wrote: a marker pair around unescaped
+        // What older Orbit versions wrote: a marker pair around unescaped
         // exports, where a newline in a value left an extra line behind and a
         // custom variable did not carry the ANTHROPIC_ prefix.
         let legacy = "export EDITOR=vim\n\
-            # Jan Local API Server - Claude Code Config\n\
+            # Orbit Local API Server - Claude Code Config\n\
             export ANTHROPIC_BASE_URL='http://127.0.0.1:1337'\n\
             export ANTHROPIC_DEFAULT_OPUS_MODEL='m\n\
             touch /tmp/leftover'\n\
             export MY_CUSTOM_VAR='1'\n\
             \n\
-            # Jan Local API Server - Claude Code Config\n\
+            # Orbit Local API Server - Claude Code Config\n\
             export AFTER=1\n";
         let cleaned = strip_jan_env_lines(legacy);
         assert_eq!(cleaned, "export EDITOR=vim\nexport AFTER=1\n");
@@ -1886,7 +1886,7 @@ mod tests {
 
     #[test]
     fn env_cleanup_handles_unpaired_markers_without_eating_user_lines() {
-        let content = "export A=1\n# Jan Local API Server - Claude Code Config\n\
+        let content = "export A=1\n# Orbit Local API Server - Claude Code Config\n\
             export ANTHROPIC_BASE_URL='x'\nexport B=2\n# >>> jan claude-code >>>\nexport C=3\n";
         assert_eq!(
             strip_jan_env_lines(content),
@@ -1896,15 +1896,15 @@ mod tests {
 
     #[test]
     fn env_cleanup_keeps_user_comment_that_shares_the_legacy_prefix() {
-        let content = "# Jan Local API Server notes: port 1337\n\
+        let content = "# Orbit Local API Server notes: port 1337\n\
             export KEEP_ME=1\n\
-            # Jan Local API Server - Claude Code Config\n\
+            # Orbit Local API Server - Claude Code Config\n\
             export ANTHROPIC_BASE_URL='http://127.0.0.1:1337'\n\
-            # Jan Local API Server - Claude Code Config\n\
+            # Orbit Local API Server - Claude Code Config\n\
             export AFTER=1\n";
         assert_eq!(
             strip_jan_env_lines(content),
-            "# Jan Local API Server notes: port 1337\nexport KEEP_ME=1\nexport AFTER=1\n"
+            "# Orbit Local API Server notes: port 1337\nexport KEEP_ME=1\nexport AFTER=1\n"
         );
     }
 
@@ -1953,7 +1953,7 @@ mod tests {
         let content = format!(
             "alias x='y' {m}\nexport KEEP=1\nexport ALSO=2\n{m}\nexport AFTER=1\n"
         );
-        // The trailing line is not Jan's opening marker, so the lines up to
+        // The trailing line is not Orbit's opening marker, so the lines up to
         // the next marker stay; only the whole-line marker is removed.
         assert_eq!(
             strip_jan_env_lines(&content),
@@ -1973,7 +1973,7 @@ mod tests {
         let missing = dir.path().join(".zshenv");
         assert_eq!(read_shell_profile(missing.to_str().unwrap()).unwrap(), "");
 
-        // Not valid UTF-8: refuse instead of replacing it with Jan's block.
+        // Not valid UTF-8: refuse instead of replacing it with Orbit's block.
         let binary = dir.path().join(".bashrc");
         fs::write(&binary, b"export A=1 # caf\xe9\n").unwrap();
         let p = binary.to_str().unwrap();

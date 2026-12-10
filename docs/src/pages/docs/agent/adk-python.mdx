@@ -1,17 +1,17 @@
 ---
 title: Python Quickstart
-description: Install the preview ADK, connect a model, and stream your first Jan Agent response from Python.
-keywords: [Jan, Jan Agent, ADK, Python, quickstart, embedding]
+description: Install the preview ADK, connect a model, and stream your first Orbit Agent response from Python.
+keywords: [Orbit, Orbit Agent, ADK, Python, quickstart, embedding]
 ---
 
 import { Callout, Steps, Tabs } from 'nextra/components'
 
 # Python Quickstart
 
-**Run a script that asks Jan a question and prints its answer as it arrives.**
+**Run a script that asks Orbit a question and prints its answer as it arrives.**
 
-You need **Python 3.11+** and access to a model provider. No Git checkout, Node.js, Jan Desktop or
-Rust toolchain is needed. Python talks directly to the Jan runtime.
+You need **Python 3.11+** and access to a model provider. No Git checkout, Node.js, Orbit Desktop or
+Rust toolchain is needed. Python talks directly to the Orbit runtime.
 
 <Callout type="warning">
 The ADK is a preview and is not published to PyPI yet: `pip install jan-adk` does not work.
@@ -68,7 +68,7 @@ Follow the installer's PATH instructions before continuing.
 jan cli agent rpc --help
 ```
 
-If you already have a current Jan runtime, skip its installation.
+If you already have a current Orbit runtime, skip its installation.
 
 ### Connect a model
 
@@ -79,16 +79,16 @@ jan login
 ```
 
 Or [configure your own provider](/docs/agent/quickstart#connect-a-provider). Both the CLI and ADK
-use Jan's provider configuration. If you have already configured Jan, skip this step.
+use Orbit's provider configuration. If you have already configured Orbit, skip this step.
 
 ### Save and run the script
 
 Save this complete example as `hello.py` in `jan-python-demo`:
 
 ```python filename="hello.py"
-from jan_adk import JanRuntime
+from jan_adk import OrbitRuntime
 
-with JanRuntime.start() as runtime:
+with OrbitRuntime.start() as runtime:
     session = runtime.create_session(ephemeral=True, builtins=False)
     turn = session.prompt("Explain what a mutex is in one sentence.")
 
@@ -113,7 +113,7 @@ The answer depends on your model. A successful run prints answer text followed b
 
 ## What just happened?
 
-- `start()` launched the Jan runtime and checked its protocol version.
+- `start()` launched the Orbit runtime and checked its protocol version.
 - `create_session()` created a conversation. `ephemeral=True` avoids saving it; `builtins=False`
   disables built-in and external tool sources, so this first example only answers a question.
 - `prompt()` started a turn. Each `token` event contains another piece of the answer.
@@ -132,7 +132,7 @@ blocking ADK work in a worker thread rather than on your event loop.
 | --- | --- |
 | `ModuleNotFoundError: jan_adk` | Activate the demo's virtual environment and run the `pip install` command above with that Python. |
 | The wheel download fails | No nightly is available right now. Use the [source install](/docs/agent/adk-nightly#source-install-fallback). |
-| Cannot start `jan` | Add it to PATH, or pass its absolute path as `JanRuntime.start(bin="/path/to/jan")`. |
+| Cannot start `jan` | Add it to PATH, or pass its absolute path as `OrbitRuntime.start(bin="/path/to/jan")`. |
 | Unknown `rpc` command or protocol mismatch | Run `jan update`, then retry startup. |
 | No model, authentication error, or provider error | Run `jan login` or fix the provider configuration. A model override must name a model that provider serves. |
 

@@ -28,9 +28,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@janhq/tauri-plugin-agent-tools-api@workspace:tauri-plugin-agent-tools":
+"@orbit-ai/tauri-plugin-agent-tools-api@workspace:tauri-plugin-agent-tools":
   version: 0.0.0-use.local
-  resolution: "@janhq/tauri-plugin-agent-tools-api@workspace:tauri-plugin-agent-tools"
+  resolution: "@orbit-ai/tauri-plugin-agent-tools-api@workspace:tauri-plugin-agent-tools"
   dependencies:
     "@rollup/plugin-typescript": "npm:^12.0.0"
     "@tauri-apps/api": "npm:>=2.0.0-beta.6"
@@ -40,9 +40,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@janhq/tauri-plugin-extensions-api@workspace:tauri-plugin-extensions":
+"@orbit-ai/tauri-plugin-extensions-api@workspace:tauri-plugin-extensions":
   version: 0.0.0-use.local
-  resolution: "@janhq/tauri-plugin-extensions-api@workspace:tauri-plugin-extensions"
+  resolution: "@orbit-ai/tauri-plugin-extensions-api@workspace:tauri-plugin-extensions"
   dependencies:
     "@rollup/plugin-typescript": "npm:^12.0.0"
     "@tauri-apps/api": "npm:>=2.0.0-beta.6"
@@ -52,9 +52,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@janhq/tauri-plugin-hardware-api@workspace:tauri-plugin-hardware":
+"@orbit-ai/tauri-plugin-hardware-api@workspace:tauri-plugin-hardware":
   version: 0.0.0-use.local
-  resolution: "@janhq/tauri-plugin-hardware-api@workspace:tauri-plugin-hardware"
+  resolution: "@orbit-ai/tauri-plugin-hardware-api@workspace:tauri-plugin-hardware"
   dependencies:
     "@rollup/plugin-typescript": "npm:^12.0.0"
     "@tauri-apps/api": "npm:>=2.0.0-beta.6"
@@ -64,9 +64,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@janhq/tauri-plugin-llamacpp-api@workspace:tauri-plugin-llamacpp":
+"@orbit-ai/tauri-plugin-llamacpp-api@workspace:tauri-plugin-llamacpp":
   version: 0.0.0-use.local
-  resolution: "@janhq/tauri-plugin-llamacpp-api@workspace:tauri-plugin-llamacpp"
+  resolution: "@orbit-ai/tauri-plugin-llamacpp-api@workspace:tauri-plugin-llamacpp"
   dependencies:
     "@rollup/plugin-typescript": "npm:^12.0.0"
     "@tauri-apps/api": "npm:>=2.0.0-beta.6"
@@ -76,9 +76,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@janhq/tauri-plugin-mlx-api@workspace:tauri-plugin-mlx":
+"@orbit-ai/tauri-plugin-mlx-api@workspace:tauri-plugin-mlx":
   version: 0.0.0-use.local
-  resolution: "@janhq/tauri-plugin-mlx-api@workspace:tauri-plugin-mlx"
+  resolution: "@orbit-ai/tauri-plugin-mlx-api@workspace:tauri-plugin-mlx"
   dependencies:
     "@rollup/plugin-typescript": "npm:^12.0.0"
     "@tauri-apps/api": "npm:>=2.0.0-beta.6"
@@ -88,9 +88,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@janhq/tauri-plugin-rag-api@workspace:tauri-plugin-rag":
+"@orbit-ai/tauri-plugin-rag-api@workspace:tauri-plugin-rag":
   version: 0.0.0-use.local
-  resolution: "@janhq/tauri-plugin-rag-api@workspace:tauri-plugin-rag"
+  resolution: "@orbit-ai/tauri-plugin-rag-api@workspace:tauri-plugin-rag"
   dependencies:
     "@rollup/plugin-typescript": "npm:^12.0.0"
     "@tauri-apps/api": "npm:>=2.0.0-beta.6"
@@ -100,9 +100,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@janhq/tauri-plugin-vector-db-api@workspace:tauri-plugin-vector-db":
+"@orbit-ai/tauri-plugin-vector-db-api@workspace:tauri-plugin-vector-db":
   version: 0.0.0-use.local
-  resolution: "@janhq/tauri-plugin-vector-db-api@workspace:tauri-plugin-vector-db"
+  resolution: "@orbit-ai/tauri-plugin-vector-db-api@workspace:tauri-plugin-vector-db"
   dependencies:
     "@rollup/plugin-typescript": "npm:^12.0.0"
     "@tauri-apps/api": "npm:>=2.0.0-beta.6"
@@ -112,9 +112,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@janhq/tauri-plugin-websearch-api@workspace:tauri-plugin-websearch":
+"@orbit-ai/tauri-plugin-websearch-api@workspace:tauri-plugin-websearch":
   version: 0.0.0-use.local
-  resolution: "@janhq/tauri-plugin-websearch-api@workspace:tauri-plugin-websearch"
+  resolution: "@orbit-ai/tauri-plugin-websearch-api@workspace:tauri-plugin-websearch"
   dependencies:
     "@rollup/plugin-typescript": "npm:^12.0.0"
     "@tauri-apps/api": "npm:>=2.0.0-beta.6"

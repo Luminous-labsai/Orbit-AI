@@ -3,8 +3,8 @@ title: Subagents
 description: Delegate parts of a task to isolated agents that run in parallel, each with its own context and tool allowlist.
 keywords:
   [
-    Jan,
-    Jan Agent,
+    Orbit,
+    Orbit Agent,
     subagents,
     parallel agents,
     delegation,
@@ -220,7 +220,7 @@ build. A writer's sandbox can write its checkout (its own `.git` included) and t
 directory, and can read your repository's objects, which its checkout borrows (`objects/info/
 alternates`); it cannot write any of your `.git`. Every git operation works there, `git branch -d`,
 `git stash drop`, `git gc` and `git repack` included. Because the checkout is the child's to
-change, Jan's own git never trusts it: before it reads a checkout (to list, sweep or fetch it) it
+change, Orbit's own git never trusts it: before it reads a checkout (to list, sweep or fetch it) it
 checks that its `.git` is still a plain directory without a `commondir`, that its object alternates
 still name only your objects and that its config does not include another file; it then runs with
 the checkout's other config emptied or overridden (`core.fsmonitor`, hooks, filters, transports),
@@ -258,7 +258,7 @@ costs you only its final answer.
 
 ## Built-in subagents
 
-Jan ships five subagents, ready to dispatch with no setup:
+Orbit ships five subagents, ready to dispatch with no setup:
 
 | Name | Model | What it does |
 | --- | --- | --- |
@@ -347,9 +347,9 @@ Claude Code convention). They load as a third, read-only scope:
 - Plugin agents cannot be created or edited through `create_subagent` - they are managed by
   installing or removing the plugin.
 - Claude-runtime frontmatter is translated: `model: haiku` runs the agent on the `smol` role and any
-  other `model` on the session's model, `color` is ignored, and `tools` is mapped onto Jan's tool names (`Read` -> `read`, `Glob` -> `glob`,
+  other `model` on the session's model, `color` is ignored, and `tools` is mapped onto Orbit's tool names (`Read` -> `read`, `Glob` -> `glob`,
   `Grep` -> `grep`, `WebSearch` -> `web_search`, `WebFetch` -> `web_fetch`, `TodoWrite` -> `todo`).
-  Names with no Jan equivalent are dropped; an agent listing only unknown tools inherits the
+  Names with no Orbit equivalent are dropped; an agent listing only unknown tools inherits the
   parent's full tool policy.
 
 See [Plugins](/docs/agent/plugins#plugin-agents) for how plugin agents are discovered.
@@ -381,7 +381,7 @@ used to escape your project's [tool policy](/docs/agent/permissions#project-poli
 
 `memory` is never a tool a subagent can be given: it is left out of the `allowed_tools` choices, and a
 definition or dispatch that names it still gets a subagent without it. The only subagent with memory
-is Jan's own [tidy](/docs/agent/memory#tidying) run, which cannot be dispatched by the agent.
+is Orbit's own [tidy](/docs/agent/memory#tidying) run, which cannot be dispatched by the agent.
 
 One exception: `skill_list` and `skill_read` are always available to a subagent, whatever its
 allowlist says. Skills are how a subagent executes its procedure, and plugin `agents/*.md` files

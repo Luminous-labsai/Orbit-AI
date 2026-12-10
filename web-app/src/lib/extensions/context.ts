@@ -5,15 +5,15 @@ import {
   type JsonValue,
   type SettingValue,
   type ValidatedManifest,
-} from '@janhq/extension-api'
+} from '@orbit-ai/extension-api'
 import type {
   HostArgs,
   HostEventName,
   HostEvents,
   HostMethod,
   HostResult,
-} from '@janhq/extension-runtime'
-import type { InternalExtensionContext } from '@janhq/core'
+} from '@orbit-ai/extension-runtime'
+import type { InternalExtensionContext } from '@orbit-ai/core'
 import {
   BUILTIN_LIMITS,
   createHostApi,

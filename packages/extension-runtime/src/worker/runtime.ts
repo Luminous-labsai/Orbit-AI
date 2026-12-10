@@ -3,7 +3,7 @@ import {
   type ExtensionContext,
   type ExtensionModule,
   type ValidatedManifest,
-} from '@janhq/extension-api'
+} from '@orbit-ai/extension-api'
 import { Endpoint, type Transport } from '../endpoint.js'
 import { toRpcError } from '../errors.js'
 import { HandleTable } from '../handles.js'
@@ -151,7 +151,7 @@ export function installRuntime(realm: Realm): Runtime {
       fail(
         new ExtensionError(
           'E_INVALID_ARGS',
-          "The bundle does not define 'JanExtension' with an activate function"
+          "The bundle does not define 'OrbitExtension' with an activate function"
         )
       )
       return

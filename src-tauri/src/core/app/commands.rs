@@ -13,17 +13,17 @@ use super::helpers::copy_dir_recursive;
 #[cfg(not(feature = "cli"))]
 use crate::core::state::AppState;
 
-/// Canonical Jan app support directory (`%APPDATA%/Jan` on Windows).
+/// Canonical Orbit app support directory (`%APPDATA%/Orbit` on Windows).
 fn resolve_human_readable_app_data_dir() -> Option<PathBuf> {
     paths::data_dir().map(|d| d.join(env!("CARGO_PKG_NAME")))
 }
 
-/// Tauri bundle-id app support directory (e.g. `%APPDATA%/jan.ai.app` on Windows).
+/// Tauri bundle-id app support directory (e.g. `%APPDATA%/ai.luminouslabs.orbit` on Windows).
 fn resolve_bundle_app_data_dir() -> Option<PathBuf> {
     paths::data_dir().map(|d| d.join(TAURI_BUNDLE_IDENTIFIER))
 }
 
-/// Keep `%APPDATA%/Jan/settings.json` as canonical, but recover from legacy or
+/// Keep `%APPDATA%/Orbit/settings.json` as canonical, but recover from legacy or
 /// alternate locations if users removed one directory (#7898).
 fn migrate_legacy_app_configuration(app_data_dir: &Path) -> std::io::Result<()> {
     fs::create_dir_all(app_data_dir)?;
@@ -99,8 +99,8 @@ fn app_data_dir_with_fallback<R: Runtime>(app_handle: &tauri::AppHandle<R>) -> P
         .join(package_name)
 }
 
-/// Resolve the Jan config file path without an AppHandle (for CLI use).
-/// Canonical location is `%APPDATA%/Jan/settings.json` (or OS equivalent),
+/// Resolve the Orbit config file path without an AppHandle (for CLI use).
+/// Canonical location is `%APPDATA%/Orbit/settings.json` (or OS equivalent),
 /// with fallback recovery from bundle-id location when needed.
 pub fn resolve_config_file_path() -> PathBuf {
     let app_data = resolve_human_readable_app_data_dir().unwrap_or_else(|| {
@@ -141,7 +141,7 @@ pub(crate) fn with_temp_data_folder<T>(f: impl FnOnce(&std::path::Path) -> T) ->
     result
 }
 
-/// Resolve the Jan data folder path without an AppHandle (for CLI use).
+/// Resolve the Orbit data folder path without an AppHandle (for CLI use).
 /// Reads AppConfiguration from the config file; falls back to the default location.
 pub fn resolve_jan_data_folder() -> PathBuf {
     // Explicit override wins on every platform. `dirs::data_dir()` reads
@@ -163,8 +163,8 @@ pub fn resolve_jan_data_folder() -> PathBuf {
         }
     }
 
-    // Default: data_dir/Jan/data  (mirrors default_data_folder_path)
-    let app_name = std::env::var("APP_NAME").unwrap_or_else(|_| "Jan".to_string());
+    // Default: data_dir/Orbit/data  (mirrors default_data_folder_path)
+    let app_name = std::env::var("APP_NAME").unwrap_or_else(|_| "Orbit".to_string());
     if let Some(data_dir) = paths::data_dir() {
         return data_dir.join(&app_name).join("data");
     }
@@ -499,19 +499,19 @@ mod tests {
         ];
         if cfg!(windows) {
             bad.extend(
-                [r"C:\", r"D:\", r"C:\Windows", r"c:\windows\jan", r"C:\Program Files\Jan"]
+                [r"C:\", r"D:\", r"C:\Windows", r"c:\windows\jan", r"C:\Program Files\Orbit"]
                     .map(PathBuf::from),
             );
         } else {
             bad.extend(
-                ["/", "/usr", "/usr/local/jan", "/etc/jan", "/System", "/Library/Jan", "/bin"]
+                ["/", "/usr", "/usr/local/jan", "/etc/jan", "/System", "/Library/Orbit", "/bin"]
                     .map(PathBuf::from),
             );
         }
         for p in bad {
             assert!(validate_new_data_folder(&p, Some(&home)).is_err(), "{p:?}");
         }
-        for ok in [home.join("jan-data"), home.join("Documents").join("Jan"), tmp.path().join("elsewhere")] {
+        for ok in [home.join("jan-data"), home.join("Documents").join("Orbit"), tmp.path().join("elsewhere")] {
             assert!(validate_new_data_folder(&ok, Some(&home)).is_ok(), "{ok:?}");
         }
     }
@@ -531,9 +531,9 @@ mod tests {
     #[test]
     fn migration_recovers_legacy_then_removes_stale_copy() {
         let tmp = tempdir().expect("temp dir");
-        let canonical_dir = tmp.path().join("Jan");
+        let canonical_dir = tmp.path().join("Orbit");
         let canonical = canonical_dir.join(CONFIGURATION_FILE_NAME);
-        let legacy = tmp.path().join("jan.ai.app").join(CONFIGURATION_FILE_NAME);
+        let legacy = tmp.path().join("ai.luminouslabs.orbit").join(CONFIGURATION_FILE_NAME);
 
         fs::create_dir_all(legacy.parent().unwrap()).expect("create legacy dir");
         fs::write(&legacy, r#"{"data_folder":"D:\\jan.ai"}"#).expect("write legacy config");
@@ -554,9 +554,9 @@ mod tests {
     #[test]
     fn migration_skips_when_canonical_exists() {
         let tmp = tempdir().expect("temp dir");
-        let canonical_dir = tmp.path().join("Jan");
+        let canonical_dir = tmp.path().join("Orbit");
         let canonical = canonical_dir.join(CONFIGURATION_FILE_NAME);
-        let legacy = tmp.path().join("jan.ai.app").join(CONFIGURATION_FILE_NAME);
+        let legacy = tmp.path().join("ai.luminouslabs.orbit").join(CONFIGURATION_FILE_NAME);
 
         fs::create_dir_all(canonical.parent().unwrap()).expect("create canonical dir");
         fs::create_dir_all(legacy.parent().unwrap()).expect("create legacy dir");
@@ -572,7 +572,7 @@ mod tests {
     #[test]
     fn migration_handles_missing_legacy_files() {
         let tmp = tempdir().expect("temp dir");
-        let canonical = tmp.path().join("Jan").join(CONFIGURATION_FILE_NAME);
+        let canonical = tmp.path().join("Orbit").join(CONFIGURATION_FILE_NAME);
         let missing = tmp.path().join("missing").join(CONFIGURATION_FILE_NAME);
 
         migrate_from_candidates(&canonical, vec![missing]).expect("migration succeeds");

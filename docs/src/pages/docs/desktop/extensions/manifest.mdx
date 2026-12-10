@@ -1,9 +1,9 @@
 ---
 title: Extension Manifest
-description: Reference for the jan field of a Jan extension's package.json.
+description: Reference for the jan field of a Orbit extension's package.json.
 keywords:
   [
-    Jan,
+    Orbit,
     extensions,
     manifest,
     package.json,
@@ -13,13 +13,13 @@ keywords:
 
 # Extension Manifest
 
-An extension declares itself in the `jan` field of its `package.json`. Jan
+An extension declares itself in the `jan` field of its `package.json`. Orbit
 validates the whole manifest at install time and again each time it loads the
 extension, and reports every problem at once with its path (for example
 `jan.contributes.commands[1].id`). Unknown fields are errors.
 
 You can run the same validator yourself with `validateManifest` from
-`@janhq/extension-api/manifest` (see [Build an Extension](/docs/desktop/extensions/develop#debugging)).
+`@orbit-ai/extension-api/manifest` (see [Build an Extension](/docs/desktop/extensions/develop#debugging)).
 
 ## Minimal example
 
@@ -50,7 +50,7 @@ You can run the same validator yourself with `validateManifest` from
 |---|---|---|
 | `name` | string | Required, non-empty. |
 | `version` | string | Required, a semver version. Updates must be newer than the installed version. |
-| `engines.jan` | string | Optional. A semver range of Jan app versions, such as `>=0.8.0`. Prerelease builds are compared by their release number, so `>=0.9.0` accepts `0.9.0-nightly.3`. |
+| `engines.jan` | string | Optional. A semver range of Orbit app versions, such as `>=0.8.0`. Prerelease builds are compared by their release number, so `>=0.9.0` accepts `0.9.0-nightly.3`. |
 
 ## `jan` fields
 
@@ -91,7 +91,7 @@ within their list.
 | `dropdown` | `options`: at least one `{ value, label }` | one of the option values |
 | `slider` | `min`, `max`, `step` (min &lt;= max, step &gt; 0) | number within min and max |
 
-Values the user sets are stored in Jan's settings; secret ones in the OS keyring.
+Values the user sets are stored in Orbit's settings; secret ones in the OS keyring.
 
 ### `contributes.commands`
 
@@ -146,7 +146,7 @@ Requires the `tools` permission.
 | `description` | string | Required. Shown to the model. |
 | `inputSchema` | object | Required. A JSON Schema with `"type": "object"`. |
 
-Tools are declared statically so the consent dialog can list them. Jan does not
+Tools are declared statically so the consent dialog can list them. Orbit does not
 validate tool input against `inputSchema`; check it in your handler.
 
 ### `contributes.providers`
@@ -180,11 +180,11 @@ into `l10n`:
 
 Every `%key%` used must exist in `l10n.en`; the validator enforces this.
 
-Jan resolves a reference wherever it shows the string: the command palette and
+Orbit resolves a reference wherever it shows the string: the command palette and
 menus, the status bar, the settings form, Settings > Extensions, consent dialogs,
 notifications and the model picker. It looks the key up in the app language,
 then in its base language (`de` for `de-DE`), then in `en`; a key found nowhere
-is shown as written. Locale keys use Jan's language codes: `en`, `ca`, `cs`,
+is shown as written. Locale keys use Orbit's language codes: `en`, `ca`, `cs`,
 `de-DE`, `es`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `pl`, `pt-BR`, `ru`, `vn`,
 `zh-CN`, `zh-TW`. Switching the language in Settings updates the text right
 away, and the tables go away with the extension when it stops or is unloaded.
@@ -195,14 +195,14 @@ resolved the same way, so they may also be a `%key%`.
 
 ## Full example
 
-The [hello-provider sample](https://github.com/janhq/jan/blob/main/extensions-samples/hello-provider/package.json)
+The [hello-provider sample](https://github.com/orbit-ai/jan/blob/main/extensions-samples/hello-provider/package.json)
 uses every contribution point:
 
 ```json
 "jan": {
   "id": "jan-samples.hello-provider",
   "displayName": "Hello Provider",
-  "publisher": "Jan",
+  "publisher": "Orbit",
   "apiVersion": "^1.0.0",
   "main": "dist/index.js",
   "permissions": ["ui:notify", "tools", "providers", "network:127.0.0.1"],

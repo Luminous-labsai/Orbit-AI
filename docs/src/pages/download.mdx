@@ -1,9 +1,9 @@
 ---
 title: Download
-description: Jan is a ChatGPT-alternative that runs on your own computer, with a local API server.
+description: Orbit is a ChatGPT-alternative that runs on your own computer, with a local API server.
 keywords:
   [
-    Jan,
+    Orbit,
     Customizable Intelligence, LLM,
     local AI,
     privacy focus,
@@ -19,7 +19,7 @@ keywords:
 import Download from "@/components/Download"
 
 export const getStaticProps = async() => {
-  const resRelease = await fetch('https://api.github.com/repos/janhq/jan/releases/latest')  
+  const resRelease = await fetch('https://api.github.com/repos/orbit-ai/jan/releases/latest')  
   const release = await resRelease.json()
 
   return {

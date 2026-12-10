@@ -1,14 +1,14 @@
 ---
 title: Providers
-description: Connect Jan Agent to a model - cloud, Tokamak, or your own OpenAI-compatible endpoint.
-keywords: [Jan, Jan Agent, providers, API key, base URL, models, local models, Tokamak]
+description: Connect Orbit Agent to a model - cloud, Tokamak, or your own OpenAI-compatible endpoint.
+keywords: [Orbit, Orbit Agent, providers, API key, base URL, models, local models, Tokamak]
 ---
 
 import { Callout } from 'nextra/components'
 
 # Providers
 
-Jan Agent ships no inference engine, so a model always runs somewhere else. A provider is how it
+Orbit Agent ships no inference engine, so a model always runs somewhere else. A provider is how it
 gets there.
 
 ## Adding one
@@ -47,9 +47,9 @@ headers = { "X-Team" = "infra" }
 ```
 
 A few names are reserved and never sent from here: `Authorization`, `Content-Type`, `Accept`,
-`Accept-Encoding`, `x-api-key`, `x-goog-api-key` and `anthropic-version`. Jan sets those itself.
-Jan also owns `User-Agent`, `X-Client-Request-Id` and `X-Session-Id`, so a custom header with one
-of those names loses to Jan's value.
+`Accept-Encoding`, `x-api-key`, `x-goog-api-key` and `anthropic-version`. Orbit sets those itself.
+Orbit also owns `User-Agent`, `X-Client-Request-Id` and `X-Session-Id`, so a custom header with one
+of those names loses to Orbit's value.
 
 ## Inspecting
 
@@ -61,7 +61,7 @@ jan cli models list
 
 <Callout type="info">
 `jan config list` can report no providers while `jan cli models list` returns plenty. That isn't a
-bug - the second includes providers inherited from Jan Desktop, which aren't stored in
+bug - the second includes providers inherited from Orbit Desktop, which aren't stored in
 `~/.jan/config.toml`.
 </Callout>
 
@@ -92,7 +92,7 @@ endpoint's list as the truth and drop what it omits, ask for it - <kbd>Ctrl</kbd
 picker, or `jan cli models refresh` headlessly. A refresh that retires the model `default_model`
 names says so in its summary.
 
-Providers inherited from Jan Desktop are never refreshed: there is no entry here to rewrite.
+Providers inherited from Orbit Desktop are never refreshed: there is no entry here to rewrite.
 
 Whatever the listing says about each model is cached in `~/.jan/model_catalog.json`. The context
 window drives the header gauge and compaction, and the per-token prices drive the cost lines in
@@ -133,11 +133,11 @@ Four sources, each beating the ones above it:
 | | Source | Notes |
 | --- | --- | --- |
 | 1 | `~/.jan/config.toml` | The base, and the only file `jan config set` writes |
-| 2 | Jan Desktop's `settings.json` | Inherit-only. Adds providers you haven't configured here, never overwrites one you have, and is never written back to |
+| 2 | Orbit Desktop's `settings.json` | Inherit-only. Adds providers you haven't configured here, never overwrites one you have, and is never written back to |
 | 3 | `[provider]` in a project's `agent.toml` | An explicit per-project choice, so it wins over both |
 | 4 | `--provider` / `--api-key` / `--base-url`, or `JAN_API_KEY` / `<PROVIDER>_API_KEY` / `JAN_BASE_URL` / `JAN_CUSTOM_HEADERS` | The most explicit and most ephemeral signal. See [Using a gateway](#using-a-gateway) |
 
-The useful consequence: Jan Desktop fills in providers for free without ever clobbering something
+The useful consequence: Orbit Desktop fills in providers for free without ever clobbering something
 you set deliberately, a project can pin its own provider without touching your global setup, and a
 single run can override everything.
 
@@ -163,9 +163,9 @@ jan cli agent run --provider tokamak "fix the failing test"
 | Key | `--api-key <KEY>` | `<PROVIDER>_API_KEY`, e.g. `TOKAMAK_API_KEY` | `JAN_API_KEY` still works as before |
 | Headers | none | `JAN_CUSTOM_HEADERS` | One `Name: Value` per line, the format of Claude Code's `ANTHROPIC_CUSTOM_HEADERS`. Beats a configured header of the same name |
 
-These apply **only to the provider named with `--provider`**. If you leave `--provider` out, Jan
-falls back to the model Jan Desktop has selected, and redirecting that choice to a gateway would be
-a surprise. So `JAN_BASE_URL` and `JAN_CUSTOM_HEADERS` are then ignored, and Jan warns once.
+These apply **only to the provider named with `--provider`**. If you leave `--provider` out, Orbit
+falls back to the model Orbit Desktop has selected, and redirecting that choice to a gateway would be
+a surprise. So `JAN_BASE_URL` and `JAN_CUSTOM_HEADERS` are then ignored, and Orbit warns once.
 `JAN_API_KEY` keeps its old behaviour: it applies to the provider you name, or to every provider if
 you name none.
 
@@ -177,9 +177,9 @@ the same key and base URL. They cover the console, `jan cli agent run` and `jan 
 
 A provider is *session-scoped* when you name it with `--provider` and its base URL or key comes
 from a flag or the environment. Its models and prices describe the gateway, not whatever your
-config was written for, so Jan keeps them in memory and never writes them to disk:
+config was written for, so Orbit keeps them in memory and never writes them to disk:
 
-- At startup Jan lists the gateway's models once with `GET {base}/models`. The console waits about
+- At startup Orbit lists the gateway's models once with `GET {base}/models`. The console waits about
   5 seconds for that, or 20 if a spend cap is set; `run` and `step` wait 20 seconds. The list
   replaces the provider's configured models and prices for this session only. `/model` and
   <kbd>Ctrl</kbd>+<kbd>R</kbd> refresh it.
@@ -202,7 +202,7 @@ Every inference request from the CLI carries:
 
 | Header | Value |
 | --- | --- |
-| `User-Agent` | `Jan-Agent/<version> (<os>; <arch>)`. Jan Desktop sends none |
+| `User-Agent` | `Orbit-Agent/<version> (<os>; <arch>)`. Orbit Desktop sends none |
 | `X-Client-Request-Id` | `jan-<session id>`, searchable in Tokamak's usage records |
 | `X-Session-Id` | `<session id>`, the same id without the prefix |
 
@@ -239,7 +239,7 @@ stack on `http://localhost:3001`.
 
 ## Your own hardware
 
-Any OpenAI-compatible endpoint works, which includes a model running locally. Jan Desktop's
+Any OpenAI-compatible endpoint works, which includes a model running locally. Orbit Desktop's
 [local API server](/docs/desktop/api-server) is the easy path:
 
 ```bash
@@ -249,7 +249,7 @@ jan config set \
   --model my-local-model
 ```
 
-Nothing leaves your machine in that setup - Jan Desktop runs the model, Jan Agent drives it.
+Nothing leaves your machine in that setup - Orbit Desktop runs the model, Orbit Agent drives it.
 
 ## Per-project override
 

@@ -1,4 +1,4 @@
-//! `<root>/sources.json`: the extension indexes the user added. Jan ships
+//! `<root>/sources.json`: the extension indexes the user added. Orbit ships
 //! none and has no compiled-in index URL or key; every source is one the
 //! user typed in, and its public key (if given) is pinned when it is added.
 //!

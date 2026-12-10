@@ -1,14 +1,14 @@
 ---
 title: Context and Compaction
-description: How Jan Agent manages a conversation that outgrows the model's context window.
-keywords: [Jan, Jan Agent, context window, compaction, tokens, compact, summarize]
+description: How Orbit Agent manages a conversation that outgrows the model's context window.
+keywords: [Orbit, Orbit Agent, context window, compaction, tokens, compact, summarize]
 ---
 
 import { Callout } from 'nextra/components'
 
 # Context and Compaction
 
-Every model has a fixed context window. A long session will reach it. Jan Agent handles that by
+Every model has a fixed context window. A long session will reach it. Orbit Agent handles that by
 summarizing the older part of the conversation rather than failing.
 
 ## Watching it fill
@@ -84,7 +84,7 @@ the second is silence.
 One provider-layer caveat: on a `chat/completions` route the upstream client collapses a `0` cache
 counter into "field absent" while parsing, so a provider that honestly reports `cached_tokens: 0`
 reads as `not reported` there - the zero never reaches the readout. Anthropic and Responses
-providers, whose usage Jan translates itself, keep the zero and do render the `0%` alarm.
+providers, whose usage Orbit translates itself, keep the zero and do render the `0%` alarm.
 
 ## Where the window size comes from
 
@@ -125,7 +125,7 @@ than counted as free. `/new` starts a new session, and a new count.
 ## Cache-friendly layout
 
 Providers cache a request by prefix: the reusable part is the leading run of bytes identical to the
-previous request. Jan Agent keeps that run intact, because the system prompt and the tool schemas
+previous request. Orbit Agent keeps that run intact, because the system prompt and the tool schemas
 sit at the front of every request.
 
 - The stable part of the system prompt (identity, guidelines, working directory, skills, memory

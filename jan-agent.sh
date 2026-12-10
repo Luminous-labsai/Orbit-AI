@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Convenience launcher for the locally-built Jan agent binary.
+# Convenience launcher for the locally-built Orbit agent binary.
 # Usage:
 #   ./jan-agent.sh                 -> opens the interactive agent UI
 #   ./jan-agent.sh agent status    -> forwards any args straight to `jan`

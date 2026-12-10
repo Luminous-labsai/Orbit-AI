@@ -64,12 +64,9 @@ export default defineConfig(({ mode }) => {
     resolve: {
       alias: {
         '@': path.resolve(__dirname, './src'),
-        '@janhq/assistant-extension': path.resolve(__dirname, '../extensions/assistant-extension/dist/index.js'),
-        '@janhq/download-extension': path.resolve(__dirname, '../extensions/download-extension/dist/index.js'),
-        '@janhq/llamacpp-extension': path.resolve(__dirname, '../extensions/llamacpp-extension/dist/index.js'),
-        '@janhq/mlx-extension': path.resolve(__dirname, '../extensions/mlx-extension/dist/index.js'),
-        '@janhq/rag-extension': path.resolve(__dirname, '../extensions/rag-extension/dist/index.js'),
-        '@janhq/vector-db-extension': path.resolve(__dirname, '../extensions/vector-db-extension/dist/index.js'),
+        '@orbit-ai/assistant-extension': path.resolve(__dirname, '../extensions/assistant-extension/dist/index.js'),
+        '@orbit-ai/rag-extension': path.resolve(__dirname, '../extensions/rag-extension/dist/index.js'),
+        '@orbit-ai/vector-db-extension': path.resolve(__dirname, '../extensions/vector-db-extension/dist/index.js'),
       },
     },
     optimizeDeps: {
@@ -78,12 +75,9 @@ export default defineConfig(({ mode }) => {
       // which otherwise invalidates the in-flight dynamic import of the service
       // hub and surfaces as "Importing a module script failed" on cold start.
       exclude: [
-        '@janhq/assistant-extension',
-        '@janhq/download-extension',
-        '@janhq/llamacpp-extension',
-        '@janhq/mlx-extension',
-        '@janhq/rag-extension',
-        '@janhq/vector-db-extension',
+        '@orbit-ai/assistant-extension',
+        '@orbit-ai/rag-extension',
+        '@orbit-ai/vector-db-extension',
       ],
     },
     define: {
@@ -113,10 +107,10 @@ export default defineConfig(({ mode }) => {
       POSTHOG_HOST: JSON.stringify(env.POSTHOG_HOST),
       GA_MEASUREMENT_ID: JSON.stringify(env.GA_MEASUREMENT_ID),
       MODEL_CATALOG_URL: JSON.stringify(
-        'https://raw.githubusercontent.com/janhq/model-catalog/main/model_catalog_v2.json'
+        'https://raw.githubusercontent.com/orbit-ai/model-catalog/main/model_catalog_v2.json'
       ),
       LATEST_JAN_MODEL_URL: JSON.stringify(
-        'https://raw.githubusercontent.com/janhq/model-catalog/main/latest_jan_model.json'
+        'https://raw.githubusercontent.com/orbit-ai/model-catalog/main/latest_jan_model.json'
       ),
       AUTO_UPDATER_DISABLED: JSON.stringify(
         env.AUTO_UPDATER_DISABLED === 'true'

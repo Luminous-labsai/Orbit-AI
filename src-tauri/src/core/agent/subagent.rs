@@ -30,7 +30,7 @@ pub enum SubagentScope {
     /// Claude Code convention). Read-only: managed via plugin install/remove,
     /// never via `create_subagent`.
     Plugin,
-    /// A subagent shipped inside Jan itself (`builtin_subagents/*.toml`).
+    /// A subagent shipped inside Orbit itself (`builtin_subagents/*.toml`).
     /// Read-only and the lowest precedence: any saved definition of the same
     /// name replaces it, and `[subagents.<name>]` in agent.toml retargets its
     /// model.
@@ -63,7 +63,7 @@ impl SubagentScope {
     }
 }
 
-/// The subagents shipped with Jan, in the order they load. Sorted by name and
+/// The subagents shipped with Orbit, in the order they load. Sorted by name and
 /// embedded at compile time, so the dispatch description that lists them is
 /// byte-identical across runs (it sits in the cached prompt prefix).
 const BUILTIN_SUBAGENTS: &[&str] = &[
@@ -402,7 +402,7 @@ fn apply_model_overrides(project_root: &Path, defs: &mut [SubagentDefinition]) {
 /// first so user/project TOML definitions shadow them by name. Frontmatter
 /// `name` and `description` are used; `model` names a Claude tier and is
 /// mapped onto a role (see [`map_claude_model`]); `color` is Claude-runtime
-/// metadata and ignored; `tools` maps Claude tool names onto Jan tool names,
+/// metadata and ignored; `tools` maps Claude tool names onto Orbit tool names,
 /// dropping names with no equivalent.
 fn load_plugin_agents(project_root: &Path, out: &mut Vec<SubagentDefinition>) {
     crate::core::agent::skills::for_each_plugin_dir(project_root, |_, path| {
@@ -460,10 +460,10 @@ struct PluginAgentFrontmatter {
     model: Option<String>,
 }
 
-/// A Claude Code agent's `model:` tier as a Jan model role. `haiku` is the
+/// A Claude Code agent's `model:` tier as a Orbit model role. `haiku` is the
 /// cheap tier, which is what `smol` means here; any other tier, or none, runs
 /// on the session's model. A Claude tier is never passed through as a model
-/// id: no Jan provider is guaranteed to serve a model by that name.
+/// id: no Orbit provider is guaranteed to serve a model by that name.
 fn map_claude_model(model: Option<&str>) -> Option<String> {
     model
         .map(str::trim)
@@ -492,7 +492,7 @@ fn parse_plugin_agent(raw: &str) -> Option<SubagentDefinition> {
     })
 }
 
-/// Claude Code tool names with a Jan equivalent, 1:1 where one exists. Unknown
+/// Claude Code tool names with a Orbit equivalent, 1:1 where one exists. Unknown
 /// names are dropped — the author's runtime differs. Returns `None` when
 /// nothing maps, so the child inherits the parent's full tool policy (an empty
 /// list would mean "no tools" to the dispatcher).
@@ -502,13 +502,13 @@ fn map_claude_tools(tools: &[String]) -> Option<Vec<String>> {
         .filter_map(|t| {
             let jan = match t.to_ascii_lowercase().as_str() {
                 "read" => Some("read"),
-                // Glob/Grep intentionally unmapped: Jan no longer advertises
+                // Glob/Grep intentionally unmapped: Orbit no longer advertises
                 // list/search tools (shell covers them). Mapping them would
                 // restrict a child to a tool it is never offered -- and a child
                 // scoped to *only* those would be left with none. Dropped instead,
                 // so such an agent inherits the full toolset (shell included).
                 // Claude Code's own name for its shell, translated like the rest
-                // of this table; Jan itself has no `bash` tool.
+                // of this table; Orbit itself has no `bash` tool.
                 "bash" => Some(tauri_plugin_agent_tools::tools::SHELL_TOOL),
                 "edit" => Some("edit"),
                 "write" => Some("write"),
@@ -670,7 +670,7 @@ pub fn intersect_allowed_tools(
 /// Hold a resolved child tool set to the parent's `ceiling`.
 ///
 /// With no ceiling the resolved set stands. Under one, a child that asked for
-/// nothing inherits the ceiling itself (the parent's whole set, never Jan's
+/// nothing inherits the ceiling itself (the parent's whole set, never Orbit's
 /// whole set), and a child that asked for tools keeps those the ceiling
 /// contains. A requested name matches either exactly or as the bare name a host
 /// declared, since that is the name the host's prompt and the model use for
@@ -772,10 +772,10 @@ pub struct SubagentRequest {
     /// Whether the child keeps the `memory` tool. Subagents have no memory:
     /// the main agent hands them the facts they need in the task, and a child
     /// writing notes the main agent never sees would fork the record. Only
-    /// Jan's own tidy subagent sets this. It is never read from a tool call, so
+    /// Orbit's own tidy subagent sets this. It is never read from a tool call, so
     /// neither the model nor a definition can ask for it.
     pub memory_access: bool,
-    /// Whether this is an agent Jan runs for itself (memory tidy) rather than
+    /// Whether this is an agent Orbit runs for itself (memory tidy) rather than
     /// one the model dispatched. Carried on its `SubagentStart` so a consumer
     /// can mark it as internal. Never read from a tool call, like
     /// `memory_access`.
@@ -2208,8 +2208,8 @@ pub(crate) struct ParentRun {
     /// allowlist. A child can never be offered more than its parent was: a
     /// host-only RPC session sets one so its delegates cannot reach the shell,
     /// files or web the session itself was never given. The forced skill
-    /// tools are no exception here, since they are Jan's and the session
-    /// excluded Jan's tools.
+    /// tools are no exception here, since they are Orbit's and the session
+    /// excluded Orbit's tools.
     pub(crate) tool_ceiling: Option<Vec<String>>,
     /// Every non-host tool name the parent could reach: all MCP and plugin
     /// tools before plan mode, an allowlist or a deny rule filtered them, plus
@@ -2595,7 +2595,7 @@ async fn run_subagent(
 }
 
 /// The run args a child starts from: the parent's, minus memory unless
-/// `memory_access` (Jan's own tidy subagent). Denying the tool both hides it
+/// `memory_access` (Orbit's own tidy subagent). Denying the tool both hides it
 /// from the child's tool list and refuses a call to it, whatever the child's
 /// `allowed_tools` or definition says; recall and indexing are already off for
 /// a child (`system_prompt_override`), and so is the memory section of its
@@ -2712,7 +2712,7 @@ async fn prepare_dispatch(
 
 /// Give an already-resolved child its workspace: the part of
 /// [`prepare_dispatch`] after its definition and tools are settled, shared
-/// with Jan's internal subagents, which are not in the registry.
+/// with Orbit's internal subagents, which are not in the registry.
 async fn assign_dispatch(
     scope: &DispatchScope,
     parent_args: &crate::core::agent::r#loop::OrchestrationArgs,
@@ -3027,7 +3027,7 @@ fn start_dispatch(
     })
 }
 
-/// The name Jan's memory-tidy subagent runs under. Not a registry entry: the
+/// The name Orbit's memory-tidy subagent runs under. Not a registry entry: the
 /// model cannot dispatch it, and a saved definition of the same name does not
 /// replace it.
 #[cfg(feature = "cli")]
@@ -3036,11 +3036,11 @@ pub(crate) const MEMORY_TIDY_AGENT: &str = "memory-tidy";
 /// The tidy subagent's instructions. It reads the notes in its own context, so
 /// the main conversation never loads them.
 #[cfg(feature = "cli")]
-const MEMORY_TIDY_PROMPT: &str = "You are Jan's memory tidier. You curate the agent's long-term memory \
+const MEMORY_TIDY_PROMPT: &str = "You are Orbit's memory tidier. You curate the agent's long-term memory \
 with the `memory` tool; no change you make asks the user. Be conservative: a note left alone costs a \
 line in the index, a note wrongly archived or deleted loses a fact. When unsure, leave the note alone.
 
-Your task may carry a facts block Jan gathered from the project's local git: today's date, the \
+Your task may carry a facts block Orbit gathered from the project's local git: today's date, the \
 default branch, which branches it contains, the worktrees, and the PR numbers in its recent log, \
 including reverted PRs. The repository may squash-merge, so a branch absent from the contained list \
 may still have landed: the PR numbers are the stronger evidence, and a branch not merged by commit is \
@@ -4568,7 +4568,7 @@ pub(crate) mod tests {
     }
 
     /// The built-in scope is read-only, like the plugin scope: it ships with
-    /// Jan, so there is no file to write. A same-name project definition is
+    /// Orbit, so there is no file to write. A same-name project definition is
     /// how a user replaces one.
     #[test]
     fn the_builtin_scope_is_not_a_create_target() {
@@ -4784,7 +4784,7 @@ pub(crate) mod tests {
         ToolPermissions::new(PermissionDefault::ReadOnly, &[], &deny, &[])
     }
 
-    /// A Claude Code agent's `Bash` is translated to Jan's `shell`, so a plugin
+    /// A Claude Code agent's `Bash` is translated to Orbit's `shell`, so a plugin
     /// agent scoped to `Read, Bash` keeps a shell rather than losing it.
     #[test]
     fn a_claude_bash_tool_maps_to_the_shell_tool() {
@@ -5722,7 +5722,7 @@ pub(crate) mod tests {
     }
 
     /// Under a ceiling a child is never offered more than its parent: no
-    /// allowlist inherits the ceiling, not Jan's whole set, and a list is
+    /// allowlist inherits the ceiling, not Orbit's whole set, and a list is
     /// narrowed to it, forced skill tools included.
     #[cfg(feature = "cli")]
     #[test]
@@ -7698,7 +7698,7 @@ pub(crate) mod tests {
     }
 
     /// A Claude Code agent file's `model:` names a Claude tier, not an id any
-    /// Jan provider serves. `haiku` is the cheap tier, so it maps to the smol
+    /// Orbit provider serves. `haiku` is the cheap tier, so it maps to the smol
     /// role; every other value (`sonnet`, `opus`, `inherit`) runs on the
     /// session's model, as before.
     #[test]
@@ -7964,7 +7964,7 @@ pub(crate) mod tests {
     fn the_tidy_subagent_keeps_memory_and_only_reads_the_project() {
         let (resolved, req) = memory_tidy_dispatch(None);
         assert!(req.memory_access);
-        assert!(req.internal, "a tidy is Jan's own agent, listed as internal");
+        assert!(req.internal, "a tidy is Orbit's own agent, listed as internal");
         let five = ["memory", "read", "ls", "find", "grep"].map(String::from).to_vec();
         assert_eq!(resolved.allowed_tools, Some(five.clone()));
         assert_eq!(resolved.definition.allowed_tools, Some(five));
@@ -8007,7 +8007,7 @@ pub(crate) mod tests {
         let prompt = MEMORY_TIDY_PROMPT;
         for rule in [
             "its own text explicitly says the work is finished",
-            "facts block Jan gathered from the project's local git",
+            "facts block Orbit gathered from the project's local git",
             "the PR numbers are the stronger evidence",
             "never on its own a sign the work is still open",
             "`read`, `ls`, `find` and `grep`",
@@ -8040,7 +8040,7 @@ pub(crate) mod tests {
         assert!(without_memory(parent, false).memory_change_budget.is_none());
     }
 
-    /// The facts Jan gathered ride in the tidy's task, after the instruction;
+    /// The facts Orbit gathered ride in the tidy's task, after the instruction;
     /// without any the task is the bare instruction.
     #[cfg(feature = "cli")]
     #[test]
@@ -8113,7 +8113,7 @@ pub(crate) mod tests {
         }))
         .unwrap();
         assert!(!plan.phases[0].subagents[0].memory_access);
-        assert!(!plan.phases[0].subagents[0].internal, "nor pass as Jan's own agent");
+        assert!(!plan.phases[0].subagents[0].internal, "nor pass as Orbit's own agent");
     }
 
     /// A name is held from the moment a dispatch hands it out -- a later-phase
@@ -8259,8 +8259,8 @@ pub(crate) mod tests {
             "---\nname: reader\ndescription: Reads\n---\nYou are a reader.",
         )
         .unwrap();
-        // tools is a Claude Code frontmatter list; NotebookRead has no Jan
-        // equivalent, and Glob/Grep are intentionally unmapped (Jan no longer
+        // tools is a Claude Code frontmatter list; NotebookRead has no Orbit
+        // equivalent, and Glob/Grep are intentionally unmapped (Orbit no longer
         // advertises list/search tools) -- all three must drop, leaving `read`.
         std::fs::write(
             plugin_agents_dir(&root).join("scout.md"),

@@ -1,9 +1,9 @@
 //! Read grants for the read-only file commands (`exists_sync`, `file_stat`,
 //! `read_file_sync`, `readdir_sync`).
 //!
-//! These commands take paths from the web view. Inside the Jan data folder
+//! These commands take paths from the web view. Inside the Orbit data folder
 //! they always work. Outside it a path is readable only when the user handed
-//! it to Jan:
+//! it to Orbit:
 //! - **picked in a native dialog** (`open_dialog` records every pick here, in
 //!   Rust, where the web view cannot forge it): a picked file grants that file,
 //!   a picked folder grants everything under it;
@@ -296,7 +296,7 @@ pub fn in_place_model_paths(data_folder: &Path) -> Vec<PathBuf> {
     paths
 }
 
-/// Whether `path`, the value of `key` in a `model.yml`, is something Jan
+/// Whether `path`, the value of `key` in a `model.yml`, is something Orbit
 /// stores for a model imported in place: the weights or projector of a
 /// llama.cpp model (a `.gguf` file) or an MLX model folder (it holds a
 /// `config.json`). A `.gguf` need not exist yet, as an external drive may not

@@ -5,7 +5,7 @@ import {
   consentSetAllowAllMcp,
   type GrantKind,
   type SavedGrants,
-} from '@janhq/tauri-plugin-agent-tools-api'
+} from '@orbit-ai/tauri-plugin-agent-tools-api'
 
 type ToolGrantsState = SavedGrants & {
   /** Re-read the saved grants from Rust, which owns them. */

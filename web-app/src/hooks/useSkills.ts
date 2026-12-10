@@ -51,7 +51,7 @@ const useSkillsVersion = create<{ v: number; bump: () => void }>((set) => ({
 }))
 
 /**
- * CRUD over the agent's skills. The permanent store in the Jan data folder is
+ * CRUD over the agent's skills. The permanent store in the Orbit data folder is
  * always listed -- it is what the Cowork agent's `skill_*` tools read by
  * default -- and with a `folder` its project store
  * (`~/.jan/projects/<slug>/skills`) layers on top, a project skill shadowing a
@@ -201,7 +201,7 @@ export function useSkills(
     async (name: string) => {
       const dataFolder = folder
         ? undefined
-        : ((await getServiceHub().app().getJanDataFolder()) ?? undefined)
+        : ((await getServiceHub().app().getOrbitDataFolder()) ?? undefined)
       await invoke('agent_skill_hub_import', {
         project: folder ?? undefined,
         dataFolder,

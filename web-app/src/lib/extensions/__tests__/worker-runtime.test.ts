@@ -2,11 +2,11 @@
 // bundle) in a node:vm realm over a node MessageChannel; jsdom needs no
 // Worker. The host side under test is the code the app runs.
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { ValidatedManifest } from '@janhq/extension-api'
+import type { ValidatedManifest } from '@orbit-ai/extension-api'
 import {
   runInSandbox,
   type SandboxWorker,
-} from '@janhq/extension-runtime/testing'
+} from '@orbit-ai/extension-runtime/testing'
 import { HOST_BUILTINS } from '../builtins'
 import { ContributionStore } from '../contributions'
 import { METHOD_POLICY, PermissionDispatcher } from '../dispatcher'
@@ -46,7 +46,7 @@ const sample = (overrides: Partial<ValidatedManifest> = {}) =>
 
 // Written as a rolldown IIFE would emit it: one global, no imports.
 const BUNDLE = `
-var JanExtension = (function () {
+var OrbitExtension = (function () {
   function activate(ctx) {
     ctx.subscriptions.add(ctx.commands.registerCommand('hello', function () {
       ctx.ui.setStatusItem('status', { text: 'greeted' });
@@ -202,7 +202,7 @@ describe('spawnWorkerExtension', () => {
     const { host } = newHost()
     const syntax = await host.spawnWorkerExtension({
       manifest: sample(),
-      bundle: 'var JanExtension = {',
+      bundle: 'var OrbitExtension = {',
       grants: [],
       source: 'dev',
     })
@@ -215,7 +215,7 @@ describe('spawnWorkerExtension', () => {
     })
     expect(missing).toMatchObject({
       state: 'failed',
-      error: expect.stringContaining('JanExtension'),
+      error: expect.stringContaining('OrbitExtension'),
     })
   })
 
@@ -230,7 +230,7 @@ describe('spawnWorkerExtension', () => {
     })
     expect(hosted).toMatchObject({
       state: 'failed',
-      error: expect.stringContaining("'var JanExtension = <expression>'"),
+      error: expect.stringContaining("'var OrbitExtension = <expression>'"),
     })
     expect(workers).toHaveLength(0)
   })
@@ -249,7 +249,7 @@ describe('spawnWorkerExtension', () => {
       },
     })
     hosts.push(host)
-    const bundle = `var JanExtension = { activate: function (ctx) {
+    const bundle = `var OrbitExtension = { activate: function (ctx) {
       return ctx.http.fetch('http://127.0.0.1:11999/').then(
         function (r) { self.__result = r.status + ' ' + r.body },
         function (e) { self.__result = e.code + ': ' + e.message }
@@ -313,7 +313,7 @@ describe('spawnWorkerExtension', () => {
       },
     })
     hosts.push(host)
-    const bundle = `var JanExtension = { activate: function (ctx) {
+    const bundle = `var OrbitExtension = { activate: function (ctx) {
       return ctx.http.fetch('https://example.com/').then(
         function () { self.__result = 'allowed' },
         function (e) { self.__result = e.code }
@@ -428,7 +428,7 @@ describe('startWorker', () => {
     // A request and its cancel on the wire, as the worker endpoint sends
     // them when a call times out or its token fires.
     const { started } = start(
-      `var JanExtension = { activate: function () {
+      `var OrbitExtension = { activate: function () {
         self.postMessage({ v: 1, t: 'req', id: 9001, method: 'http.fetch', args: ['http://127.0.0.1:1/a'] });
         setTimeout(function () { self.postMessage({ v: 1, t: 'cancel', id: 9001 }) }, 20);
       } };`,
@@ -447,7 +447,7 @@ describe('startWorker', () => {
   it('cancels plugin requests when the worker is terminated', async () => {
     const server = fakeHttp(() => ({ hang: true }))
     const { started } = start(
-      `var JanExtension = { activate: function (ctx) {
+      `var OrbitExtension = { activate: function (ctx) {
         ctx.http.fetch('http://127.0.0.1:1/b').catch(function () {});
       } };`,
       server.http
@@ -465,7 +465,7 @@ describe('startWorker', () => {
   it('terminates a worker that keeps sending refused messages', async () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {})
     const { started, worker } = start(
-      `var JanExtension = { activate: function () {
+      `var OrbitExtension = { activate: function () {
         for (var i = 0; i < ${MAX_REJECTED_MESSAGES}; i++) self.postMessage('junk');
         return new Promise(function () {});
       } };`
@@ -479,7 +479,7 @@ describe('startWorker', () => {
     vi.spyOn(console, 'info').mockImplementation(() => {})
     const parse = vi.spyOn(METHOD_POLICY.log.args, 'safeParse')
     const { started, worker } = start(
-      `var JanExtension = { activate: function () {
+      `var OrbitExtension = { activate: function () {
         setTimeout(function () {
           for (var i = 0; i < ${MESSAGE_BURST * 4}; i++)
             self.postMessage({ v: 1, t: 'req', id: i + 1, method: 'log', args: ['info', 'x'] });
@@ -496,7 +496,7 @@ describe('startWorker', () => {
   it('terminates a worker that floods pongs no ping asked for', async () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {})
     const { started, worker } = start(
-      `var JanExtension = { activate: function () {
+      `var OrbitExtension = { activate: function () {
         setTimeout(function () {
           for (var i = 0; i < ${MESSAGE_BURST * 4}; i++)
             self.postMessage({ v: 1, t: 'pong', n: 0 });
@@ -510,7 +510,7 @@ describe('startWorker', () => {
   it('terminates a worker that keeps making calls it is refused', async () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {})
     const { started, worker } = start(
-      `var JanExtension = { activate: function () {
+      `var OrbitExtension = { activate: function () {
         setTimeout(function () {
           for (var i = 0; i < ${MAX_REJECTED_MESSAGES}; i++)
             self.postMessage({ v: 1, t: 'req', id: i + 1, method: 'ui.notify', args: [{ level: 'info', message: 'x' }] });
@@ -524,7 +524,7 @@ describe('startWorker', () => {
   it('lets a worker that stays within the budget run', async () => {
     vi.spyOn(console, 'info').mockImplementation(() => {})
     const { started, worker } = start(
-      `var JanExtension = { activate: function (ctx) {
+      `var OrbitExtension = { activate: function (ctx) {
         for (var i = 0; i < ${MESSAGE_BURST - 10}; i++) ctx.log.info('x');
       } };`
     )
@@ -537,7 +537,7 @@ describe('startWorker', () => {
   it('terminates a running worker that floods oversized messages', async () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {})
     const { started, worker } = start(
-      `var JanExtension = { activate: function () {
+      `var OrbitExtension = { activate: function () {
         setTimeout(function () {
           var big = new Array(5 * 1024 * 1024).join('x');
           for (var i = 0; i < ${MAX_REJECTED_MESSAGES}; i++)

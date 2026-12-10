@@ -13,7 +13,7 @@ import {
   type ProviderHandlers,
   type SettingValue,
   type ToolHandler,
-} from '@janhq/extension-api'
+} from '@orbit-ai/extension-api'
 import { activate, deactivate } from '../index.js'
 
 const unused = () => {

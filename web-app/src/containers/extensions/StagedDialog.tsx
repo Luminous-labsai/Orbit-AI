@@ -1,5 +1,5 @@
 import { useId, useState, type ReactNode } from 'react'
-import type { PermissionString } from '@janhq/extension-api'
+import type { PermissionString } from '@orbit-ai/extension-api'
 import { Checkbox } from 'radix-ui'
 import { IconCheck } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'

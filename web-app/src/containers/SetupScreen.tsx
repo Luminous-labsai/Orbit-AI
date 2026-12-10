@@ -6,9 +6,9 @@ import { localStorageKey, CACHE_EXPIRY_MS } from '@/constants/localStorage'
 import { useDownloadStore } from '@/hooks/useDownloadStore'
 import { useServiceHub } from '@/hooks/useServiceHub'
 import { useEffect, useMemo, useCallback, useState, useRef } from 'react'
-import { AppEvent, events } from '@janhq/core'
+import { AppEvent, events } from '@orbit-ai/core'
 import { SETUP_SCREEN_QUANTIZATIONS } from '@/constants/models'
-import { useLatestJanModel } from '@/hooks/useLatestJanModel'
+import { useLatestOrbitModel } from '@/hooks/useLatestOrbitModel'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
@@ -77,7 +77,7 @@ function ModelCard({
       className="bg-secondary/50 p-3 rounded-lg border flex items-center gap-3"
     >
       <div className="shrink-0 size-12 bg-background rounded-xl flex items-center justify-center">
-        <img src="/images/jan-logo.png" alt="Jan Logo" className="size-6" />
+        <img src="/images/jan-logo.png" alt="Orbit Logo" className="size-6" />
       </div>
 
       <div className="min-w-0 flex-1">
@@ -208,8 +208,8 @@ function SetupScreen() {
   const {
     model: janNewModel,
     error: metadataFetchFailed,
-    fetchLatestJanModel,
-  } = useLatestJanModel()
+    fetchLatestOrbitModel,
+  } = useLatestOrbitModel()
   const [supportedVariants, setSupportedVariants] = useState<
     Map<string, 'RED' | 'YELLOW' | 'GREEN' | 'GREY'>
   >(new Map())
@@ -305,8 +305,8 @@ function SetupScreen() {
   }, [janNewModel, serviceHub])
 
   useEffect(() => {
-    fetchLatestJanModel(true)
-  }, [fetchLatestJanModel])
+    fetchLatestOrbitModel(true)
+  }, [fetchLatestOrbitModel])
 
 
   const defaultVariant = useMemo(() => {

@@ -1,4 +1,4 @@
-//! Where Jan's app-data root lives, and the one place that decision is made.
+//! Where Orbit's app-data root lives, and the one place that decision is made.
 //!
 //! `dirs::data_dir()`, `app.path().data_dir()` and `app.path().app_data_dir()`
 //! all bottom out in the same per-OS lookup -- Tauri's resolvers are thin
@@ -13,13 +13,13 @@
 //! throwaway profile there, and on Windows it cannot. `JAN_DATA_ROOT` is that
 //! lever.
 //!
-//! It is Jan's own variable rather than `%APPDATA%`, which would also have
+//! It is Orbit's own variable rather than `%APPDATA%`, which would also have
 //! worked -- Electron, Chromium and Python's `platformdirs` all read it, and
 //! `dirs` declining to is a `dirs` design choice rather than a Windows
 //! convention. The cost is the part that matters: `%APPDATA%` is set by Windows
 //! for every interactive session and inherited by whatever a process was
 //! launched from, so honouring it moves the data root of every existing install
-//! onto a value Jan does not control. The blast radius is not read-only either
+//! onto a value Orbit does not control. The blast radius is not read-only either
 //! -- the legacy-config migration in `core/app/commands.rs` does `fs::copy`
 //! followed by `fs::remove_file`. A dedicated name is unset in every real
 //! install, so these helpers resolve byte-identically to `dirs` on all three
@@ -37,7 +37,7 @@
 //!
 //! Distinct from `JAN_DATA_FOLDER`, which is older, read by
 //! `resolve_jan_data_folder()`, and names the *data folder itself*
-//! (`<root>/Jan/data` by default). `JAN_DATA_ROOT` names the OS-level root that
+//! (`<root>/Orbit/data` by default). `JAN_DATA_ROOT` names the OS-level root that
 //! folder is resolved under.
 
 use std::ffi::OsString;
@@ -46,7 +46,7 @@ use std::path::PathBuf;
 #[cfg(not(feature = "cli"))]
 use tauri::{AppHandle, Manager, Runtime};
 
-/// Jan's override for the OS app-data root. See the module docs for why this is
+/// Orbit's override for the OS app-data root. See the module docs for why this is
 /// not `%APPDATA%`.
 const DATA_ROOT_ENV: &str = "JAN_DATA_ROOT";
 
@@ -90,7 +90,7 @@ pub fn data_dir_for<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<PathBuf> {
 }
 
 /// The bundle-identifier subdirectory of [`data_dir_for`], e.g.
-/// `<root>/jan.ai.app`.
+/// `<root>/ai.luminouslabs.orbit`.
 ///
 /// Use in place of `app.path().app_data_dir()`. Mirrors Tauri's own definition
 /// (`data_dir()` joined with `config.identifier`) rather than the

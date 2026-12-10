@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { events } from '@janhq/core'
+import { events } from '@orbit-ai/core'
 import { useModelProvider } from '@/hooks/useModelProvider'
 import { useServiceHub } from '@/hooks/useServiceHub'
 import { useHardware } from '@/hooks/useHardware'

@@ -1,10 +1,10 @@
 [package]
 name = "tauri-plugin-agent-tools"
 version = "0.8.3"
-authors = ["Jan <service@jan.ai>"]
-description = "Built-in agent toolset (filesystem, shell, skills, memory, web) shared by the Jan desktop app and the headless jan CLI"
+authors = ["Orbit <service@jan.ai>"]
+description = "Built-in agent toolset (filesystem, shell, skills, memory, web) shared by the Orbit desktop app and the headless jan CLI"
 license = "Apache-2.0"
-repository = "https://github.com/janhq/jan"
+repository = "https://github.com/orbit-ai/jan"
 edition = "2021"
 rust-version = "1.77.2"
 exclude = ["/examples", "/dist-js", "/guest-js", "/node_modules"]

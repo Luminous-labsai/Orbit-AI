@@ -108,7 +108,7 @@ pub fn resolve_path_within_jan_data_folder(
 
     if !canonical_path.starts_with(&canonical_data) {
         return Err(format!(
-            "Path {} is outside of Jan data folder {}",
+            "Path {} is outside of Orbit data folder {}",
             canonical_path.display(),
             canonical_data.display()
         ));
@@ -148,7 +148,7 @@ pub fn resolve_read_path(
         || grants.allows_typed_reference(&canonical);
     if !allowed {
         return Err(format!(
-            "{DENIED_PREFIX}: {} is outside the Jan data folder and the files and folders you picked",
+            "{DENIED_PREFIX}: {} is outside the Orbit data folder and the files and folders you picked",
             path.display()
         ));
     }
@@ -361,14 +361,14 @@ mod tests {
         // Windows-style strings, checked on every host.
         for (data, child, plain_data) in [
             (
-                r"\\?\UNC\server\share\Jan",
-                r"\\?\UNC\server\share\Jan\threads\t.json",
-                r"\\server\share\Jan",
+                r"\\?\UNC\server\share\Orbit",
+                r"\\?\UNC\server\share\Orbit\threads\t.json",
+                r"\\server\share\Orbit",
             ),
             (
-                r"\\?\C:\Users\u\Jan",
-                r"\\?\C:\Users\u\Jan\threads\t.json",
-                r"C:\Users\u\Jan",
+                r"\\?\C:\Users\u\Orbit",
+                r"\\?\C:\Users\u\Orbit\threads\t.json",
+                r"C:\Users\u\Orbit",
             ),
         ] {
             let data = jan_utils::strip_verbatim_prefix(data);
@@ -378,22 +378,22 @@ mod tests {
         }
         // A plain path typed by the user lands in the same form.
         assert_eq!(
-            jan_utils::strip_verbatim_prefix(r"\\server\share\Jan"),
-            r"\\server\share\Jan"
+            jan_utils::strip_verbatim_prefix(r"\\server\share\Orbit"),
+            r"\\server\share\Orbit"
         );
     }
 
     #[cfg(windows)]
     #[test]
     fn unc_data_folder_stays_absolute() {
-        let plain = normalize_scope_path(PathBuf::from(r"\\?\UNC\server\share\Jan"));
-        assert_eq!(plain, PathBuf::from(r"\\server\share\Jan"));
+        let plain = normalize_scope_path(PathBuf::from(r"\\?\UNC\server\share\Orbit"));
+        assert_eq!(plain, PathBuf::from(r"\\server\share\Orbit"));
         assert!(plain.is_absolute());
-        let child = normalize_scope_path(PathBuf::from(r"\\?\UNC\server\share\Jan\threads"));
+        let child = normalize_scope_path(PathBuf::from(r"\\?\UNC\server\share\Orbit\threads"));
         assert!(child.starts_with(&plain));
         assert_eq!(
-            normalize_path(Path::new(r"\\?\UNC\server\share\Jan\x")),
-            PathBuf::from(r"\\server\share\Jan\x")
+            normalize_path(Path::new(r"\\?\UNC\server\share\Orbit\x")),
+            PathBuf::from(r"\\server\share\Orbit\x")
         );
     }
 }

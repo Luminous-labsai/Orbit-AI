@@ -1,7 +1,7 @@
 ---
 title: Memory
 description: Durable facts the agent keeps and curates about your project, stored as files you can read and edit.
-keywords: [Jan, Jan Agent, memory, durable facts, project memory, recall, memory tidy, auto-tidy]
+keywords: [Orbit, Orbit Agent, memory, durable facts, project memory, recall, memory tidy, auto-tidy]
 ---
 
 import { Callout } from 'nextra/components'
@@ -47,7 +47,7 @@ tool and no memory index, so the main agent passes them any remembered fact they
 
 ## Where it lives
 
-As plain markdown files in your Jan home, outside the repository. You can read them, edit them, or
+As plain markdown files in your Orbit home, outside the repository. You can read them, edit them, or
 delete them. Nothing is hidden in an opaque store.
 
 ```
@@ -83,7 +83,7 @@ Each `MEMORY.md` is generated: it is rebuilt on every write, edit and delete, so
 hand - your changes would be overwritten. See [Project Config](/docs/agent/project-config) for how
 `<slug>` is chosen.
 
-Notes written by an older Jan are migrated once, the first time a session starts on the store: a
+Notes written by an older Orbit are migrated once, the first time a session starts on the store: a
 note whose first line starts with `DONE` or `OBSOLETE` is archived, recency is seeded from file
 times, and nothing is renamed or deleted.
 
@@ -137,11 +137,11 @@ relevant. To keep other projects out of the prompt and refuse `project:` reads, 
 memory_cross_project = false   # default: true
 ```
 
-Retrieval is backed by the same store Jan Desktop uses for memory, so a fact learned in one is
+Retrieval is backed by the same store Orbit Desktop uses for memory, so a fact learned in one is
 available in the other.
 
 <Callout type="info">
-Memory is shared with [Jan Desktop's Cowork surface](/docs/desktop/cowork), which ships in the
+Memory is shared with [Orbit Desktop's Cowork surface](/docs/desktop/cowork), which ships in the
 `nightly` channel only. Settings you change there apply to what the terminal agent recalls, and
 vice versa.
 </Callout>

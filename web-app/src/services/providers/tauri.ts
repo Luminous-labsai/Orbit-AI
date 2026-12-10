@@ -4,7 +4,7 @@
 
 import { predefinedProviders } from '@/constants/providers'
 import { providerModels } from '@/constants/models'
-import { EngineManager, SettingComponentProps } from '@janhq/core'
+import { EngineManager, SettingComponentProps } from '@orbit-ai/core'
 import { ModelCapabilities } from '@/types/models'
 import { MLX_DEFAULT_CTX_LEN, modelSettings } from '@/lib/predefined'
 import { fetch as fetchTauri } from '@tauri-apps/plugin-http'

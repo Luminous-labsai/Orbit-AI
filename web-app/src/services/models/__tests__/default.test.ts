@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { DefaultModelsService } from '../default'
-import { EngineManager, events, DownloadEvent, ContentType } from '@janhq/core'
+import { EngineManager, events, DownloadEvent, ContentType } from '@orbit-ai/core'
 
 const { mockEvents, mockDownloadEvent, mockExtractContent, mockExtractMetadata } = vi.hoisted(() => ({
   mockEvents: { emit: vi.fn() },
@@ -12,7 +12,7 @@ const { mockEvents, mockDownloadEvent, mockExtractContent, mockExtractMetadata }
   mockExtractMetadata: vi.fn().mockReturnValue(''),
 }))
 
-vi.mock('@janhq/core', () => ({
+vi.mock('@orbit-ai/core', () => ({
   EngineManager: { instance: vi.fn() },
   events: mockEvents,
   DownloadEvent: mockDownloadEvent,
@@ -69,24 +69,24 @@ describe('DefaultModelsService - additional coverage', () => {
     })
   })
 
-  describe('fetchLatestJanModel', () => {
+  describe('fetchLatestOrbitModel', () => {
     it.each([
       ['object response', { model_name: 'jan-nano' }, { model_name: 'jan-nano' }],
       ['array response', [{ model_name: 'jan-nano' }, { model_name: 'jan-micro' }], { model_name: 'jan-nano' }],
       ['empty array', [], null],
     ])('handles %s', async (_label, response, expected) => {
       ;(fetch as any).mockResolvedValue({ ok: true, json: vi.fn().mockResolvedValue(response) })
-      expect(await svc.fetchLatestJanModel()).toEqual(expected)
+      expect(await svc.fetchLatestOrbitModel()).toEqual(expected)
     })
 
     it('returns null on non-ok response', async () => {
       ;(fetch as any).mockResolvedValue({ ok: false, status: 500, statusText: 'Error' })
-      expect(await svc.fetchLatestJanModel()).toBeNull()
+      expect(await svc.fetchLatestOrbitModel()).toBeNull()
     })
 
     it('returns null on network error', async () => {
       ;(fetch as any).mockRejectedValue(new Error('network'))
-      expect(await svc.fetchLatestJanModel()).toBeNull()
+      expect(await svc.fetchLatestOrbitModel()).toBeNull()
     })
   })
 

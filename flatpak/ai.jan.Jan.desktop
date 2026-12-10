@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=Jan
+Name=Orbit
 Comment=Run AI models locally or connect to cloud providers
-Exec=Jan %U
-Icon=ai.jan.Jan
+Exec=Orbit %U
+Icon=ai.jan.Orbit
 Terminal=false
 Categories=Utility;Education;Chat;
-StartupWMClass=Jan
+StartupWMClass=Orbit

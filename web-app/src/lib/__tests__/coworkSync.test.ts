@@ -228,7 +228,7 @@ describe('coworkSync', () => {
       id: 'c',
       object: 'thread',
       title: 'Fix the build',
-      assistants: [{ id: 'jan', name: 'Jan', model: { id: 'm', engine: 'p' } }],
+      assistants: [{ id: 'jan', name: 'Orbit', model: { id: 'm', engine: 'p' } }],
       created: 1_700_000_000,
       updated: 1_700_000_100,
       metadata: { folder: '/repo', folderAccess: 'write', is_favorite: true },

@@ -83,11 +83,11 @@ def main():
     # Also a pip --find-links index. Every link points to one immutable build.
     page = f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>Jan ADK nightly</title>
+<title>Orbit ADK nightly</title>
 <style>body{{max-width:72ch;margin:3rem auto;padding:0 1rem;font:17px/1.6 system-ui;overflow-wrap:anywhere}}pre{{overflow:auto;background:#eee;padding:1rem}}code{{font-size:14px}}</style>
-<h1>Jan ADK nightly</h1>
+<h1>Orbit ADK nightly</h1>
 <p>Preview build <code>{html.escape(identity)}</code>. No registry publication,
-repository checkout, Jan Desktop or Rust compiler required.</p>
+repository checkout, Orbit Desktop or Rust compiler required.</p>
 <h2>JavaScript (Node.js 20+)</h2>
 <pre>npm install {html.escape(js_package["url"])}</pre>
 <h2>Python (3.11+, no Node required)</h2>
@@ -99,7 +99,7 @@ repository checkout, Jan Desktop or Rust compiler required.</p>
 <code>installRuntime</code> / <code>install_runtime</code> with version
 <code>{html.escape(runtime["version"])}</code> and manifest URL
 <a href="{base_url}/runtime.json">{base_url}/runtime.json</a>.
-Pass the returned <code>bin</code> to <code>JanRuntime.start</code>.
+Pass the returned <code>bin</code> to <code>OrbitRuntime.start</code>.
 An existing compatible binary can also be passed explicitly.</p>
 <p><a href="{base_url}/manifest.json">Versioned manifest and SHA-256 digests</a> |
 <a href="https://jan.ai/docs/agent/adk">ADK guides</a></p>

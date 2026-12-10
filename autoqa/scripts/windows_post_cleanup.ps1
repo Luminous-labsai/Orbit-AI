@@ -7,19 +7,19 @@ param(
 
 Write-Host "Cleaning up after tests..."
 
-# Kill any running Jan processes (both regular and nightly)
-Get-Process -Name "Jan" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+# Kill any running Orbit processes (both regular and nightly)
+Get-Process -Name "Orbit" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 Get-Process -Name "jan" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
-Get-Process -Name "Jan-nightly" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+Get-Process -Name "Orbit-nightly" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 Get-Process -Name "jan-nightly" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 
-# Remove Jan data folders (both regular and nightly)
-$janAppData = "$env:APPDATA\Jan"
-$janNightlyAppData = "$env:APPDATA\Jan-nightly"
-$janLocalAppData = "$env:LOCALAPPDATA\jan.ai.app"
+# Remove Orbit data folders (both regular and nightly)
+$janAppData = "$env:APPDATA\Orbit"
+$janNightlyAppData = "$env:APPDATA\Orbit-nightly"
+$janLocalAppData = "$env:LOCALAPPDATA\ai.luminouslabs.orbit"
 $janNightlyLocalAppData = "$env:LOCALAPPDATA\jan-nightly.ai.app"
-$janProgramsPath = "$env:LOCALAPPDATA\Programs\Jan"
-$janNightlyProgramsPath = "$env:LOCALAPPDATA\Programs\Jan-nightly"
+$janProgramsPath = "$env:LOCALAPPDATA\Programs\Orbit"
+$janNightlyProgramsPath = "$env:LOCALAPPDATA\Programs\Orbit-nightly"
 
 if (Test-Path $janAppData) {
     Write-Host "Removing $janAppData"
@@ -51,14 +51,14 @@ if (Test-Path $janNightlyProgramsPath) {
     Remove-Item -Path $janNightlyProgramsPath -Recurse -Force -ErrorAction SilentlyContinue
 }
 
-# Remove Jan extensions folder
+# Remove Orbit extensions folder
 $janExtensionsPath = "$env:USERPROFILE\jan\extensions"
 if (Test-Path $janExtensionsPath) {
     Write-Host "Removing $janExtensionsPath"
     Remove-Item -Path $janExtensionsPath -Recurse -Force -ErrorAction SilentlyContinue
 }
 
-# Try to uninstall Jan app silently
+# Try to uninstall Orbit app silently
 try {
     $isNightly = [System.Convert]::ToBoolean($IsNightly)
 
@@ -86,10 +86,10 @@ try {
         }
     }
 
-    Write-Host "Jan app cleanup completed"
+    Write-Host "Orbit app cleanup completed"
 }
 catch {
-    Write-Warning "Failed to uninstall Jan app cleanly: $_"
+    Write-Warning "Failed to uninstall Orbit app cleanly: $_"
     Write-Host "Manual cleanup may be required"
 }
 

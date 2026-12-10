@@ -1,23 +1,23 @@
 ---
-title: "Jan v1 for Deep Research: System Prompts & Setup Guide"
-description: "Explore Jan-V1 capabilities in report generation and research tasks with prompt comparisons, examples, and customization instructions."
-keywords: ["Jan-V1", "AI research", "system prompts", "LLM optimization", "research AI", "Jan App", "model configuration"]
+title: "Orbit v1 for Deep Research: System Prompts & Setup Guide"
+description: "Explore Orbit-V1 capabilities in report generation and research tasks with prompt comparisons, examples, and customization instructions."
+keywords: ["Orbit-V1", "AI research", "system prompts", "LLM optimization", "research AI", "Orbit App", "model configuration"]
 readingTime: "8 min read"
-tags: Qwen, Jan-V1, Agentic
+tags: Qwen, Orbit-V1, Agentic
 categories: research
 ogImage: assets/images/general/og-jan-research.jpeg
 date: 2025-08-22
 ---
 
-# Jan v1 for Deep Research: System Prompts & Setup Guide
+# Orbit v1 for Deep Research: System Prompts & Setup Guide
 
-This cookbook will transform your Jan-V1 from a basic Q&A tool into a comprehensive research assistant. By the end of this guide, you'll have a custom-configured model that generates detailed reports with proper citations instead of surface-level answers.
+This cookbook will transform your Orbit-V1 from a basic Q&A tool into a comprehensive research assistant. By the end of this guide, you'll have a custom-configured model that generates detailed reports with proper citations instead of surface-level answers.
 
-![Jan-V1 research comparison](https://catalog.jan.ai/docs/deep_research_compare_jan.gif)
+![Orbit-V1 research comparison](https://catalog.jan.ai/docs/deep_research_compare_jan.gif)
 
 ## Key Points
 
-- **Jan-V1 includes a default chat template** that's automatically embedded in its Hugging Face configuration
+- **Orbit-V1 includes a default chat template** that's automatically embedded in its Hugging Face configuration
 - **Use the default prompt** for daily tasks requiring short, accurate answers
 - **Use the research prompt** for report generation and comprehensive research tasks
 - **Always specify dates** when asking time-sensitive questions (e.g., "What's the world population in 2023?")
@@ -26,18 +26,18 @@ This cookbook will transform your Jan-V1 from a basic Q&A tool into a comprehens
 
 ## Introduction
 
-[Jan-V1](https://huggingface.co/janhq/Jan-v1-4B) is the first release in the **Jan Family**, designed for agentic reasoning and problem-solving within the [Jan App](https://jan.ai/). Based on our [**Lucy**](https://huggingface.co/Menlo/Lucy) model, Jan-v1 achieves improved performance through model scaling.
+[Orbit-V1](https://huggingface.co/orbit-ai/Orbit-v1-4B) is the first release in the **Orbit Family**, designed for agentic reasoning and problem-solving within the [Orbit App](https://jan.ai/). Based on our [**Lucy**](https://huggingface.co/Menlo/Lucy) model, Orbit-v1 achieves improved performance through model scaling.
 
-Jan-v1 uses the [Qwen3-4B-thinking](https://huggingface.co/Qwen/Qwen3-4B-Thinking-2507) model to provide enhanced reasoning capabilities and tool utilization. This architecture delivers better performance on complex agentic tasks.
+Orbit-v1 uses the [Qwen3-4B-thinking](https://huggingface.co/Qwen/Qwen3-4B-Thinking-2507) model to provide enhanced reasoning capabilities and tool utilization. This architecture delivers better performance on complex agentic tasks.
 
-This guide explores how to optimize Jan-V1 for research-intensive tasks by switching from the default prompt to a specialized research system prompt. Through our internal testing, we've found significant improvements in report generation quality, depth of analysis, and citation accuracy when using the research-optimized system prompt.
+This guide explores how to optimize Orbit-V1 for research-intensive tasks by switching from the default prompt to a specialized research system prompt. Through our internal testing, we've found significant improvements in report generation quality, depth of analysis, and citation accuracy when using the research-optimized system prompt.
 
 
 ## Findings
 
-Jan-V1 comes with a built-in search and scrape prompt in its default template. This prompt is optimized for SimpleQA-style questions and daily tasks that require short, accurate responses. However, our testing revealed that when tasked with generating comprehensive long-form reports or conducting in-depth research, the model's performance was inconsistent with the default prompt.
+Orbit-V1 comes with a built-in search and scrape prompt in its default template. This prompt is optimized for SimpleQA-style questions and daily tasks that require short, accurate responses. However, our testing revealed that when tasked with generating comprehensive long-form reports or conducting in-depth research, the model's performance was inconsistent with the default prompt.
 
-We experimented with Jan-V1 using a new system prompt optimized for research-intensive tasks and found significant improvements in report generation capability. The research prompt produces more comprehensive, well-structured reports with proper citations and deeper analysis compared to the default prompt.
+We experimented with Orbit-V1 using a new system prompt optimized for research-intensive tasks and found significant improvements in report generation capability. The research prompt produces more comprehensive, well-structured reports with proper citations and deeper analysis compared to the default prompt.
 
 ---
 
@@ -183,7 +183,7 @@ These benchmarks collectively provide the foundation for continued progress in l
 ### Example 2: AI Model Comparison
 
 **User Request:**
-> Explain the difference between different AI models: 1) Jan-Nano 2) Lucy 3) Jan-V1
+> Explain the difference between different AI models: 1) Orbit-Nano 2) Lucy 3) Orbit-V1
 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
 
 {/* Default Prompt Column */}
@@ -191,33 +191,33 @@ These benchmarks collectively provide the foundation for continued progress in l
 <h4 className="font-semibold mb-4 text-lg border-b border-gray-300 dark:border-gray-600 pb-2">Default Prompt Response</h4>
 <div className="prose prose-xs max-w-none text-xs mt-4 h-[500px] overflow-y-auto [&_h1]:text-sm [&_h2]:text-xs [&_h3]:text-xs [&_h4]:text-xs [&_h5]:text-xs [&_h6]:text-xs [&_p]:text-xs [&_li]:text-xs [&_td]:text-xs [&_th]:text-xs">
 
-The differences between Jan-Nano, Lucy, and Jan-V1 can be summarized as follows based on available information:
+The differences between Orbit-Nano, Lucy, and Orbit-V1 can be summarized as follows based on available information:
 
-1. **Jan-Nano**  
+1. **Orbit-Nano**  
    - A **4-billion parameter model** developed by Menlo Research for deep research tasks.  
    - Achieves **83.2% accuracy** on the SimpleQA benchmark (per arXiv technical report).  
    - Optimized for local deployment with tools like MCP (Multi-Channel Protocol) for web search.  
-   - Has variants like *Jan-Nano-128k*, which features a native 128k context window for improved research capabilities.
+   - Has variants like *Orbit-Nano-128k*, which features a native 128k context window for improved research capabilities.
 
 2. **Lucy**  
    - A **1.7-billion parameter model** created by Menlo Research as a lightweight, mobile-friendly variant.  
    - Designed for **agentic web search** and lightweight browsing (e.g., using tools like Serper and Crawl4AI).  
-   - Benchmarked at **78.3% accuracy** on SimpleQA with MCP, slightly below Jan-Nano (80.7%), but optimized for mobile/CPU efficiency.  
+   - Benchmarked at **78.3% accuracy** on SimpleQA with MCP, slightly below Orbit-Nano (80.7%), but optimized for mobile/CPU efficiency.  
    - Built on Qwen3-1.7B with RLVR (Reinforcement Learning with Value Functions) and "machine-generated task vectors" to enhance reasoning.
 
-3. **Jan-V1**  
-   - A **4-billion parameter model** from Menlo Research's *Jan Family*, explicitly built *based on Lucy*.  
-   - Achieves **91.1% accuracy** on SimpleQA, outperforming Jan-Nano by ~8 percentage points.  
+3. **Orbit-V1**  
+   - A **4-billion parameter model** from Menlo Research's *Orbit Family*, explicitly built *based on Lucy*.  
+   - Achieves **91.1% accuracy** on SimpleQA, outperforming Orbit-Nano by ~8 percentage points.  
    - Focuses on **agentic reasoning and problem-solving** via enhanced tool integration (e.g., for complex tasks).  
-   - Targets seamless integration with the Jan App for local, high-performance research workflows.
+   - Targets seamless integration with the Orbit App for local, high-performance research workflows.
 
 ### Key Distinctions:
-- **Size & Use Case**: Lucy is the smallest (1.7B) and mobile-optimized; Jan-Nano and Jan-V1 are both 4B but Jan-V1 is a scaled-up version of Lucy for higher performance.
-- **Performance**: Jan-V1 > Jan-Nano > Lucy in SimpleQA benchmarks (91.1% → 83.2% → 78.3%).
-- **Technical Approach**: Lucy uses RLVR with task vectors for efficiency; Jan-V1 inherits this but scales it for better accuracy and tool utilization.
-- **Context Window**: Jan-Nano-128k offers a larger context window (128k) than base Jan-Nano, but Lucy is designed for mobile constraints.
+- **Size & Use Case**: Lucy is the smallest (1.7B) and mobile-optimized; Orbit-Nano and Orbit-V1 are both 4B but Orbit-V1 is a scaled-up version of Lucy for higher performance.
+- **Performance**: Orbit-V1 > Orbit-Nano > Lucy in SimpleQA benchmarks (91.1% → 83.2% → 78.3%).
+- **Technical Approach**: Lucy uses RLVR with task vectors for efficiency; Orbit-V1 inherits this but scales it for better accuracy and tool utilization.
+- **Context Window**: Orbit-Nano-128k offers a larger context window (128k) than base Orbit-Nano, but Lucy is designed for mobile constraints.
 
-This hierarchy reflects Menlo Research's progression from lightweight mobile models (Lucy) to scalable research tools (Jan-Nano and Jan-V1).
+This hierarchy reflects Menlo Research's progression from lightweight mobile models (Lucy) to scalable research tools (Orbit-Nano and Orbit-V1).
 
 </div>
 </div>
@@ -227,24 +227,24 @@ This hierarchy reflects Menlo Research's progression from lightweight mobile mod
 <h4 className="font-semibold mb-4 text-lg border-b border-gray-300 dark:border-gray-600 pb-2">Research Prompt Response</h4>
 <div className="prose prose-xs max-w-none text-xs mt-4 h-[500px] overflow-y-auto [&_h1]:text-sm [&_h2]:text-xs [&_h3]:text-xs [&_h4]:text-xs [&_h5]:text-xs [&_h6]:text-xs [&_p]:text-xs [&_li]:text-xs [&_td]:text-xs [&_th]:text-xs">
 
-# Differences Between Jan-Nano, Lucy, and Jan-V1 AI Models: A Comparative Analysis
+# Differences Between Orbit-Nano, Lucy, and Orbit-V1 AI Models: A Comparative Analysis
 
 ## Overview
-This report provides a detailed comparison of three AI language models: **Jan-Nano**, **Lucy**, and **Jan-V1**. All three are part of the broader Jan AI ecosystem, though they serve distinct purposes and have different technical specifications. The analysis synthesizes information from authoritative sources to clarify their architectures, capabilities, intended use cases, and relationships.
+This report provides a detailed comparison of three AI language models: **Orbit-Nano**, **Lucy**, and **Orbit-V1**. All three are part of the broader Orbit AI ecosystem, though they serve distinct purposes and have different technical specifications. The analysis synthesizes information from authoritative sources to clarify their architectures, capabilities, intended use cases, and relationships.
 
 ## Key Findings
 
-### 1. **Jan-Nano**
+### 1. **Orbit-Nano**
 - **Parameters**: 4 billion (4B)  
 - **Primary Purpose**: Deep research tasks  
-- **Notable Feature**: Native 128k context window in its enhanced version (Jan-Nano 128k)  
+- **Notable Feature**: Native 128k context window in its enhanced version (Orbit-Nano 128k)  
 
 ### 2. **Lucy**
 - **Parameters**: 1.7 billion (1.7B)  
 - **Primary Purpose**: Mobile-capable search and lightweight browsing tasks  
 - **Notable Feature**: Designed as a "toy model" for search and browsing with minimal resource requirements  
 
-### 3. **Jan-V1**
+### 3. **Orbit-V1**
 - **Parameters**: 4 billion (4B)  
 - **Primary Purpose**: Agentic reasoning and problem-solving via web search and tool invocation  
 - **Notable Feature**: Open-source alternative to Perplexity Pro with 91% SimpleQA accuracy  
@@ -253,22 +253,22 @@ This report provides a detailed comparison of three AI language models: **Jan-Na
 
 | **Model** | **Parameter Count** | **Specialized For**                  | **Key Differentiator**                          |
 |-----------|---------------------|--------------------------------------|------------------------------------------------|
-| Jan-Nano  | 4B                   | Deep research tasks                 | 128k context window (enhanced version)          |
+| Orbit-Nano  | 4B                   | Deep research tasks                 | 128k context window (enhanced version)          |
 | Lucy      | 1.7B                 | Mobile search and lightweight browsing | Ultra-low resource footprint; "toy model" design |
-| Jan-V1    | 4B                   | Agentic reasoning & web search      | Built on Lucy; 91% SimpleQA accuracy; open-source |
+| Orbit-V1    | 4B                   | Agentic reasoning & web search      | Built on Lucy; 91% SimpleQA accuracy; open-source |
 
 
 ### Performance and Contextual Capabilities
-- **Jan-Nano**'s 128k context window allows it to process longer documents or complex queries than standard models.  
-- **Lucy**'s 1.7B size makes it significantly lighter than Jan-Nano or Jan-V1, enabling deployment on mobile devices.  
-- **Jan-V1**'s 91% SimpleQA accuracy (from benchmarks) demonstrates strong performance in structured knowledge retrieval tasks.
+- **Orbit-Nano**'s 128k context window allows it to process longer documents or complex queries than standard models.  
+- **Lucy**'s 1.7B size makes it significantly lighter than Orbit-Nano or Orbit-V1, enabling deployment on mobile devices.  
+- **Orbit-V1**'s 91% SimpleQA accuracy (from benchmarks) demonstrates strong performance in structured knowledge retrieval tasks.
 
 ## References
-1. Jan-Nano: [Menlo/Jan-nano on Hugging Face](https://huggingface.co/Menlo/Jan-nano)  
+1. Orbit-Nano: [Menlo/Orbit-nano on Hugging Face](https://huggingface.co/Menlo/Orbit-nano)  
 2. Lucy: [Reddit discussion on Lucy as a 1.7B model](https://www.reddit.com/r/LocalLLaMA/comments/1m2tjjc/lucy_a_mobilecapable_17b_reasoning_model_that/)  
-3. Jan-V1: [Jan-v1 on Hugging Face](https://huggingface.co/janhq/Jan-v1-4B)  
-4. Jan-V1: [Jan's X announcement about Jan-v1](https://x.com/jandotai/status/1955176280535732415)  
-5. Jan-V1: [Reddit comparison of Jan-v1 with Qwen3 and Perplexity](https://www.reddit.com/r/LocalLLaMA/comments/1mpmeba/janv1_trial_results_followup_and_comparison_to/)
+3. Orbit-V1: [Orbit-v1 on Hugging Face](https://huggingface.co/orbit-ai/Orbit-v1-4B)  
+4. Orbit-V1: [Orbit's X announcement about Orbit-v1](https://x.com/jandotai/status/1955176280535732415)  
+5. Orbit-V1: [Reddit comparison of Orbit-v1 with Qwen3 and Perplexity](https://www.reddit.com/r/LocalLLaMA/comments/1mpmeba/janv1_trial_results_followup_and_comparison_to/)
 
 </div>
 </div>
@@ -325,22 +325,22 @@ This report provides a detailed comparison of three AI language models: **Jan-Na
 
 ---
 
-## How to use Research Prompt with Jan-V1
+## How to use Research Prompt with Orbit-V1
 
-Jan-V1 comes with an [embedded chat template](https://huggingface.co/janhq/Jan-v1-4B/blob/main/chat_template.jinja) that automatically applies a default system prompt. By default, users are automatically opted-in to this chat template. To optimize for research tasks, you need to extend this default prompt in the Jan app settings.
+Orbit-V1 comes with an [embedded chat template](https://huggingface.co/orbit-ai/Orbit-v1-4B/blob/main/chat_template.jinja) that automatically applies a default system prompt. By default, users are automatically opted-in to this chat template. To optimize for research tasks, you need to extend this default prompt in the Orbit app settings.
 
 ### Step 1: Access assistant settings
 
-Navigate to the Jan app and access the **assistant settings icon** ⚙️ on the top left of the screen. 
-![Jan app: how to open assistant settings](./_assets/jan_settings.png)
+Navigate to the Orbit app and access the **assistant settings icon** ⚙️ on the top left of the screen. 
+![Orbit app: how to open assistant settings](./_assets/jan_settings.png)
 
-When you open the assistant settings, you'll notice the system prompt field appears empty. This is expected behavior because Jan-V1's default system prompt is embedded directly into the [chat template](https://huggingface.co/janhq/Jan-v1-4B/blob/main/chat_template.jinja) rather than being displayed in the Jan app's UI. The empty field doesn't mean there's no system prompt - it's just not visible in the interface.
+When you open the assistant settings, you'll notice the system prompt field appears empty. This is expected behavior because Orbit-V1's default system prompt is embedded directly into the [chat template](https://huggingface.co/orbit-ai/Orbit-v1-4B/blob/main/chat_template.jinja) rather than being displayed in the Orbit app's UI. The empty field doesn't mean there's no system prompt - it's just not visible in the interface.
 
-![Jan app assistant settings interface showing empty system prompt field interface](./_assets/jan_default_prompt.png)
+![Orbit app assistant settings interface showing empty system prompt field interface](./_assets/jan_default_prompt.png)
 
 ### Step 2: Understanding the Default System Prompt
 
-Before switching to the research prompt, it's helpful to understand what the default Jan-V1 system prompt provides:
+Before switching to the research prompt, it's helpful to understand what the default Orbit-V1 system prompt provides:
 
 ```md
  In this environment you have access to a set of tools you can use to answer the user's question. You can use one tool per message, and will receive the result of that tool use in the user's response. You use tools step-by-step to accomplish a given task, with each tool use informed by the result of the previous tool use.
@@ -409,15 +409,15 @@ Efficient path to completion without redundancy
 Now Begin! If you solve the task correctly, you will receive a reward of $1,000,000.
 ```
 
-If set up correctly, you should see this on Jan screen.
+If set up correctly, you should see this on Orbit screen.
 ![jan v1 deep_research_prompt](./_assets/jan_research_prompt.png)
 
-Save the assistant settings and enjoy Jan-V1 with improved report generation capability.
+Save the assistant settings and enjoy Orbit-V1 with improved report generation capability.
 
 
 ### (Optional) Time-Sensitive queries optimization
 
-Jan-V1 can sometimes incorrectly assume the current date based on the year it was trained on. This can be easily mitigated by attaching the current date to your system prompt:
+Orbit-V1 can sometimes incorrectly assume the current date based on the year it was trained on. This can be easily mitigated by attaching the current date to your system prompt:
 
 ```md
 You are a **research agent** designed to ...
@@ -436,11 +436,11 @@ Alternatively, you can simply add the date directly to your question:
 
 ## Advanced Usage: Customize Prompt Template
 
-You can customize the chat template by opening the model settings icon ⚙️ in the center of Jan's model selection. Do not confuse this with the assistant settings ⚙️ on the top left of the screen.
+You can customize the chat template by opening the model settings icon ⚙️ in the center of Orbit's model selection. Do not confuse this with the assistant settings ⚙️ on the top left of the screen.
 
 ![jan_open_prompt_template](./_assets/jan_open_prompt_template.png)
 
-Scroll down and you will see the Jinja template that can be overridden. We recommend experimenting with this [raw chat template](https://huggingface.co/janhq/Jan-v1-4B/blob/main/chat_template_raw.jinja) to completely eliminate the effect of the default system prompt.
+Scroll down and you will see the Jinja template that can be overridden. We recommend experimenting with this [raw chat template](https://huggingface.co/orbit-ai/Orbit-v1-4B/blob/main/chat_template_raw.jinja) to completely eliminate the effect of the default system prompt.
 
 We observed fewer tool calls per query when overriding the default chat template with this raw chat template and only recommend for advanced usage only.
 ![jan_prompt_template_settings](./_assets/jan_prompt_template_settings.png)

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook, waitFor } from '@testing-library/react'
-import { ServiceKeys, createServiceRegistry, type ServiceRegistry } from '@janhq/core'
+import { ServiceKeys, createServiceRegistry, type ServiceRegistry } from '@orbit-ai/core'
 
 const h = vi.hoisted(() => ({
   services: undefined as unknown as ServiceRegistry,

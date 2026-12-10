@@ -452,7 +452,7 @@ fn model_info(entry: &serde_json::Value) -> ModelInfo {
     }
 }
 
-/// A JSON number, or a number written as a string. Every price in the Jan
+/// A JSON number, or a number written as a string. Every price in the Orbit
 /// Router listing is a string (`"0.0000008"`), while `context_length` is a
 /// number, and other gateways swap which is which.
 fn number(value: &serde_json::Value) -> Option<f64> {
@@ -468,13 +468,13 @@ mod tests {
     use crate::core::agent::global_config::with_temp_home;
     use serde_json::json;
 
-    /// One entry in the shape the Jan Router serves: pricing as strings, window
+    /// One entry in the shape the Orbit Router serves: pricing as strings, window
     /// and output cap as numbers.
     fn router_entry(id: &str) -> serde_json::Value {
         json!({
             "id": id,
             "object": "model",
-            "owned_by": "Jan Router",
+            "owned_by": "Orbit Router",
             "model_display_name": "claude-opus-5",
             "pricing": {
                 "currency": "USD",

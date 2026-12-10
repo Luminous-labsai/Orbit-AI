@@ -172,8 +172,8 @@ vi.mock('@/components/ui/dialog', () => ({
 vi.mock('@/services/app/web', () => ({
   WebAppService: vi.fn().mockImplementation(() => ({
     factoryReset: vi.fn(),
-    getJanDataFolder: vi.fn().mockResolvedValue('/test/data/folder'),
-    relocateJanDataFolder: vi.fn(),
+    getOrbitDataFolder: vi.fn().mockResolvedValue('/test/data/folder'),
+    relocateOrbitDataFolder: vi.fn(),
   })),
 }))
 
@@ -189,8 +189,8 @@ vi.mock('@/hooks/useServiceHub', () => ({
   useServiceHub: () => ({
     app: () => ({
       factoryReset: mockFactoryReset,
-      getJanDataFolder: vi.fn().mockResolvedValue('/test/data/folder'),
-      relocateJanDataFolder: vi.fn(),
+      getOrbitDataFolder: vi.fn().mockResolvedValue('/test/data/folder'),
+      relocateOrbitDataFolder: vi.fn(),
     }),
     models: () => ({
       stopAllModels: vi.fn(),

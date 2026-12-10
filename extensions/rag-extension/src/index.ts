@@ -11,8 +11,8 @@ import {
   type VectorDBFileInput,
   type VectorDBIngestOptions,
   type VectorDBService,
-} from '@janhq/core'
-import * as ragApi from '@janhq/tauri-plugin-rag-api'
+} from '@orbit-ai/core'
+import * as ragApi from '@orbit-ai/tauri-plugin-rag-api'
 import { getRAGTools, RETRIEVE, LIST_ATTACHMENTS, GET_CHUNKS } from './tools'
 import { migrateLegacySettings, type SettingValue } from './settings'
 

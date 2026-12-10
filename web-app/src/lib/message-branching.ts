@@ -3,7 +3,7 @@ import {
   ContentType,
   MessageStatus,
   ChatCompletionRole,
-} from '@janhq/core'
+} from '@orbit-ai/core'
 
 import { estimateConversationTokens } from '@/lib/context-manager'
 import { convertThreadMessagesToUIMessages } from '@/lib/messages'

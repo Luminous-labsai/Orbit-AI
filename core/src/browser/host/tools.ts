@@ -1,10 +1,10 @@
-import { Emitter, toDisposable, type Disposable, type Event } from '@janhq/extension-api'
+import { Emitter, toDisposable, type Disposable, type Event } from '@orbit-ai/extension-api'
 import type { MCPTool, MCPToolCallResult } from '../../types'
 
 /**
  * A tool a built-in offers the model under its plain name, outside the
  * contributed-tools path: no wire-name prefix, no `ext:` server, and the
- * chat routes it like Jan's own tools rather than prompting for approval.
+ * chat routes it like Orbit's own tools rather than prompting for approval.
  */
 export interface InternalTool {
   name: string

@@ -1,6 +1,6 @@
-import { ServiceKeys, type InternalExtensionContext, type VectorDBService, type SearchMode, type VectorDBStatus, type VectorChunkInput, type VectorSearchResult, type AttachmentFileInfo, type VectorDBFileInput, type VectorDBIngestOptions, type EmbeddingEngine, getEmbeddingEngine, embedTexts } from '@janhq/core'
-import * as vecdb from '@janhq/tauri-plugin-vector-db-api'
-import * as ragApi from '@janhq/tauri-plugin-rag-api'
+import { ServiceKeys, type InternalExtensionContext, type VectorDBService, type SearchMode, type VectorDBStatus, type VectorChunkInput, type VectorSearchResult, type AttachmentFileInfo, type VectorDBFileInput, type VectorDBIngestOptions, type EmbeddingEngine, getEmbeddingEngine, embedTexts } from '@orbit-ai/core'
+import * as vecdb from '@orbit-ai/tauri-plugin-vector-db-api'
+import * as ragApi from '@orbit-ai/tauri-plugin-rag-api'
 
 // Conservative average for English/dense text; real tokenizers vary (CJK
 // runs closer to 1-2 chars/token), so this stays a deliberate underestimate

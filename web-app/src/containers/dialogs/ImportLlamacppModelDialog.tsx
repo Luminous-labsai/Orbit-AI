@@ -21,7 +21,7 @@ import {
   IconCodeCircle2,
   IconBolt,
 } from '@tabler/icons-react'
-import { readGgufMetadata } from '@janhq/tauri-plugin-llamacpp-api'
+import { readGgufMetadata } from '@orbit-ai/tauri-plugin-llamacpp-api'
 
 type DetectedModalities = { vision: boolean; audio: boolean }
 

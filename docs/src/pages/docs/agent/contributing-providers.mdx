@@ -1,14 +1,14 @@
 ---
 title: Contributing a Provider
-description: How to add a new model provider to Jan Agent - from a plain OpenAI-compatible endpoint to a custom wire API.
-keywords: [Jan, Jan Agent, providers, contribute, API key, wire API, converter, OAuth]
+description: How to add a new model provider to Orbit Agent - from a plain OpenAI-compatible endpoint to a custom wire API.
+keywords: [Orbit, Orbit Agent, providers, contribute, API key, wire API, converter, OAuth]
 ---
 
 import { Callout } from 'nextra/components'
 
 # Contributing a Provider
 
-Jan Agent ships no inference engine, so every model runs through a provider. Most providers are OpenAI-compatible
+Orbit Agent ships no inference engine, so every model runs through a provider. Most providers are OpenAI-compatible
 endpoints and need **no code at all** - the user configures them with `jan config set`. This guide covers the three
 levels of integration, from least to most code:
 
@@ -66,7 +66,7 @@ Notes:
   converter - see step 3.
 - `oauth` metadata alone does not turn on account login. Account login is driven separately by
   `account::AccountProvider` (`core/cli/auth/account.rs`); add supporting code there only if you are wiring a
-  Jan-owned OAuth flow.
+  Orbit-owned OAuth flow.
 - Sign-in validates the key against `GET {base_url}/models` and persists the discovered ids, so a fresh entry
   becomes selectable immediately.
 

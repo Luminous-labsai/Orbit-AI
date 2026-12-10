@@ -1,7 +1,7 @@
 //! The `jan` manifest of an extension's package.json, checked with the same
-//! rules as `validateManifest` in `@janhq/extension-api` (validate.ts), plus
+//! rules as `validateManifest` in `@orbit-ai/extension-api` (validate.ts), plus
 //! what only the host can check: that the API range and `engines.jan` fit
-//! this Jan, and that `main` is a real file inside the extracted package.
+//! this Orbit, and that `main` is a real file inside the extracted package.
 //!
 //! Error paths and messages match the TypeScript validator, so the install UI
 //! shows the same text whichever side refused a manifest.
@@ -16,7 +16,7 @@ use crate::permissions::{
     is_local_host, is_permission_string, network_host_matches, network_host_of,
 };
 
-/// The `@janhq/extension-api` version this host implements. A vitest guard
+/// The `@orbit-ai/extension-api` version this host implements. A vitest guard
 /// keeps it equal to that package's version and `API_VERSION`.
 pub const HOST_API_VERSION: &str = "1.0.0";
 
@@ -56,7 +56,7 @@ const WHEN_CLAUSES: &[&str] = &[
     "thread.hasMessages",
 ];
 const PROPOSALS: &[&str] = &["chat"];
-/// `MODEL_CAPABILITIES` in `@janhq/extension-api`: what a contributed
+/// `MODEL_CAPABILITIES` in `@orbit-ai/extension-api`: what a contributed
 /// provider may declare its models can do.
 const MODEL_CAPABILITIES: &[&str] = &[
     "completion",
@@ -806,7 +806,7 @@ pub fn validate(
         c.fail(
             "jan.id",
             format!(
-                "uses the publisher '{RESERVED_PUBLISHER}', which is reserved for Jan's \
+                "uses the publisher '{RESERVED_PUBLISHER}', which is reserved for Orbit's \
                  built-in extensions"
             ),
         );
@@ -820,7 +820,7 @@ pub fn validate(
             if !is_api_compatible(range, host_api_version) {
                 c.fail(
                     "jan.apiVersion",
-                    format!("'{range}' does not accept the extension API {host_api_version} of this Jan"),
+                    format!("'{range}' does not accept the extension API {host_api_version} of this Orbit"),
                 );
             }
         }
@@ -858,7 +858,7 @@ pub fn validate(
 
 fn check_engine(c: &mut Checker, range: &str, app_version: &str) {
     let Ok(req) = semver::VersionReq::parse(range) else {
-        c.fail("engines.jan", format!("'{range}' is not a version range Jan can read"));
+        c.fail("engines.jan", format!("'{range}' is not a version range Orbit can read"));
         return;
     };
     // A development or nightly build carries a prerelease or build suffix;
@@ -870,13 +870,13 @@ fn check_engine(c: &mut Checker, range: &str, app_version: &str) {
         Ok(_) => {
             c.fail(
                 "engines.jan",
-                format!("needs Jan {range}, and this is Jan {app_version}"),
+                format!("needs Orbit {range}, and this is Orbit {app_version}"),
             );
         }
         Err(_) => {
             c.fail(
                 "engines.jan",
-                format!("cannot be checked against this Jan's version '{app_version}'"),
+                format!("cannot be checked against this Orbit's version '{app_version}'"),
             );
         }
     }
@@ -1237,7 +1237,7 @@ mod tests {
     fn main_file_must_exist_and_be_small() {
         let dir = tempfile::tempdir().unwrap();
         std::fs::create_dir_all(dir.path().join("dist")).unwrap();
-        std::fs::write(dir.path().join("dist/index.js"), "var JanExtension = {}").unwrap();
+        std::fs::write(dir.path().join("dist/index.js"), "var OrbitExtension = {}").unwrap();
         assert!(check_main_file(dir.path(), "dist/index.js").is_ok());
         assert!(check_main_file(dir.path(), "dist/missing.js").is_err());
         assert!(check_main_file(dir.path(), "dist").is_err());

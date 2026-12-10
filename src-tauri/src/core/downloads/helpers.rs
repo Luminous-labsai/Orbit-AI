@@ -16,10 +16,10 @@ use url::Url;
 
 // ===== CONSTANTS =====
 
-/// Jan mirror prefix for HuggingFace downloads
-/// - Stable builds: https://apps.jan.ai/
+/// Orbit mirror prefix for HuggingFace downloads
+/// - Stable builds: https://orbit-ai.app/
 /// - Nightly builds: https://apps-nightly.jan.ai/
-const JAN_MIRROR_PREFIX_STABLE: &str = "https://apps.jan.ai/";
+const JAN_MIRROR_PREFIX_STABLE: &str = "https://orbit-ai.app/";
 const JAN_MIRROR_PREFIX_NIGHTLY: &str = "https://apps-nightly.jan.ai/";
 
 /// Domains that should use mirror download with fallback
@@ -71,8 +71,8 @@ pub fn err_chain_to_string(e: &(dyn std::error::Error + 'static)) -> String {
     out
 }
 
-/// Converts a URL to Jan mirror URL if applicable
-/// e.g., https://huggingface.co/... -> https://apps.jan.ai/huggingface.co/...
+/// Converts a URL to Orbit mirror URL if applicable
+/// e.g., https://huggingface.co/... -> https://orbit-ai.app/huggingface.co/...
 /// or for nightly: https://huggingface.co/... -> https://apps-nightly.jan.ai/huggingface.co/...
 pub fn convert_to_mirror_url(url: &str) -> Option<String> {
     let parsed = Url::parse(url).ok()?;
@@ -435,7 +435,7 @@ pub async fn _download_files_internal(
     // Create progress tracker
     let progress_tracker = ProgressTracker::new(items, file_sizes.clone());
 
-    // save file under Jan data folder
+    // save file under Orbit data folder
     let jan_data_folder = get_jan_data_folder_path(app.clone());
 
     // Collect download tasks for parallel execution
@@ -461,7 +461,7 @@ pub async fn _download_files_internal(
 
         let task = tokio::spawn(async move {
             log::debug!(
-                "Downloading {} into Jan data folder {}",
+                "Downloading {} into Orbit data folder {}",
                 item_clone.url,
                 canonical_data.display()
             );
@@ -657,7 +657,7 @@ async fn download_single_file(
 
     // Log which URL is being used for download
     if actual_url != item.url {
-        log::info!("Downloading via Jan mirror: {}", actual_url);
+        log::info!("Downloading via Orbit mirror: {}", actual_url);
     }
 
     // If HEAD gave us no size, refine the running total from the GET response
@@ -766,15 +766,15 @@ pub async fn _get_maybe_resume_with_fallback(
 ) -> Result<(reqwest::Response, String), String> {
     // Try mirror URL first if applicable
     if let Some(mirror_url) = convert_to_mirror_url(url) {
-        log::info!("Attempting download from Jan mirror: {}", mirror_url);
+        log::info!("Attempting download from Orbit mirror: {}", mirror_url);
         match _get_maybe_resume_with_hmac(client, &mirror_url, start_bytes).await {
             Ok(resp) => {
-                log::info!("Successfully connected to Jan mirror");
+                log::info!("Successfully connected to Orbit mirror");
                 return Ok((resp, mirror_url));
             }
             Err(e) => {
                 log::warn!(
-                    "Jan mirror download failed: {}. Falling back to original URL...",
+                    "Orbit mirror download failed: {}. Falling back to original URL...",
                     e
                 );
             }
@@ -787,7 +787,7 @@ pub async fn _get_maybe_resume_with_fallback(
     Ok((resp, url.to_string()))
 }
 
-/// Download from URL with HMAC headers for Jan mirror authentication
+/// Download from URL with HMAC headers for Orbit mirror authentication
 async fn _get_maybe_resume_with_hmac(
     client: &reqwest::Client,
     url: &str,

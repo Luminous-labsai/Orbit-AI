@@ -1,4 +1,4 @@
-# Contributing to Jan Web App
+# Contributing to Orbit Web App
 
 [← Back to Main Contributing Guide](../CONTRIBUTING.md)
 

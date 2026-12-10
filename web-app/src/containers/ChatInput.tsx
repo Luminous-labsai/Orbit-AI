@@ -71,7 +71,7 @@ import { TokenCounter } from '@/components/TokenCounter'
 import type { TokenUsageSource } from '@/hooks/useTokensCount'
 import { useMessages } from '@/hooks/useMessages'
 import { useShallow } from 'zustand/react/shallow'
-import { ServiceKeys, fs } from '@janhq/core'
+import { ServiceKeys, fs } from '@orbit-ai/core'
 import { getExtensionHost } from '@/lib/extensions/host'
 import { useAttachments } from '@/hooks/useAttachments'
 import { useImageAttachmentConfig } from '@/hooks/useImageAttachmentConfig'
@@ -98,8 +98,8 @@ import {
   resolveAutoInlineBudget,
 } from '@/lib/attachmentProcessing'
 import { activePathTokens } from '@/lib/message-branching'
-import JanBrowserExtensionDialog from '@/containers/dialogs/JanBrowserExtensionDialog'
-import { useJanBrowserExtension } from '@/hooks/useJanBrowserExtension'
+import OrbitBrowserExtensionDialog from '@/containers/dialogs/OrbitBrowserExtensionDialog'
+import { useOrbitBrowserExtension } from '@/hooks/useOrbitBrowserExtension'
 import { useAgentMode } from '@/hooks/useAgentMode'
 import { useWebSearchConfig } from '@/hooks/useWebSearchConfig'
 import {
@@ -492,18 +492,18 @@ const ChatInput = memo(function ChatInput({
     if (supportsAssistants && assistantMenuOpen) setOptionsOpen(true)
   }, [assistantMenuOpen, supportsAssistants])
 
-  // Jan Browser Extension hook
+  // Orbit Browser Extension hook
   const {
-    hasConfig: hasJanBrowserMCPConfig,
+    hasConfig: hasOrbitBrowserMCPConfig,
     isActive: janBrowserMCPActive,
-    isLoading: isJanBrowserMCPLoading,
+    isLoading: isOrbitBrowserMCPLoading,
     dialogOpen: extensionDialogOpen,
     dialogState: extensionDialogState,
     toggleBrowser: handleBrowseClick,
     disableDueToIncompatibleModel,
     handleCancel: handleExtensionDialogCancel,
     setDialogOpen: setExtensionDialogOpen,
-  } = useJanBrowserExtension()
+  } = useOrbitBrowserExtension()
 
   // Check if model supports browser feature (requires both vision and tools)
   const modelSupportsBrowser = useMemo(() => {
@@ -617,10 +617,10 @@ const ChatInput = memo(function ChatInput({
 
   // Check if there are active MCP servers
   const hasActiveMCPServers =
-    tools.filter((tool) => tool.server !== 'Jan Browser MCP').length > 0
+    tools.filter((tool) => tool.server !== 'Orbit Browser MCP').length > 0
 
   const availableMcpTools = tools.filter(
-    (tool) => tool.server !== 'Jan Browser MCP'
+    (tool) => tool.server !== 'Orbit Browser MCP'
   )
   const enabledMcpTools = availableMcpTools.filter(
     (tool) => !disabledTools.includes(createToolKey(tool.server, tool.name))
@@ -2482,17 +2482,17 @@ const ChatInput = memo(function ChatInput({
                           </DropdownMenuSub>
                         )}
                         {showToolControls &&
-                          hasJanBrowserMCPConfig &&
+                          hasOrbitBrowserMCPConfig &&
                           modelSupportsBrowser && (
                             <DropdownMenuCheckboxItem
                               indicatorAlign="right"
                               checked={janBrowserMCPActive}
                               onSelect={(event) => event.preventDefault()}
-                              disabled={isStreaming || isJanBrowserMCPLoading}
+                              disabled={isStreaming || isOrbitBrowserMCPLoading}
                               onCheckedChange={() => void handleBrowseClick()}
                             >
                               <IconBrandChrome size={18} />
-                              {isJanBrowserMCPLoading
+                              {isOrbitBrowserMCPLoading
                                 ? t('common:starting')
                                 : t('common:browse')}
                             </DropdownMenuCheckboxItem>
@@ -2623,7 +2623,7 @@ const ChatInput = memo(function ChatInput({
                       )}
                     >
                       {showToolControls &&
-                        hasJanBrowserMCPConfig &&
+                        hasOrbitBrowserMCPConfig &&
                         modelSupportsBrowser &&
                         janBrowserMCPActive && (
                           <Tooltip>
@@ -2631,19 +2631,19 @@ const ChatInput = memo(function ChatInput({
                               <Button
                                 variant="ghost"
                                 size="icon-xs"
-                                disabled={isStreaming || isJanBrowserMCPLoading}
+                                disabled={isStreaming || isOrbitBrowserMCPLoading}
                                 aria-label={t('common:browse')}
                                 aria-pressed={janBrowserMCPActive}
                                 className={cn(
                                   janBrowserMCPActive && 'text-primary'
                                 )}
                                 onClick={
-                                  isJanBrowserMCPLoading
+                                  isOrbitBrowserMCPLoading
                                     ? undefined
                                     : handleBrowseClick
                                 }
                               >
-                                {isJanBrowserMCPLoading ? (
+                                {isOrbitBrowserMCPLoading ? (
                                   <IconLoader2
                                     size={18}
                                     className="text-primary animate-spin"
@@ -2661,7 +2661,7 @@ const ChatInput = memo(function ChatInput({
                             </TooltipTrigger>
                             <TooltipContent>
                               <p>
-                                {isJanBrowserMCPLoading
+                                {isOrbitBrowserMCPLoading
                                   ? t('common:starting')
                                   : janBrowserMCPActive
                                     ? t('common:browse') +
@@ -2917,7 +2917,7 @@ const ChatInput = memo(function ChatInput({
             : undefined
         }
       />
-      <JanBrowserExtensionDialog
+      <OrbitBrowserExtensionDialog
         open={extensionDialogOpen}
         onOpenChange={setExtensionDialogOpen}
         state={extensionDialogState}

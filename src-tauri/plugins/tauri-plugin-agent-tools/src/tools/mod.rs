@@ -104,7 +104,7 @@ pub struct ToolContext<'a> {
     /// Whether other projects' memory is listed in the prompt and readable as
     /// `project:<slug>`. Only meaningful with `memory_home`.
     pub cross_project: bool,
-    /// The cap on memory mutations for this run: set only for Jan's memory
+    /// The cap on memory mutations for this run: set only for Orbit's memory
     /// tidy subagent, so a tidy that misjudges the store is bounded by the
     /// harness rather than by its prompt. `None` leaves memory uncapped.
     pub memory_change_budget: Option<&'a crate::memory::ChangeBudget>,
@@ -115,11 +115,11 @@ pub struct ToolContext<'a> {
     /// gate's decision-time canonicalization and the handler's raw-path write.
     /// The CLI leaves it off so a user-approved escaping write still works.
     pub confine_writes: bool,
-    /// The Jan data-folder root, masked from the sandboxed shell on surfaces
+    /// The Orbit data-folder root, masked from the sandboxed shell on surfaces
     /// where it sits outside the workspace (the desktop). `None` on the CLI,
     /// where the project itself is the workspace.
     pub mask_root: Option<&'a Path>,
-    /// The Jan home, hidden from `ls`/`find`/`grep` walks and the sandboxed
+    /// The Orbit home, hidden from `ls`/`find`/`grep` walks and the sandboxed
     /// shell. Set with [`Self::with_hidden_root`] from
     /// [`crate::workspace::hidden_root`]; the gate refuses direct paths to it.
     pub hidden_root: Option<&'a Path>,
@@ -641,7 +641,7 @@ impl<'a> ToolContext<'a> {
         self
     }
 
-    /// Hide the Jan home from walks and the shell. See [`Self::hidden_root`].
+    /// Hide the Orbit home from walks and the shell. See [`Self::hidden_root`].
     pub fn with_hidden_root(mut self, hidden_root: Option<&'a Path>) -> Self {
         self.hidden_root = hidden_root;
         self
@@ -777,7 +777,7 @@ pub const BUILTIN_TOOLS: &[BuiltinTool] = &[
     // One `memory` tool with an `op` (view/search/write/edit/delete/move). Classed
     // `Read` so plan mode keeps its reads and the parallel read path takes it: it
     // writes only the agent's own notes, which the user does not manage
-    // (janhq/jan-internal#497). Plan mode's refusal of the changing ops is per
+    // (orbit-ai/jan-internal#497). Plan mode's refusal of the changing ops is per
     // op, in the handler, which also serializes those ops on a per-store lock
     // so a parallel batch cannot lose one of two edits to a note.
     BuiltinTool {
@@ -832,11 +832,11 @@ pub fn is_workspace_tool(name: &str) -> bool {
 pub const MEMORY_TOOL: &str = "memory";
 
 /// The tools that reach the agent's own memory and skills, which live in the
-/// hidden Jan home. A refusal for that home points at whichever of these the
+/// hidden Orbit home. A refusal for that home points at whichever of these the
 /// caller actually offers.
 pub const JAN_HOME_TOOLS: [&str; 4] = [MEMORY_TOOL, "skill_list", "skill_read", "skill_write"];
 
-/// The refusal for a call that reaches the Jan home, naming only the `offered`
+/// The refusal for a call that reaches the Orbit home, naming only the `offered`
 /// subset of [`JAN_HOME_TOOLS`]: a subagent has no `memory`, and pointing it
 /// there only buys a second refusal. `refused` is the phrase telemetry keys on.
 pub fn hidden_home_refusal(name: &str, refused: &str, offered: &[&str]) -> String {
@@ -851,7 +851,7 @@ pub fn hidden_home_refusal(name: &str, refused: &str, offered: &[&str]) -> Strin
 }
 
 /// The shell tool's name. Not `bash`: on Windows it runs PowerShell or cmd
-/// (janhq/jan#9128).
+/// (orbit-ai/jan#9128).
 pub const SHELL_TOOL: &str = "shell";
 
 /// The notice for a user-written tool name or pattern that is `bash`, the

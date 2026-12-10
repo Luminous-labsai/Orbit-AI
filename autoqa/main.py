@@ -50,36 +50,36 @@ def get_computer_config():
         }
 
 def get_default_jan_path():
-    """Get default Jan app path based on OS"""
+    """Get default Orbit app path based on OS"""
     if IS_WINDOWS:
-        # The installed executable is Jan-Desktop.exe, or Jan-Desktop-<channel>.exe
+        # The installed executable is Orbit-Desktop.exe, or Orbit-Desktop-<channel>.exe
         # on nightly and beta (see .github/scripts/rename-tauri-app.sh and
         # autoqa/scripts/windows_install.ps1).
         possible_paths = [
-            os.path.expanduser(r"~\AppData\Local\Programs\jan\Jan-Desktop.exe"),
-            os.path.join(os.environ.get('LOCALAPPDATA', ''), 'Programs', 'jan', 'Jan-Desktop.exe'),
-            os.path.join(os.environ.get('LOCALAPPDATA', ''), 'Programs', 'jan-nightly', 'Jan-Desktop-nightly.exe'),
-            os.path.join(os.environ.get('APPDATA', ''), 'jan', 'Jan-Desktop.exe'),
-            r"C:\Program Files\jan\Jan-Desktop.exe",
-            r"C:\Program Files (x86)\jan\Jan-Desktop.exe"
+            os.path.expanduser(r"~\AppData\Local\Programs\jan\Orbit-Desktop.exe"),
+            os.path.join(os.environ.get('LOCALAPPDATA', ''), 'Programs', 'jan', 'Orbit-Desktop.exe'),
+            os.path.join(os.environ.get('LOCALAPPDATA', ''), 'Programs', 'jan-nightly', 'Orbit-Desktop-nightly.exe'),
+            os.path.join(os.environ.get('APPDATA', ''), 'jan', 'Orbit-Desktop.exe'),
+            r"C:\Program Files\jan\Orbit-Desktop.exe",
+            r"C:\Program Files (x86)\jan\Orbit-Desktop.exe"
         ]
 
     elif IS_LINUX:
-        # The .deb and AppImage install the binary as Jan-Desktop, or
-        # Jan-Desktop-nightly on nightly (see autoqa/scripts/run_tests.sh).
+        # The .deb and AppImage install the binary as Orbit-Desktop, or
+        # Orbit-Desktop-nightly on nightly (see autoqa/scripts/run_tests.sh).
         possible_paths = [
-            "/usr/bin/Jan-Desktop",
-            "/usr/bin/Jan-Desktop-nightly",
-            "/usr/local/bin/Jan-Desktop",
-            "/opt/Jan/Jan-Desktop"
+            "/usr/bin/Orbit-Desktop",
+            "/usr/bin/Orbit-Desktop-nightly",
+            "/usr/local/bin/Orbit-Desktop",
+            "/opt/Orbit/Orbit-Desktop"
         ]
 
     elif IS_MACOS:
         # productName names the .app, mainBinaryName names the executable inside it.
         possible_paths = [
-            "/Applications/Jan.app/Contents/MacOS/Jan-Desktop",
-            os.path.expanduser("~/Applications/Jan.app/Contents/MacOS/Jan-Desktop"),
-            "/Applications/Jan-nightly.app/Contents/MacOS/Jan-Desktop-nightly"
+            "/Applications/Orbit.app/Contents/MacOS/Orbit-Desktop",
+            os.path.expanduser("~/Applications/Orbit.app/Contents/MacOS/Orbit-Desktop"),
+            "/Applications/Orbit-nightly.app/Contents/MacOS/Orbit-Desktop-nightly"
         ]
 
     else:
@@ -167,8 +167,8 @@ Examples:
   # Run with ReportPortal integration
   python main.py --enable-reportportal --rp-token YOUR_TOKEN
   
-  # Run with custom Jan app path
-  python main.py --jan-app-path "C:/Custom/Path/Jan-Desktop.exe"
+  # Run with custom Orbit app path
+  python main.py --jan-app-path "C:/Custom/Path/Orbit-Desktop.exe"
   
   # Run with different model
   python main.py --model-name "gpt-4" --model-base-url "https://api.openai.com/v1"
@@ -178,7 +178,7 @@ Examples:
         """
     )
     
-    # Get default Jan path
+    # Get default Orbit path
     default_jan_path = get_default_jan_path()
     
     # Computer server arguments
@@ -219,18 +219,18 @@ Examples:
         help='Custom launch name for ReportPortal (env: LAUNCH_NAME, default: auto-generated with timestamp)'
     )
     
-    # Jan app arguments
-    jan_group = parser.add_argument_group('Jan Application Configuration')
+    # Orbit app arguments
+    jan_group = parser.add_argument_group('Orbit Application Configuration')
     jan_group.add_argument(
         '--jan-app-path',
         default=os.getenv('JAN_APP_PATH', default_jan_path),
-        help=f'Path to Jan application executable (env: JAN_APP_PATH, default: auto-detected or {default_jan_path})'
+        help=f'Path to Orbit application executable (env: JAN_APP_PATH, default: auto-detected or {default_jan_path})'
     )
     jan_group.add_argument(
         '--jan-process-name',
-        default=os.getenv('JAN_PROCESS_NAME', 'Jan-Desktop'),
-        help='Jan process name for monitoring, matched as a substring (env: JAN_PROCESS_NAME, '
-             'default: %(default)s, which also matches Jan-Desktop-nightly)'
+        default=os.getenv('JAN_PROCESS_NAME', 'Orbit-Desktop'),
+        help='Orbit process name for monitoring, matched as a substring (env: JAN_PROCESS_NAME, '
+             'default: %(default)s, which also matches Orbit-Desktop-nightly)'
     )
     
     # Model/Agent arguments
@@ -319,9 +319,9 @@ async def main():
         logger.info(f"Tests directory: {args.tests_dir}")
         logger.info(f"Max turns per test: {args.max_turns}")
         logger.info(f"Delay between tests: {args.delay_between_tests}s")
-        logger.info(f"Jan app path: {args.jan_app_path}")
-        logger.info(f"Jan app exists: {os.path.exists(args.jan_app_path)}")
-        logger.info(f"Jan process name: {args.jan_process_name}")
+        logger.info(f"Orbit app path: {args.jan_app_path}")
+        logger.info(f"Orbit app exists: {os.path.exists(args.jan_app_path)}")
+        logger.info(f"Orbit process name: {args.jan_process_name}")
         logger.info(f"Model: {args.model_name}")
         logger.info(f"Model URL: {args.model_base_url}")
         logger.info(f"Model provider: {args.model_provider}")

@@ -1,10 +1,10 @@
 [package]
-name = "Jan"
+name = "Orbit"
 version = "0.8.8"
 description = "Use offline LLMs with your own data. Run open source models like Llama2 or Falcon on your internal computers/servers."
-authors = ["Jan <service@jan.ai>"]
+authors = ["Orbit <service@jan.ai>"]
 license = "Apache-2.0"
-repository = "https://github.com/janhq/jan"
+repository = "https://github.com/orbit-ai/jan"
 edition = "2021"
 # 1.88 is the floor: `agent-client-protocol` (the experimental `jan acp`
 # server) declares it. Before that, 1.85 was the floor because `genai` (the
@@ -12,14 +12,14 @@ edition = "2021"
 # `Option::is_none_or` in agent/loop.rs.
 rust-version = "1.88"
 resolver = "2"
-default-run = "Jan-Desktop"
+default-run = "Orbit-Desktop"
 
 [lib]
 name = "app_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [[bin]]
-name = "Jan-Desktop"
+name = "Orbit-Desktop"
 path = "src/main.rs"
 required-features = ["desktop"]
 
@@ -27,8 +27,8 @@ required-features = ["desktop"]
 # [[bin]] here: tauri-cli bundles every [[bin]] regardless of required-features,
 # so a `jan` target would make the desktop bundler try to copy a binary the
 # desktop build never compiles. It is deliberately NOT a workspace member -- the
-# desktop build renames this package (`ctoml package.name "Jan-<channel>"`) and a
-# member would then fail to resolve its `package = "Jan"` dependency.
+# desktop build renames this package (`ctoml package.name "Orbit-<channel>"`) and a
+# member would then fail to resolve its `package = "Orbit"` dependency.
 
 [features]
 default = [
@@ -52,7 +52,6 @@ deep-link = ["dep:tauri-plugin-deep-link"]
 # exists to attach from outside; used on Linux too so both platforms exercise
 # one path. Opt-in so release builds never ship a remote-control listener.
 e2e = ["dep:tauri-plugin-wdio-webdriver"]
-# MLX (tauri-plugin-mlx) is Apple-Silicon-only; it's a macOS-target dependency
 # (see [target.'cfg(target_os = "macos")'.dependencies]) rather than a feature.
 desktop = [
     "deep-link",
@@ -69,7 +68,6 @@ tauri-app = [
     "dep:tauri",
     "dep:tauri-build",
     "dep:tauri-plugin-http",
-    "dep:tauri-plugin-llamacpp",
     "dep:tauri-plugin-log",
     "dep:tauri-plugin-opener",
     "dep:tauri-plugin-notification",
@@ -77,7 +75,6 @@ tauri-app = [
     "dep:tauri-plugin-rag",
     "dep:tauri-plugin-shell",
     "dep:tauri-plugin-store",
-    "dep:tauri-plugin-mlx",
     "dep:tauri-plugin-updater",
     "dep:tauri-plugin-single-instance",
     "dep:tauri-plugin-dialog",
@@ -143,7 +140,7 @@ oauth2 = "5.0"
 rand = "0.8"
 # Both directions: `client` + the http/child-process client transports consume
 # other people's servers (`core::mcp::helpers`), while `server`,
-# `transport-io` and `transport-streamable-http-server` serve Jan's own toolset
+# `transport-io` and `transport-streamable-http-server` serve Orbit's own toolset
 # (`core::mcp::server`). The server side is Tauri-free so it builds in the `cli`
 # feature config too.
 rmcp = { version = "3.2.0", features = [
@@ -179,7 +176,6 @@ tauri-plugin-deep-link = { version = "2", optional = true }
 tauri-plugin-wdio-webdriver = { version = "1.5", optional = true }
 tauri-plugin-hardware = { path = "./plugins/tauri-plugin-hardware", optional = true }
 tauri-plugin-extensions = { path = "./plugins/tauri-plugin-extensions", optional = true }
-tauri-plugin-llamacpp = { path = "./plugins/tauri-plugin-llamacpp", optional = true }
 # The CLI consumes only these plugins' tauri-free cores (`db`, `provider`, the
 # agent toolset); the desktop feature turns their Tauri command surface back on.
 tauri-plugin-vector-db = { path = "./plugins/tauri-plugin-vector-db", default-features = false }
@@ -299,7 +295,6 @@ windows-sys = { version = "0.60.2", features = ["Win32_Storage_FileSystem", "Win
 
 # MLX runs only on Apple Silicon, so the plugin is built solely for macOS.
 [target.'cfg(target_os = "macos")'.dependencies]
-tauri-plugin-mlx = { path = "./plugins/tauri-plugin-mlx", optional = true }
 
 [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
 reqwest = { version = "0.12", features = ["json", "blocking", "stream", "native-tls"] }

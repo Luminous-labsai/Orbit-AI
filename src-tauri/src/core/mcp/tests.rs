@@ -540,7 +540,7 @@ async fn test_stop_mcp_servers_prevents_concurrent_shutdown() {
 
 #[test]
 fn test_extension_disconnected_error_detection() {
-    // Real error messages from Jan Browser MCP server when extension is not connected
+    // Real error messages from Orbit Browser MCP server when extension is not connected
     let disconnected_errors = [
         // Direct error messages from MCP server
         "Browser extension not connected to bridge",
@@ -817,7 +817,7 @@ fn test_mcp_lock_file_serde_round_trip() {
         pid: 4242,
         jan_pid: std::process::id(),
         port: 17389,
-        server_name: "Jan Browser MCP".to_string(),
+        server_name: "Orbit Browser MCP".to_string(),
         created_at: "2026-01-01T00:00:00+00:00".to_string(),
         hostname: "test-host".to_string(),
     };
@@ -825,7 +825,7 @@ fn test_mcp_lock_file_serde_round_trip() {
     let parsed: McpLockFile = serde_json::from_str(&json).unwrap();
     assert_eq!(parsed.pid, 4242);
     assert_eq!(parsed.port, 17389);
-    assert_eq!(parsed.server_name, "Jan Browser MCP");
+    assert_eq!(parsed.server_name, "Orbit Browser MCP");
     assert_eq!(parsed.created_at, "2026-01-01T00:00:00+00:00");
     assert_eq!(parsed.hostname, "test-host");
 }
@@ -979,7 +979,7 @@ fn test_cleanup_own_locks_removes_only_current_pid_locks() {
     let fake_child_pid = std::process::id().wrapping_add(1);
     create_lock_file(app.handle(), own_port, "ours", fake_child_pid).unwrap();
 
-    // Lock owned by a different Jan instance — write directly into the SAME dir lockfile uses
+    // Lock owned by a different Orbit instance — write directly into the SAME dir lockfile uses
     let app_data_dir = app.handle().path().app_data_dir().expect("app data dir");
     std::fs::create_dir_all(&app_data_dir).ok();
     let other_path = app_data_dir.join(format!("mcp_lock_{}.json", other_port));
@@ -1044,7 +1044,7 @@ async fn terminate_browser_mcp_reaps_process_group() {
     );
 }
 
-/// What a server sees in `initialize.clientInfo` when Jan connects: Jan and its
+/// What a server sees in `initialize.clientInfo` when Orbit connects: Orbit and its
 /// app version, not the `rmcp` crate's own default.
 #[tokio::test]
 async fn initialize_identifies_the_client_as_jan() {
@@ -1073,7 +1073,7 @@ async fn initialize_identifies_the_client_as_jan() {
     client.cancel().await.expect("client closes");
 
     let seen = server_task.await.expect("server task");
-    assert_eq!(seen.name, "Jan");
+    assert_eq!(seen.name, "Orbit");
     assert_eq!(seen.version, env!("CARGO_PKG_VERSION"));
 }
 

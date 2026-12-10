@@ -649,7 +649,7 @@ mod tests {
 
     fn messages() -> Vec<Value> {
         vec![
-            json!({ "role": "system", "content": "You are Jan." }),
+            json!({ "role": "system", "content": "You are Orbit." }),
             json!({ "role": "user", "content": [
                 { "type": "text", "text": "look" },
                 { "type": "image_url", "image_url": { "url": "data:image/png;base64,AAAA" } }

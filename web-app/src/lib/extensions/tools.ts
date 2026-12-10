@@ -1,4 +1,4 @@
-import type { JsonSchemaObject, ToolResult } from '@janhq/extension-api'
+import type { JsonSchemaObject, ToolResult } from '@orbit-ai/extension-api'
 import { z } from 'zod'
 import type { ContributionState } from './contributions'
 import { sha256Hex } from './sha256'

@@ -71,12 +71,12 @@ Var LockedFile
 ; Waits for a bundled sidecar to exit, killing it once it has had its grace.
 ;
 ; `CheckIfAppIsRunning` covers the main binary only, and its `Sleep 500` is far
-; short of what jan-llama-worker needs: killing Jan closes the stdin the worker
+; short of what jan-llama-worker needs: killing Orbit closes the stdin the worker
 ; treats as "stop", but unwinding then drains in-flight requests for up to
 ; DRAIN_TIMEOUT (10s), saves each resident slot and frees every model, all with
 ; ggml*.dll still mapped. Nothing reaps it either -- there is no job object
 ; around it, and `kill_on_drop` is a destructor TerminateProcess skips -- so a
-; force-quit Jan leaves it running on its own.
+; force-quit Orbit leaves it running on its own.
 ;
 ; Hence poll for the exit rather than sleep a guessed interval, and leave it
 ; STOP_GRACE polls to unwind before killing: a kill costs the user the slot save
@@ -714,7 +714,7 @@ Function .onInit
     Call RestorePreviousInstallLocation
   ${EndIf}
 
-  ; Remove old Jan if it exists
+  ; Remove old Orbit if it exists
   ${If} ${FileExists} "$INSTDIR\LICENSE.electron.txt"
       DeleteRegKey HKLM "Software\${PRODUCTNAME}"
       RMDir /r "$INSTDIR"
@@ -728,7 +728,7 @@ Function .onInit
   ; Captured here rather than in Section Install, where stock Tauri reads it: a
   ; passive upgrade runs the previous uninstaller from PageLeaveReinstall, and
   ; that deletes UNINSTKEY. Read any later, the name is gone, so a renamed main
-  ; binary (jan.exe -> Jan-Desktop.exe in 0.8.5) leaves every shortcut pointing
+  ; binary (jan.exe -> Orbit-Desktop.exe in 0.8.5) leaves every shortcut pointing
   ; at the deleted exe.
   ReadRegStr $OldMainBinaryName SHCTX "${UNINSTKEY}" "MainBinaryName"
 FunctionEnd

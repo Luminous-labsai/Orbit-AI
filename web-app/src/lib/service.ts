@@ -1,5 +1,5 @@
-import { CoreRoutes, APIRoutes } from '@janhq/core'
-import type { DownloadProgress, DownloadProgressHandler, Unsubscribe } from '@janhq/core'
+import { CoreRoutes, APIRoutes } from '@orbit-ai/core'
+import type { DownloadProgress, DownloadProgressHandler, Unsubscribe } from '@orbit-ai/core'
 import { getServiceHub } from '@/hooks/useServiceHub'
 import { isPlatformTauri } from '@/lib/platform'
 import type { InvokeArgs } from '@/services/core/types'

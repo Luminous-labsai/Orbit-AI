@@ -62,7 +62,7 @@ function General() {
   }
   const { checkForUpdate } = useAppUpdater()
   const { pausePolling, resumePolling } = useHardware()
-  const [janDataFolder, setJanDataFolder] = useState<string | undefined>()
+  const [janDataFolder, setOrbitDataFolder] = useState<string | undefined>()
   const [isCopied, setIsCopied] = useState(false)
   const [selectedNewPath, setSelectedNewPath] = useState<string | null>(null)
   const [isDialogOpen, setIsDialogOpen] = useState(false)
@@ -71,8 +71,8 @@ function General() {
 
   useEffect(() => {
     const fetchDataFolder = async () => {
-      const path = await serviceHub.app().getJanDataFolder()
-      setJanDataFolder(path)
+      const path = await serviceHub.app().getOrbitDataFolder()
+      setOrbitDataFolder(path)
     }
 
     fetchDataFolder()
@@ -140,8 +140,8 @@ function General() {
             // Prevent relocating to root directory (e.g., C:\ or D:\ on Windows, / on Unix)
             if (isRootDir(selectedNewPath))
               throw new Error(t('settings:general.couldNotRelocateToRoot'))
-            await serviceHub.app().relocateJanDataFolder(selectedNewPath)
-            setJanDataFolder(selectedNewPath)
+            await serviceHub.app().relocateOrbitDataFolder(selectedNewPath)
+            setOrbitDataFolder(selectedNewPath)
             // Only relaunch if relocation was successful
             await relaunchAfterSave(() => window.core?.api?.relaunch())
             setSelectedNewPath(null)
@@ -158,8 +158,8 @@ function General() {
       } catch (error) {
         console.error('Failed to relocate data folder:', error)
         // Revert the data folder path on error
-        const originalPath = await serviceHub.app().getJanDataFolder()
-        setJanDataFolder(originalPath)
+        const originalPath = await serviceHub.app().getOrbitDataFolder()
+        setOrbitDataFolder(originalPath)
 
         toast.error(t('settings:general.failedToRelocateDataFolderDesc'))
       }
@@ -550,7 +550,7 @@ function General() {
                 description={t('settings:general.releaseNotesDesc')}
                 actions={
                   <a
-                    href="https://github.com/janhq/jan/releases"
+                    href="https://github.com/orbit-ai/jan/releases"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -570,7 +570,7 @@ function General() {
                 description={t('settings:general.githubDesc')}
                 actions={
                   <a
-                    href="https://github.com/janhq/jan"
+                    href="https://github.com/orbit-ai/jan"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -606,7 +606,7 @@ function General() {
                 description={t('settings:general.reportAnIssueDesc')}
                 actions={
                   <a
-                    href="https://github.com/janhq/jan/issues/new"
+                    href="https://github.com/orbit-ai/jan/issues/new"
                     target="_blank"
                   >
                     <div className="flex items-center gap-1">

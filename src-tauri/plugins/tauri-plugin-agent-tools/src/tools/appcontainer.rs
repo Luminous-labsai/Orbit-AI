@@ -68,7 +68,7 @@ fn fnv1a(bytes: &[u8]) -> u64 {
 /// keep two spellings of one workspace on one container.
 pub fn moniker(workspace: &Path) -> String {
     let key = workspace.to_string_lossy().to_lowercase();
-    format!("Jan.Agent.{:016x}", fnv1a(key.as_bytes()))
+    format!("Orbit.Agent.{:016x}", fnv1a(key.as_bytes()))
 }
 
 /// argv for the helper re-exec. Shaped like the other backends -- fixed
@@ -295,7 +295,7 @@ fn spawn_failure(program: &Path, error: &std::io::Error) -> String {
         ),
         Some(ENVVAR_NOT_FOUND) => format!(
             "could not start {} inside the sandbox: {error}. The sandbox could \
-             not build an environment for the shell, which is a bug in Jan \
+             not build an environment for the shell, which is a bug in Orbit \
              rather than a problem with the shell's location; please report it \
              with the app logs.",
             program.display()
@@ -312,7 +312,7 @@ fn spawn_failure(program: &Path, error: &std::io::Error) -> String {
 /// such as Wine); deriving a SID is a pure hash and touches nothing.
 #[cfg(windows)]
 pub fn available() -> bool {
-    win::derive_sid("Jan.Agent.Probe").is_ok()
+    win::derive_sid("Orbit.Agent.Probe").is_ok()
 }
 
 #[cfg(not(windows))]
@@ -438,8 +438,8 @@ mod win {
     /// SID does not depend on whether network was allowed.
     fn ensure_profile(moniker: &str) -> Result<ContainerSid, String> {
         let name = wide(OsStr::new(moniker));
-        let display = wide(OsStr::new("Jan agent tools"));
-        let description = wide(OsStr::new("Sandbox for the Jan agent's shell tool"));
+        let display = wide(OsStr::new("Orbit agent tools"));
+        let description = wide(OsStr::new("Sandbox for the Orbit agent's shell tool"));
         let mut sid: PSID = std::ptr::null_mut();
         let hr = unsafe {
             CreateAppContainerProfile(
@@ -1036,7 +1036,7 @@ mod tests {
         // not appear.
         let env_missing = spawn_failure(shell, &std::io::Error::from_raw_os_error(203));
         assert!(!env_missing.contains("system-wide"), "{env_missing}");
-        assert!(env_missing.contains("bug in Jan"), "{env_missing}");
+        assert!(env_missing.contains("bug in Orbit"), "{env_missing}");
 
         let other = spawn_failure(shell, &std::io::Error::from_raw_os_error(2));
         assert!(!other.contains("system-wide"), "{other}");

@@ -65,11 +65,11 @@ export function containsPath(parent: string, child: string): boolean {
 
 /** Must run even before mkdtemp: these overrides bypass the native desktop lookup. */
 export function assertSafeLaunchEnvironment({ env, platform }: LaunchContext): void {
-  if (env.APP_NAME !== undefined && env.APP_NAME !== 'Jan') {
-    throw new Error('Unset APP_NAME (or use Jan) for e2e: it redirects Jan paths')
+  if (env.APP_NAME !== undefined && env.APP_NAME !== 'Orbit') {
+    throw new Error('Unset APP_NAME (or use Orbit) for e2e: it redirects Orbit paths')
   }
   if (env.CI === 'e2e') {
-    throw new Error('Unsafe CI=e2e: bypasses native Jan configuration with ./data')
+    throw new Error('Unsafe CI=e2e: bypasses native Orbit configuration with ./data')
   }
   if (env.JAN_DATA_FOLDER) {
     throw new Error('Unset JAN_DATA_FOLDER for e2e: it bypasses the test profile')
@@ -89,9 +89,9 @@ export function assertSafeE2eHome(home: string, context: LaunchContext): string 
     throw new Error(`Unsafe JAN_E2E_HOME ${home}: must be strictly inside temp root ${tempRoot}`)
   }
   const protectedPaths: string[] = []
-  const bundleIds = ['jan.ai.app', 'jan-nightly.ai.app', 'jan-beta.ai.app']
+  const bundleIds = ['ai.luminouslabs.orbit', 'jan-nightly.ai.app', 'jan-beta.ai.app']
   const addRoot = (root: string) => {
-    for (const name of ['Jan', ...bundleIds]) protectedPaths.push(join(root, name))
+    for (const name of ['Orbit', ...bundleIds]) protectedPaths.push(join(root, name))
   }
   for (const realHome of realHomes) {
     const canonicalHome = canonicalPath(realHome)
@@ -112,7 +112,7 @@ export function assertSafeE2eHome(home: string, context: LaunchContext): string 
   for (const path of protectedPaths) {
     const protectedPath = canonicalPath(path)
     if (containsPath(candidate, protectedPath) || containsPath(protectedPath, candidate)) {
-      throw new Error(`Unsafe JAN_E2E_HOME ${home}: overlaps real Jan path ${path}`)
+      throw new Error(`Unsafe JAN_E2E_HOME ${home}: overlaps real Orbit path ${path}`)
     }
   }
 
@@ -122,28 +122,28 @@ export function assertSafeE2eHome(home: string, context: LaunchContext): string 
     'tmp', '.jan', '.local/share', '.local/state', '.config', '.cache',
     'Library/Application Support', 'Library/Caches', 'Library/Logs',
     'AppData/Roaming', 'AppData/Local',
-    '.local/share/Jan/data/settings.json',
-    'Library/Application Support/Jan/data/settings.json',
-    'AppData/Roaming/Jan/data/settings.json',
+    '.local/share/Orbit/data/settings.json',
+    'Library/Application Support/Orbit/data/settings.json',
+    'AppData/Roaming/Orbit/data/settings.json',
   ]) {
     if (!containsPath(candidate, canonicalPath(join(candidate, suffix)))) {
       throw new Error(`Unsafe JAN_E2E_HOME ${home}: ${suffix} escapes profile`)
     }
   }
   const dataRoot = context.platform === 'win32'
-    ? 'AppData/Roaming/Jan'
-    : context.platform === 'darwin' ? 'Library/Application Support/Jan' : '.local/share/Jan'
-  // Rust commands.rs checks canonical Jan/settings.json first; only if absent
+    ? 'AppData/Roaming/Orbit'
+    : context.platform === 'darwin' ? 'Library/Application Support/Orbit' : '.local/share/Orbit'
+  // Rust commands.rs checks canonical Orbit/settings.json first; only if absent
   // does it migrate the first file from bundle-id settings, then (Linux only)
-  // .config/Jan/settings.json. Migration copies AND removes its source. Validate
+  // .config/Orbit/settings.json. Migration copies AND removes its source. Validate
   // every candidate, even those shadowed by an existing/higher-priority file,
   // rather than depending on files remaining unchanged until the app starts.
-  // The Rust constant is currently jan.ai.app; include known channel IDs too
+  // The Rust constant is currently ai.luminouslabs.orbit; include known channel IDs too
   // conservatively, although a build may never consult those candidates.
   const configFiles = [
     join(candidate, dataRoot, 'settings.json'),
     ...bundleIds.map(id => join(candidate, dirname(dataRoot), id, 'settings.json')),
-    ...(context.platform === 'linux' ? [join(candidate, '.config/Jan/settings.json')] : []),
+    ...(context.platform === 'linux' ? [join(candidate, '.config/Orbit/settings.json')] : []),
   ]
   for (const configFile of configFiles) {
     if (!containsPath(candidate, canonicalPath(configFile))) {

@@ -3,7 +3,7 @@ import type {
   HttpRequest,
   HttpResponse,
   HttpStreamEvent,
-} from '@janhq/tauri-plugin-extensions-api'
+} from '@orbit-ai/tauri-plugin-extensions-api'
 import type { ExtensionHttp } from '../http'
 
 /** What a fake server answers: a whole response, or a stream of chunks. */

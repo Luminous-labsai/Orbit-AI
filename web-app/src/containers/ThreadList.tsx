@@ -34,7 +34,7 @@ import type { ComponentProps } from 'react'
 import { RenameThreadDialog, DeleteThreadDialog } from '@/containers/dialogs'
 import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
-import { ThreadMessage } from '@janhq/core'
+import { ThreadMessage } from '@orbit-ai/core'
 import { ContributedMenuItems } from '@/containers/extensions/ContributedMenuItems'
 
 /**
@@ -293,9 +293,9 @@ export const ThreadItem = memo(
             <DropdownMenuItem
               data-testid="thread-delete"
               variant="destructive"
-              disabled={thread.title === 'What is Jan?' && !localStorage.getItem('setup-completed')}
+              disabled={thread.title === 'What is Orbit?' && !localStorage.getItem('setup-completed')}
               onSelect={() => {
-                if (thread.title !== 'What is Jan?' || localStorage.getItem('setup-completed')) {
+                if (thread.title !== 'What is Orbit?' || localStorage.getItem('setup-completed')) {
                   setDeleteConfirmOpen(true)
                 }
               }}

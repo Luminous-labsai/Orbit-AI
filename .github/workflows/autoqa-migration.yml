@@ -55,7 +55,7 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Clean existing Jan installations
+      - name: Clean existing Orbit installations
         shell: powershell
         run: |
           .\autoqa\scripts\windows_cleanup.ps1 -IsNightly $false
@@ -179,7 +179,7 @@ jobs:
           chmod +x autoqa/scripts/setup_permissions.sh || true
           ./autoqa/scripts/setup_permissions.sh || true
 
-      - name: Clean existing Jan installations
+      - name: Clean existing Orbit installations
         run: |
           ./autoqa/scripts/ubuntu_cleanup.sh
 
@@ -262,7 +262,7 @@ jobs:
           chmod +x autoqa/scripts/setup_permissions.sh || true
           ./autoqa/scripts/setup_permissions.sh || true
 
-      - name: Clean existing Jan installations
+      - name: Clean existing Orbit installations
         run: |
           ./autoqa/scripts/macos_cleanup.sh
 

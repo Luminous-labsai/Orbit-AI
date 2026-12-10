@@ -236,7 +236,7 @@ jobs:
             mv /tmp/tauri.conf.json ./src-tauri/tauri.conf.json
 
             # Update product name
-            jq --arg name "Jan-${{ inputs.channel }}" '.productName = $name' ./src-tauri/tauri.conf.json > /tmp/tauri.conf.json
+            jq --arg name "Orbit-${{ inputs.channel }}" '.productName = $name' ./src-tauri/tauri.conf.json > /tmp/tauri.conf.json
             mv /tmp/tauri.conf.json ./src-tauri/tauri.conf.json
 
             chmod +x .github/scripts/rename-tauri-app.sh
@@ -246,7 +246,7 @@ jobs:
             cat ./src-tauri/tauri.conf.json
 
             # Update Cargo.toml
-            ctoml ./src-tauri/Cargo.toml package.name "Jan-${{ inputs.channel }}"
+            ctoml ./src-tauri/Cargo.toml package.name "Orbit-${{ inputs.channel }}"
             ctoml ./src-tauri/Cargo.toml dependencies.tauri.features[] "devtools"
             echo "------------------"
             cat ./src-tauri/Cargo.toml
@@ -254,13 +254,13 @@ jobs:
             chmod +x .github/scripts/rename-workspace.sh
             .github/scripts/rename-workspace.sh ./package.json ${{ inputs.channel }}
             cat ./package.json
-            sed -i "s/jan_productname/Jan-${{ inputs.channel }}/g" ./src-tauri/tauri.bundle.windows.nsis.template
-            sed -i "s/jan_mainbinaryname/Jan-Desktop-${{ inputs.channel }}/g" ./src-tauri/tauri.bundle.windows.nsis.template
+            sed -i "s/jan_productname/Orbit-${{ inputs.channel }}/g" ./src-tauri/tauri.bundle.windows.nsis.template
+            sed -i "s/jan_mainbinaryname/Orbit-Desktop-${{ inputs.channel }}/g" ./src-tauri/tauri.bundle.windows.nsis.template
             sed -i "s/jan_bundleid/jan-${{ inputs.channel }}.ai.app/g" ./src-tauri/tauri.bundle.windows.nsis.template
           else
-            sed -i "s/jan_productname/Jan/g" ./src-tauri/tauri.bundle.windows.nsis.template
-            sed -i "s/jan_mainbinaryname/Jan-Desktop/g" ./src-tauri/tauri.bundle.windows.nsis.template
-            sed -i "s/jan_bundleid/jan.ai.app/g" ./src-tauri/tauri.bundle.windows.nsis.template
+            sed -i "s/jan_productname/Orbit/g" ./src-tauri/tauri.bundle.windows.nsis.template
+            sed -i "s/jan_mainbinaryname/Orbit-Desktop/g" ./src-tauri/tauri.bundle.windows.nsis.template
+            sed -i "s/jan_bundleid/ai.luminouslabs.orbit/g" ./src-tauri/tauri.bundle.windows.nsis.template
           fi
           echo "---------nsis.template---------"
           cat ./src-tauri/tauri.bundle.windows.nsis.template
@@ -383,7 +383,7 @@ jobs:
       #   with:
       #     name: jan-windows-portable-${{ inputs.new_version }}
       #     path: |
-      #       ./src-tauri/target/release/Jan*.exe
+      #       ./src-tauri/target/release/Orbit*.exe
 
       ## Set output filename for windows
       - name: Set output filename for windows
@@ -391,17 +391,17 @@ jobs:
         run: |
           cd ./src-tauri/target/release/bundle/nsis
           if [ "${{ inputs.channel }}" != "stable" ]; then
-            FILE_NAME=Jan-${{ inputs.channel }}_${{ inputs.new_version }}_x64-setup.exe
-            WIN_SIG=$(cat Jan-${{ inputs.channel }}_${{ inputs.new_version }}_x64-setup.exe.sig)
+            FILE_NAME=Orbit-${{ inputs.channel }}_${{ inputs.new_version }}_x64-setup.exe
+            WIN_SIG=$(cat Orbit-${{ inputs.channel }}_${{ inputs.new_version }}_x64-setup.exe.sig)
 
-            MSI_FILE="Jan-${{ inputs.channel }}_${{ inputs.new_version }}_x64_en-US.msi"
-            # PORTABLE_FILE_NAME="Jan-${{ inputs.channel }}_${{ inputs.new_version }}_x64-portable.exe"
+            MSI_FILE="Orbit-${{ inputs.channel }}_${{ inputs.new_version }}_x64_en-US.msi"
+            # PORTABLE_FILE_NAME="Orbit-${{ inputs.channel }}_${{ inputs.new_version }}_x64-portable.exe"
           else
-            FILE_NAME=Jan_${{ inputs.new_version }}_x64-setup.exe
-            WIN_SIG=$(cat Jan_${{ inputs.new_version }}_x64-setup.exe.sig)
+            FILE_NAME=Orbit_${{ inputs.new_version }}_x64-setup.exe
+            WIN_SIG=$(cat Orbit_${{ inputs.new_version }}_x64-setup.exe.sig)
 
-            MSI_FILE="Jan_${{ inputs.new_version }}_x64_en-US.msi"
-            # PORTABLE_FILE_NAME="Jan_${{ inputs.new_version }}_x64-portable.exe"
+            MSI_FILE="Orbit_${{ inputs.new_version }}_x64_en-US.msi"
+            # PORTABLE_FILE_NAME="Orbit_${{ inputs.new_version }}_x64-portable.exe"
           fi
 
           echo "::set-output name=WIN_SIG::$WIN_SIG"

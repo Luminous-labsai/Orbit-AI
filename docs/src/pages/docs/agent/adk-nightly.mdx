@@ -9,7 +9,7 @@ import { Callout, Tabs } from 'nextra/components'
 
 **Install a packaged ADK preview, then its runtime.**
 The ADK is your language client; the `jan` runtime is the separate executable
-that runs the agent. Neither needs Jan Desktop, a Git checkout or a Rust compiler.
+that runs the agent. Neither needs Orbit Desktop, a Git checkout or a Rust compiler.
 
 <Callout type="warning">
 These are previews, not npm/PyPI releases. If a download below fails (HTTP 403 or 404), that
@@ -66,7 +66,7 @@ curl -fsSL https://delta.jan.ai/jan-cli/install-jan-agent.sh | bash    # macOS /
 irm https://delta.jan.ai/jan-cli/install-jan-agent.ps1 | iex            # Windows PowerShell
 ```
 
-`JanRuntime.start()` finds `jan` on PATH, or the binary named by `JAN_BIN`.
+`OrbitRuntime.start()` finds `jan` on PATH, or the binary named by `JAN_BIN`.
 
 ### Pin the runtime your ADK build was tested with
 
@@ -82,14 +82,14 @@ Save as `runtime.mjs`, then run `node runtime.mjs`:
 
 ```js
 import { readFile } from 'node:fs/promises'
-import { JanRuntime, installRuntime } from '@janhq/adk'
+import { OrbitRuntime, installRuntime } from '@orbit-ai/adk'
 
 const manifest = JSON.parse(await readFile('adk-nightly.json', 'utf8'))
 const installed = await installRuntime({
   manifestUrl: manifest.runtime.manifestUrl,
   version: manifest.runtime.version,
 })
-const runtime = await JanRuntime.start({ bin: installed.bin })
+const runtime = await OrbitRuntime.start({ bin: installed.bin })
 try {
   console.log(runtime.serverInfo)
 } finally {
@@ -105,14 +105,14 @@ Save as `runtime.py`, then run `python runtime.py`:
 ```python
 import json
 from pathlib import Path
-from jan_adk import JanRuntime, install_runtime
+from jan_adk import OrbitRuntime, install_runtime
 
 manifest = json.loads(Path('adk-nightly.json').read_text())
 installed = install_runtime(
     manifest_url=manifest['runtime']['manifestUrl'],
     version=manifest['runtime']['version'],
 )
-with JanRuntime.start(bin=installed.bin) as runtime:
+with OrbitRuntime.start(bin=installed.bin) as runtime:
     print(runtime.server_info)
 ```
 
@@ -158,22 +158,22 @@ This is a real-runtime packaging check, not evidence of a live model-provider ru
 
 ## Source-install fallback
 
-Until a nightly is published, clone Jan once and install only your language package:
+Until a nightly is published, clone Orbit once and install only your language package:
 
 ```bash
-git clone --depth 1 https://github.com/janhq/jan.git jan-source
+git clone --depth 1 https://github.com/orbit-ai/jan.git jan-source
 ```
 
 For JavaScript, run `npm install ./jan-source/packages/adk` in your project.
 For Python, run `python -m pip install ./jan-source/adk/python` in a virtual environment.
-This fallback needs Git and a source checkout; it still needs no Jan Desktop or Rust
+This fallback needs Git and a source checkout; it still needs no Orbit Desktop or Rust
 build. Install the runtime explicitly with the ADK installer as described in the
 package README.
 
 ## Publishing and recovery
 
-Maintainers can run **Jan ADK Nightly** manually from `main`; it also runs after a
-successful **Jan Agent CLI - Nightly Build**. It snapshots the current published
+Maintainers can run **Orbit ADK Nightly** manually from `main`; it also runs after a
+successful **Orbit Agent CLI - Nightly Build**. It snapshots the current published
 runtime manifest, rather than assuming an ADK package version is a runtime version.
 
 The workflow packages both clients, uploads immutable versioned assets, runs the

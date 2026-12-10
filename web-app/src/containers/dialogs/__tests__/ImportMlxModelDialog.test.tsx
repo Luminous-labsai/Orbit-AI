@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import '@testing-library/jest-dom'
-import { EngineManager, type AIEngine } from '@janhq/core'
+import { EngineManager, type AIEngine } from '@orbit-ai/core'
 
 const hoisted = vi.hoisted(() => ({
   dialogOpen: vi.fn(),

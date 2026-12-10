@@ -1,8 +1,8 @@
 {
-  "name": "@janhq/tauri-plugin-extensions-api",
+  "name": "@orbit-ai/tauri-plugin-extensions-api",
   "version": "0.8.3",
   "private": true,
-  "description": "Tauri plugin API for installing and running Jan runtime extensions",
+  "description": "Tauri plugin API for installing and running Orbit runtime extensions",
   "type": "module",
   "types": "./dist-js/index.d.ts",
   "main": "./dist-js/index.cjs",

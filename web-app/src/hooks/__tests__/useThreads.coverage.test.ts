@@ -48,7 +48,7 @@ vi.mock('@/hooks/useAgentMode', () => ({
   },
 }))
 
-vi.mock('@janhq/core', () => ({
+vi.mock('@orbit-ai/core', () => ({
   ServiceKeys: { VectorDB: { id: 'vector-db' } },
 }))
 
@@ -151,7 +151,7 @@ describe('useThreads - coverage', () => {
     mockCreateThread.mockResolvedValue(thread)
 
     const { result } = renderHook(() => useThreads())
-    const assistant = { id: 'jan', name: 'Jan' } as any
+    const assistant = { id: 'jan', name: 'Orbit' } as any
 
     await act(async () => {
       await result.current.createThread({ id: 'm1', provider: 'openai' } as any, 'Title', assistant)

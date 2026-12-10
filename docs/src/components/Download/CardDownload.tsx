@@ -23,38 +23,38 @@ const systemsTemplate: SystemType[] = [
     name: 'Mac ',
     label: 'Universal',
     logo: FaApple,
-    fileFormat: 'Jan_{tag}_universal.dmg',
+    fileFormat: 'Orbit_{tag}_universal.dmg',
   },
   {
     name: 'Windows (x64)',
     label: 'x64',
     logo: FaWindows,
-    fileFormat: 'Jan_{tag}_x64-setup.exe',
+    fileFormat: 'Orbit_{tag}_x64-setup.exe',
   },
   {
     name: 'Windows (ARM64)',
     label: 'ARM64',
     logo: FaWindows,
-    fileFormat: 'Jan_{tag}_arm64-setup.exe',
+    fileFormat: 'Orbit_{tag}_arm64-setup.exe',
   },
   {
     name: 'Linux (Flatpak)',
     label: 'Flatpak',
     logo: FaLinux,
     fileFormat: '',
-    href: 'https://flathub.org/apps/ai.jan.Jan',
+    href: 'https://flathub.org/apps/ai.jan.Orbit',
   },
   {
     name: 'Linux (AppImage)',
     label: 'AppImage',
     logo: FaLinux,
-    fileFormat: 'Jan_{tag}_amd64.AppImage',
+    fileFormat: 'Orbit_{tag}_amd64.AppImage',
   },
   {
     name: 'Linux (deb)',
     label: 'Deb',
     logo: FaLinux,
-    fileFormat: 'Jan_{tag}_amd64.deb',
+    fileFormat: 'Orbit_{tag}_amd64.deb',
   },
 ]
 
@@ -88,7 +88,7 @@ export default function CardDownload({ lastRelease }: Props) {
 
           return {
             ...system,
-            href: `https://github.com/janhq/jan/releases/download/${lastRelease.tag_name}/${downloadUrl}`,
+            href: `https://github.com/orbit-ai/jan/releases/download/${lastRelease.tag_name}/${downloadUrl}`,
             size: asset ? formatFileSize(asset.size) : undefined,
           }
         })

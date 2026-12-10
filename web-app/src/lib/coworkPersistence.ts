@@ -1,4 +1,4 @@
-import type { ThreadMessage } from '@janhq/core'
+import type { ThreadMessage } from '@orbit-ai/core'
 import type { CoworkSession } from '@/hooks/useCoworkSessions'
 import {
   CODE_SESSIONS_KEY,

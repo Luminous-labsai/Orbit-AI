@@ -17,7 +17,7 @@ const defaultImage = 'https://jan.ai/assets/images/general/og-image.png'
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  'name': 'Jan',
+  'name': 'Orbit',
   'url': `${defaultUrl}`,
   'logo': `${defaultImage}`,
 }
@@ -27,11 +27,11 @@ const config: DocsThemeConfig = {
     <span className="flex gap-x-8 items-center">
       <div className="flex">
         <LogoMark />
-        <span className="ml-2 text-lg font-semibold">Jan</span>
+        <span className="ml-2 text-lg font-semibold">Orbit</span>
       </div>
     </span>
   ),
-  docsRepositoryBase: 'https://github.com/janhq/jan/tree/dev/docs',
+  docsRepositoryBase: 'https://github.com/orbit-ai/jan/tree/dev/docs',
   feedback: {
     content: 'Question? Give us feedback →',
     labels: 'feedback',
@@ -43,7 +43,7 @@ const config: DocsThemeConfig = {
     const { frontMatter } = useConfig()
     const noindex = frontMatter?.noindex === true
     return {
-      titleTemplate: '%s - Jan',
+      titleTemplate: '%s - Orbit',
       noindex,
       nofollow: noindex,
       twitter: {
@@ -74,8 +74,8 @@ const config: DocsThemeConfig = {
       <Fragment>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta httpEquiv="Content-Language" content="en" />
-        <title>{frontMatter?.title || title || 'Jan'}</title>
-        <meta name="og:title" content={frontMatter?.title || title || 'Jan'} />
+        <title>{frontMatter?.title || title || 'Orbit'}</title>
+        <meta name="og:title" content={frontMatter?.title || title || 'Orbit'} />
         <meta
           name="description"
           content={
@@ -110,12 +110,12 @@ const config: DocsThemeConfig = {
                 : 'https://jan.ai/assets/images/general/og-image.png'
           }
         />
-        <meta property="og:image:alt" content="Jan-OGImage" />
+        <meta property="og:image:alt" content="Orbit-OGImage" />
         <meta
           name="keywords"
           content={
             frontMatter?.keywords?.map((keyword: string) => keyword) || [
-              'Jan',
+              'Orbit',
               'Customizable Intelligence, LLM',
               'local AI',
               'privacy focus',

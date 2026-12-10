@@ -1,14 +1,14 @@
 ---
-title: "Jan v0.8.0: Multi-Token Prediction, llama.cpp Router Mode & Inline MCP Approval"
+title: "Orbit v0.8.0: Multi-Token Prediction, llama.cpp Router Mode & Inline MCP Approval"
 version: 0.8.0
-description: "Jan v0.8.0 ships Multi-Token Prediction for compatible llama.cpp models, a unified llama.cpp router process, inline MCP tool approval with citation cards, per-model fit labels, bulk model deletion, per-thread activity indicators, and a backend dependency checker."
+description: "Orbit v0.8.0 ships Multi-Token Prediction for compatible llama.cpp models, a unified llama.cpp router process, inline MCP tool approval with citation cards, per-model fit labels, bulk model deletion, per-thread activity indicators, and a backend dependency checker."
 date: 2026-05-22
 ---
 
 import ChangelogHeader from "@/components/Changelog/ChangelogHeader"
 
 <ChangelogHeader
-  title="Jan v0.8.0: Multi-Token Prediction, llama.cpp Router Mode & Inline MCP Approval"
+  title="Orbit v0.8.0: Multi-Token Prediction, llama.cpp Router Mode & Inline MCP Approval"
   date="2026-05-22"
 />
 
@@ -16,16 +16,16 @@ import ChangelogHeader from "@/components/Changelog/ChangelogHeader"
 
 **Multi-Token Prediction (MTP)**
 
-Jan now supports llama.cpp's Multi-Token Prediction for compatible models (e.g. GLM 4.5/4.6 and other architectures with MTP heads). Jan detects MTP-capable models from GGUF metadata (`{arch}.nextn_predict_layers`) at import time and exposes a per-model toggle plus draft tunables (`spec-draft-n-max`, `spec-draft-n-min`, `spec-draft-p-min`) in Model Settings. When enabled, `spec-type = draft-mtp` is emitted into the router preset, letting the model draft multiple tokens per step for faster generation. Requires the bundled llama.cpp build b9193 or newer; older backends disable the toggle with an upgrade hint.
+Orbit now supports llama.cpp's Multi-Token Prediction for compatible models (e.g. GLM 4.5/4.6 and other architectures with MTP heads). Orbit detects MTP-capable models from GGUF metadata (`{arch}.nextn_predict_layers`) at import time and exposes a per-model toggle plus draft tunables (`spec-draft-n-max`, `spec-draft-n-min`, `spec-draft-p-min`) in Model Settings. When enabled, `spec-type = draft-mtp` is emitted into the router preset, letting the model draft multiple tokens per step for faster generation. Requires the bundled llama.cpp build b9193 or newer; older backends disable the toggle with an upgrade hint.
 
 **llama.cpp Router Mode**
 
-Jan's local inference engine now runs as a single unified router process instead of spawning a separate server for every model. The router loads and unloads models on demand, so switching between them is faster and uses less memory. This release also adds:
+Orbit's local inference engine now runs as a single unified router process instead of spawning a separate server for every model. The router loads and unloads models on demand, so switching between them is faster and uses less memory. This release also adds:
 
 - A reasoning toggle (brain icon in the chat input) to switch thinking mode — auto / on / off — per model without reloading; only available when using the llama.cpp provider
 - Live prompt-processing progress so you see a percentage while the model processes your input rather than a bare spinner
 - A "Loading model…" indicator when the router cold-starts a model
-- A dialog prompting you to confirm or cancel when you close Jan while a model is still working
+- A dialog prompting you to confirm or cancel when you close Orbit while a model is still working
 
 **Inline MCP Tool Approval & Citation Cards**
 
@@ -53,7 +53,7 @@ File uploads now display a progress bar so you can see how much has transferred 
 
 **Backend Dependency Checker**
 
-After installing a llama.cpp backend, Jan scans for required libraries (CUDA, Vulkan, cuDNN) and displays a checklist of anything missing with links to the official installers.
+After installing a llama.cpp backend, Orbit scans for required libraries (CUDA, Vulkan, cuDNN) and displays a checklist of anything missing with links to the official installers.
 
 **KV Cache Default Reverted to f16**
 
@@ -73,7 +73,7 @@ You can now keep typing while a response is streaming. Queued messages appear as
 
 **Auto-Summarized Thread Titles**
 
-After your first response, Jan summarizes the thread title in the background using a cheap inference pass that can be cancelled if you rename the thread yourself.
+After your first response, Orbit summarizes the thread title in the background using a cheap inference pass that can be cancelled if you rename the thread yourself.
 
 **Chain of Thought, Regenerate & Edit Improvements**
 
@@ -112,7 +112,7 @@ Failed assistant responses now show a regenerate button instead of leaving the c
 - The Hub fit badge and MLX download UI no longer get stuck after a failed download
 - Spell check setting is honored in the Assistant editor's Instructions and Description fields
 - Assistant identity preamble is stripped on upgrade from the older v2 default prompt
-- Jan CLI install detection now works even when the install destination isn't on the app's PATH
+- Orbit CLI install detection now works even when the install destination isn't on the app's PATH
 - App config persists in the Tauri app data directory, and Windows extended-length paths open correctly in File Explorer
 - Left sidebar maximum width reduced so content no longer cramps
 - Chat input and new-chat buttons are disabled during engine downloads
@@ -125,6 +125,6 @@ Failed assistant responses now show a regenerate button instead of leaving the c
 
 ---
 
-Update your Jan or [download the latest](https://jan.ai/).
+Update your Orbit or [download the latest](https://jan.ai/).
 
-For the complete list of changes, see the [GitHub release notes](https://github.com/janhq/jan/releases/tag/v0.8.0)
+For the complete list of changes, see the [GitHub release notes](https://github.com/orbit-ai/jan/releases/tag/v0.8.0)

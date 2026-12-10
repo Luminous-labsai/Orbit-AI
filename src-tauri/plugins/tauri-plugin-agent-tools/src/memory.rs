@@ -2,7 +2,7 @@
 //! and curated by the agent, and indexed by a generated `<store_root>/MEMORY.md`.
 //!
 //! Every function takes a store root rather than a project root, so the same
-//! implementation serves the desktop's permanent store in the Jan data folder,
+//! implementation serves the desktop's permanent store in the Orbit data folder,
 //! a project's store under `~/.jan/projects/<slug>`, and the user-wide store at
 //! `~/.jan` itself (whose `MEMORY.md` is the root index: user notes plus one
 //! pointer per project). Memory deliberately outlives the ephemeral per-thread

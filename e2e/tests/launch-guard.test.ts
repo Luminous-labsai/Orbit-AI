@@ -25,9 +25,9 @@ function fixture(t: { after: (fn: () => void) => void }) {
   return { root, realHome, context }
 }
 
-test('rejects real home and Jan ancestors/descendants without writes', (t) => {
+test('rejects real home and Orbit ancestors/descendants without writes', (t) => {
   const { root, realHome, context } = fixture(t)
-  const jan = join(realHome, '.local/share/Jan')
+  const jan = join(realHome, '.local/share/Orbit')
   mkdirSync(jan, { recursive: true })
   const sentinel = join(jan, 'settings.json')
   writeFileSync(sentinel, 'untouched')
@@ -41,7 +41,7 @@ test('rejects real home and Jan ancestors/descendants without writes', (t) => {
 
 test('accepts CI temp profile, mkdtemp, and prefix siblings, without creating targets', (t) => {
   const { root, realHome, context } = fixture(t)
-  for (const home of [join(root, 'jan-e2e-home'), join(realHome, '.local/share/Jan-other')]) {
+  for (const home of [join(root, 'jan-e2e-home'), join(realHome, '.local/share/Orbit-other')]) {
     const before = readdirSync(root, { recursive: true })
     assert.equal(assertSafeE2eHome(home, context), canonicalPath(home))
     assert.deepEqual(readdirSync(root, { recursive: true }), before)
@@ -56,7 +56,7 @@ test('protects inherited custom XDG and Windows app-data locations', (t) => {
   for (const key of ['XDG_CONFIG_HOME', 'XDG_DATA_HOME', 'XDG_STATE_HOME', 'XDG_CACHE_HOME', 'APPDATA', 'LOCALAPPDATA']) {
     const base = join(root, `custom-${key}`)
     const overridden = { ...context, env: { [key]: base } }
-    assert.throws(() => assertSafeE2eHome(join(base, 'Jan/new'), overridden), /overlaps/)
+    assert.throws(() => assertSafeE2eHome(join(base, 'Orbit/new'), overridden), /overlaps/)
     assert.throws(() => assertSafeE2eHome(base, overridden), /overlaps/)
     assertSafeE2eHome(`${base}-sibling`, overridden)
   }
@@ -107,7 +107,7 @@ test('canonicalizes symlink prefixes and rejects redirected seed paths', (t) => 
 test('rejects existing desktop data_folder escape before changing settings', (t) => {
   const { root, realHome, context } = fixture(t)
   const profile = join(root, 'profile')
-  const dir = join(profile, '.local/share/Jan')
+  const dir = join(profile, '.local/share/Orbit')
   mkdirSync(dir, { recursive: true })
   const file = join(dir, 'settings.json')
   const unsafe = JSON.stringify({ data_folder: realHome })
@@ -119,13 +119,13 @@ test('rejects existing desktop data_folder escape before changing settings', (t)
 })
 
 // Platform resolution is simulated, but all filesystem paths are native paths
-// under the fixture's temp root -- never a developer's real Jan directories.
+// under the fixture's temp root -- never a developer's real Orbit directories.
 const migrationCases = (['linux', 'darwin', 'win32'] as const).flatMap(platform => {
   const dataRoot = platform === 'win32' ? 'AppData/Roaming'
     : platform === 'darwin' ? 'Library/Application Support' : '.local/share'
   return [
-    ...['jan.ai.app', 'jan-nightly.ai.app', 'jan-beta.ai.app'].map(id => join(dataRoot, id, 'settings.json')),
-    ...(platform === 'linux' ? [join('.config/Jan/settings.json')] : []),
+    ...['ai.luminouslabs.orbit', 'jan-nightly.ai.app', 'jan-beta.ai.app'].map(id => join(dataRoot, id, 'settings.json')),
+    ...(platform === 'linux' ? [join('.config/Orbit/settings.json')] : []),
   ].map(suffix => ({ platform, suffix, dataRoot }))
 })
 
@@ -146,7 +146,7 @@ for (const { platform, suffix, dataRoot } of migrationCases) {
     }
     // Deliberately conservative: canonical config shadows this source in Rust,
     // but must not hide unsafe legacy settings from the launch guard.
-    const canonicalDir = join(profile, dataRoot, 'Jan')
+    const canonicalDir = join(profile, dataRoot, 'Orbit')
     mkdirSync(canonicalDir, { recursive: true })
     writeFileSync(join(canonicalDir, 'settings.json'), '{}')
     assert.throws(launch, /data_folder/)

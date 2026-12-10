@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { create } from 'zustand'
-import { ServiceKeys } from '@janhq/core'
+import { ServiceKeys } from '@orbit-ai/core'
 import { getExtensionHost } from '@/lib/extensions/host'
 
 type AttachmentNamesState = {

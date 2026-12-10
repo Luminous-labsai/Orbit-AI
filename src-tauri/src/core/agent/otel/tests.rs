@@ -1101,31 +1101,31 @@ enum Kind {
     Span,
 }
 
-enum Jan {
+enum Orbit {
     Same(&'static str, &'static [&'static str]),
     Unsupported(&'static str),
 }
 
-const CLAUDE_CODE: &[(&str, Kind, Jan)] = &[
-    ("claude_code.session.count", Kind::Metric, Jan::Same("jan_agent.session.count", &["session.id"])),
-    ("claude_code.token.usage", Kind::Metric, Jan::Same("jan_agent.token.usage", &["session.id", "model", "type"])),
-    ("claude_code.cost.usage", Kind::Metric, Jan::Same("jan_agent.cost.usage", &["session.id", "model"])),
-    ("claude_code.active_time.total", Kind::Metric, Jan::Same("jan_agent.active_time.total", &["session.id"])),
-    ("claude_code.code_edit_tool.decision", Kind::Metric, Jan::Same("jan_agent.tool.count", &["tool_name", "decision"])),
-    ("claude_code.lines_of_code.count", Kind::Metric, Jan::Unsupported("edit tools do not report line counts on the event stream")),
-    ("claude_code.pull_request.count", Kind::Metric, Jan::Unsupported("no PR detection in bash output")),
-    ("claude_code.commit.count", Kind::Metric, Jan::Unsupported("no commit detection in bash output")),
-    ("claude_code.user_prompt", Kind::Event, Jan::Same("jan_agent.user_prompt", &["event.name", "session.id", "prompt.id", "prompt_length"])),
-    ("claude_code.api_request", Kind::Event, Jan::Same("jan_agent.api_request", &["session.id", "prompt.id", "model", "input_tokens", "output_tokens", "cache_read_tokens", "duration_ms"])),
-    ("claude_code.api_error", Kind::Event, Jan::Same("jan_agent.api_error", &["session.id", "prompt.id", "error", "model", "duration_ms"])),
-    ("claude_code.tool_result", Kind::Event, Jan::Same("jan_agent.tool_result", &["session.id", "prompt.id", "tool_name", "success", "duration_ms", "decision", "decision_source"])),
-    ("claude_code.tool_decision", Kind::Event, Jan::Same("jan_agent.tool_decision", &["session.id", "prompt.id", "tool_name", "decision", "source"])),
-    ("claude_code.interaction", Kind::Span, Jan::Same("jan_agent.interaction", &["span.type", "session.id", "prompt.id", "user_prompt", "user_prompt_length", "interaction.sequence", "interaction.duration_ms"])),
-    ("claude_code.llm_request", Kind::Span, Jan::Same("jan_agent.llm_request", &["span.type", "model", "gen_ai.system", "gen_ai.request.model", "duration_ms", "input_tokens", "output_tokens", "cache_read_tokens", "cache_creation_tokens", "success"])),
-    ("claude_code.tool", Kind::Span, Jan::Same("jan_agent.tool", &["span.type", "tool_name", "duration_ms", "tool_use_id", "gen_ai.tool.call.id"])),
-    ("claude_code.tool.execution", Kind::Span, Jan::Unsupported("the event stream has no separate execution start; claude_code.tool's success/duration are on jan_agent.tool")),
-    ("claude_code.tool.blocked_on_user", Kind::Span, Jan::Unsupported("permission waits are not timed yet; decision/source are on jan_agent.tool_decision")),
-    ("claude_code.hook", Kind::Span, Jan::Unsupported("detailed-beta only in Claude Code; hooks do not report to the stream")),
+const CLAUDE_CODE: &[(&str, Kind, Orbit)] = &[
+    ("claude_code.session.count", Kind::Metric, Orbit::Same("jan_agent.session.count", &["session.id"])),
+    ("claude_code.token.usage", Kind::Metric, Orbit::Same("jan_agent.token.usage", &["session.id", "model", "type"])),
+    ("claude_code.cost.usage", Kind::Metric, Orbit::Same("jan_agent.cost.usage", &["session.id", "model"])),
+    ("claude_code.active_time.total", Kind::Metric, Orbit::Same("jan_agent.active_time.total", &["session.id"])),
+    ("claude_code.code_edit_tool.decision", Kind::Metric, Orbit::Same("jan_agent.tool.count", &["tool_name", "decision"])),
+    ("claude_code.lines_of_code.count", Kind::Metric, Orbit::Unsupported("edit tools do not report line counts on the event stream")),
+    ("claude_code.pull_request.count", Kind::Metric, Orbit::Unsupported("no PR detection in bash output")),
+    ("claude_code.commit.count", Kind::Metric, Orbit::Unsupported("no commit detection in bash output")),
+    ("claude_code.user_prompt", Kind::Event, Orbit::Same("jan_agent.user_prompt", &["event.name", "session.id", "prompt.id", "prompt_length"])),
+    ("claude_code.api_request", Kind::Event, Orbit::Same("jan_agent.api_request", &["session.id", "prompt.id", "model", "input_tokens", "output_tokens", "cache_read_tokens", "duration_ms"])),
+    ("claude_code.api_error", Kind::Event, Orbit::Same("jan_agent.api_error", &["session.id", "prompt.id", "error", "model", "duration_ms"])),
+    ("claude_code.tool_result", Kind::Event, Orbit::Same("jan_agent.tool_result", &["session.id", "prompt.id", "tool_name", "success", "duration_ms", "decision", "decision_source"])),
+    ("claude_code.tool_decision", Kind::Event, Orbit::Same("jan_agent.tool_decision", &["session.id", "prompt.id", "tool_name", "decision", "source"])),
+    ("claude_code.interaction", Kind::Span, Orbit::Same("jan_agent.interaction", &["span.type", "session.id", "prompt.id", "user_prompt", "user_prompt_length", "interaction.sequence", "interaction.duration_ms"])),
+    ("claude_code.llm_request", Kind::Span, Orbit::Same("jan_agent.llm_request", &["span.type", "model", "gen_ai.system", "gen_ai.request.model", "duration_ms", "input_tokens", "output_tokens", "cache_read_tokens", "cache_creation_tokens", "success"])),
+    ("claude_code.tool", Kind::Span, Orbit::Same("jan_agent.tool", &["span.type", "tool_name", "duration_ms", "tool_use_id", "gen_ai.tool.call.id"])),
+    ("claude_code.tool.execution", Kind::Span, Orbit::Unsupported("the event stream has no separate execution start; claude_code.tool's success/duration are on jan_agent.tool")),
+    ("claude_code.tool.blocked_on_user", Kind::Span, Orbit::Unsupported("permission waits are not timed yet; decision/source are on jan_agent.tool_decision")),
+    ("claude_code.hook", Kind::Span, Orbit::Unsupported("detailed-beta only in Claude Code; hooks do not report to the stream")),
 ];
 
 #[test]
@@ -1162,7 +1162,7 @@ fn every_claude_code_signal_has_a_jan_equivalent_or_a_reason() {
 
     let mut missing = Vec::new();
     for (theirs, kind, jan) in CLAUDE_CODE {
-        let Jan::Same(ours, keys) = jan else { continue };
+        let Orbit::Same(ours, keys) = jan else { continue };
         let keys_of: Vec<Vec<String>> = match kind {
             Kind::Metric => metrics
                 .iter()
@@ -1192,7 +1192,7 @@ fn every_claude_code_signal_has_a_jan_equivalent_or_a_reason() {
     }
     assert!(missing.is_empty(), "Claude Code parity gaps:\n{}", missing.join("\n"));
     for (theirs, _, jan) in CLAUDE_CODE {
-        if let Jan::Unsupported(why) = jan {
+        if let Orbit::Unsupported(why) = jan {
             assert!(!why.is_empty(), "{theirs} needs a reason");
         }
     }

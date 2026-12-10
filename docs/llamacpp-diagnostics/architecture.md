@@ -74,7 +74,7 @@ It probes devices and the op list, builds a plan, then runs one leaf per
 
 **The leaf (`--diagnose-run <device>`)** loads the backend modules from its own
 directory -- the same working-directory pinning and `llamacpp_env` the serving
-engine uses, so it tests exactly the modules Jan runs -- executes one family on
+engine uses, so it tests exactly the modules Orbit runs -- executes one family on
 one device, and prints `DiagEvent` lines.
 
 One leaf per family is the unit because that is the blast radius worth buying.

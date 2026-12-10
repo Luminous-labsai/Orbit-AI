@@ -134,7 +134,7 @@ vi.mock('@tauri-apps/api/core', () => ({
   invoke: (...args: unknown[]) => h.invoke(...args),
 }))
 
-vi.mock('@janhq/core', () => ({
+vi.mock('@orbit-ai/core', () => ({
   HUGGINGFACE_TOKEN_SECRET_KEY: 'huggingface',
   AppEvent: { onModelImported: 'onModelImported' },
   events: {

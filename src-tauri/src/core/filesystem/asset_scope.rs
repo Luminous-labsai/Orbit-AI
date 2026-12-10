@@ -33,7 +33,7 @@ pub fn allow_picked_file<R: Runtime>(app: &AppHandle<R>, path: &Path) {
 }
 
 /// Grant a Cowork session's attached folder. Validated the way the agent's
-/// read root is, so it can never be the filesystem root or contain the Jan
+/// read root is, so it can never be the filesystem root or contain the Orbit
 /// data folder (and with it `settings.json` and the provider keys).
 #[tauri::command]
 pub fn asset_scope_allow_folder<R: Runtime>(

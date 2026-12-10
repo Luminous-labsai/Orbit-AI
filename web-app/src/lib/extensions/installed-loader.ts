@@ -3,8 +3,8 @@ import {
   validateManifest,
   type PermissionString,
   type ValidatedManifest,
-} from '@janhq/extension-api'
-import type * as Plugin from '@janhq/tauri-plugin-extensions-api'
+} from '@orbit-ai/extension-api'
+import type * as Plugin from '@orbit-ai/tauri-plugin-extensions-api'
 import type { ExtensionHost } from './host'
 
 /** What the loader reads: the registry and the hash-checked entry files. */

@@ -3,13 +3,13 @@ import {
   type ConversationsApi,
   type MessageInfo,
   type ThreadInfo,
-} from '@janhq/extension-api'
+} from '@orbit-ai/extension-api'
 import {
   ContentType,
   MessageStatus,
   type ChatCompletionRole,
   type ThreadMessage,
-} from '@janhq/core'
+} from '@orbit-ai/core'
 import { ulid } from 'ulidx'
 import { TEMPORARY_CHAT_ID } from '@/constants/chat'
 import type { ServiceHub } from '@/services'

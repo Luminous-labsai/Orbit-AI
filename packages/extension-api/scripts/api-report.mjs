@@ -75,8 +75,8 @@ export function buildApiReport() {
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
     .map(([name, text]) => `// ---- ${name} ----\n\n${text}\n`)
   return [
-    '// API report for @janhq/extension-api. Generated; do not edit.',
-    '// Update with: yarn workspace @janhq/extension-api api-report',
+    '// API report for @orbit-ai/extension-api. Generated; do not edit.',
+    '// Update with: yarn workspace @orbit-ai/extension-api api-report',
     '',
     sections.join('\n'),
   ].join('\n')

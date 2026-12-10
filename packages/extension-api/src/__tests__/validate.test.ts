@@ -201,7 +201,7 @@ describe('validateManifest', () => {
         {
           path: 'jan.id',
           message:
-            "uses the publisher 'jan', which is reserved for Jan's built-in extensions",
+            "uses the publisher 'jan', which is reserved for Orbit's built-in extensions",
         },
       ],
     })

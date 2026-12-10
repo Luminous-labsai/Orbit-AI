@@ -22,15 +22,15 @@ const api = {
   threadWorkspaceDelete: vi.fn(),
   threadWorkspaceSweep: vi.fn(),
 }
-const getJanDataFolder = vi.fn()
+const getOrbitDataFolder = vi.fn()
 const revealItemInDir = vi.fn()
 const openPath = vi.fn()
 
-vi.mock('@janhq/tauri-plugin-agent-tools-api', () => api)
+vi.mock('@orbit-ai/tauri-plugin-agent-tools-api', () => api)
 
 vi.mock('@/hooks/useServiceHub', () => ({
   getServiceHub: () => ({
-    app: () => ({ getJanDataFolder }),
+    app: () => ({ getOrbitDataFolder }),
     opener: () => ({ revealItemInDir, openPath }),
   }),
 }))
@@ -40,7 +40,7 @@ describe('agentWorkspace', () => {
     vi.resetModules()
     Object.values(api).forEach((fn) => fn.mockReset())
     api.workspacePath.mockResolvedValue('/data/agent-workspace')
-    getJanDataFolder.mockReset().mockResolvedValue('/data')
+    getOrbitDataFolder.mockReset().mockResolvedValue('/data')
     revealItemInDir.mockReset()
     openPath.mockReset()
   })
@@ -166,7 +166,7 @@ describe('agentWorkspace', () => {
   })
 
   it('fails clearly when the data folder is unavailable', async () => {
-    getJanDataFolder.mockResolvedValue(undefined)
+    getOrbitDataFolder.mockResolvedValue(undefined)
     const ws = await import('../agentWorkspace')
     await expect(ws.listMemories()).rejects.toThrow('data folder')
     expect(api.memoryList).not.toHaveBeenCalled()

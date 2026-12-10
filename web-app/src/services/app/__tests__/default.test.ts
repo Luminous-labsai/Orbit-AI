@@ -43,16 +43,16 @@ describe('DefaultAppService', () => {
     })
   })
 
-  describe('getJanDataFolder', () => {
+  describe('getOrbitDataFolder', () => {
     it('returns undefined', async () => {
-      const result = await svc.getJanDataFolder()
+      const result = await svc.getOrbitDataFolder()
       expect(result).toBeUndefined()
     })
   })
 
-  describe('relocateJanDataFolder', () => {
+  describe('relocateOrbitDataFolder', () => {
     it('resolves without error', async () => {
-      await expect(svc.relocateJanDataFolder('/new/path')).resolves.toBeUndefined()
+      await expect(svc.relocateOrbitDataFolder('/new/path')).resolves.toBeUndefined()
     })
   })
 

@@ -1,6 +1,6 @@
-//! jan — headless CLI for Jan.
+//! jan — headless CLI for Orbit.
 //!
-//! Shares the Tauri-free core logic with the Jan desktop app; talks only to
+//! Shares the Tauri-free core logic with the Orbit desktop app; talks only to
 //! remote providers (no local inference, no GUI dependencies).
 //! Build with: cd src-tauri/jan-cli && cargo build --no-default-features --features cli
 
@@ -34,7 +34,7 @@ where you chat with a model that can run tools in your project.\n\n\
 The `jan cli` subcommand is the non-interactive fallback: run folder-based\n\
 agents headlessly and manage threads and providers.\n\n\
 Models are served by remote providers configured in ~/.jan/config.toml\n\
-(see `jan config set`), a project's agent.toml, or the Jan desktop app.\n\n\
+(see `jan config set`), a project's agent.toml, or the Orbit desktop app.\n\n\
 Once every 24h this sends an anonymous usage ping (version, OS/arch, a random\n\
 install id) to the same endpoint as the update check. Set JAN_CLI_NO_UPDATE_CHECK\n\
 to opt out of both.",
@@ -291,7 +291,7 @@ enum Commands {
         #[command(subcommand)]
         cmd: PluginCommands,
     },
-    /// Serve Jan's built-in tools to another agent over MCP
+    /// Serve Orbit's built-in tools to another agent over MCP
     #[command(display_order = 7)]
     Mcp {
         #[command(subcommand)]
@@ -319,12 +319,12 @@ enum Commands {
     },
 }
 
-/// The server direction of MCP: Jan offered as a tool provider. The client
-/// direction (managing the servers Jan *connects to*) stays under
+/// The server direction of MCP: Orbit offered as a tool provider. The client
+/// direction (managing the servers Orbit *connects to*) stays under
 /// `jan cli mcp`.
 #[derive(Subcommand)]
 enum McpServeCommands {
-    /// Run an MCP server exposing Jan's built-in tools for one project
+    /// Run an MCP server exposing Orbit's built-in tools for one project
     Serve {
         /// Project root the served tools are confined to
         #[arg(long, default_value = ".")]
@@ -422,7 +422,7 @@ enum PluginCommands {
 /// The non-interactive command surface, reached via `jan cli <command>`.
 #[derive(Subcommand)]
 enum CliCommands {
-    /// List and inspect conversation threads saved by the Jan app
+    /// List and inspect conversation threads saved by the Orbit app
     #[command(display_order = 10)]
     Threads {
         #[command(subcommand)]
@@ -585,7 +585,7 @@ enum AgentCommands {
         /// `--input-format stream-json`
         #[arg(long, value_name = "FILE")]
         host_tools: Option<String>,
-        /// The host approves its own tool calls: Jan raises no
+        /// The host approves its own tool calls: Orbit raises no
         /// `permission_request` for any host tool (built-ins are unaffected).
         /// For a host whose `tool_request` handler is itself the approval
         /// step; requires `--host-tools`
@@ -637,7 +637,7 @@ enum AgentCommands {
 }
 
 /// Read/write the user-wide `~/.jan/config.toml` provider store. This is the
-/// self-sufficient config surface for a standalone Jan Agent: every command is
+/// self-sufficient config surface for a standalone Orbit Agent: every command is
 /// headless and persists across runs.
 #[derive(Subcommand)]
 enum AgentConfigCommands {
@@ -835,7 +835,7 @@ async fn main() {
     }))
     .init();
 
-    // Inference requests name this client, so a gateway can tell Jan Agent's
+    // Inference requests name this client, so a gateway can tell Orbit Agent's
     // traffic from the desktop's, which sends none. Set before anything sends.
     app_lib::core::agent::request_headers::set_user_agent(app_lib::core::cli::telemetry::user_agent(
         app_lib::core::cli::updater::build_version(),

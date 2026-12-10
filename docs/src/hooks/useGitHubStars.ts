@@ -14,7 +14,7 @@ export const useGitHubStars = (initial = 0) => {
     const updateStars = async () => {
       try {
         const { data } = await axios.get<{ stargazers_count: number }>(
-          'https://api.github.com/repos/janhq/jan'
+          'https://api.github.com/repos/orbit-ai/jan'
         )
         if (typeof data.stargazers_count === 'number') {
           setStars(data.stargazers_count)

@@ -3,7 +3,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Jan",
+        "title": "Orbit",
         "width": 1200,
         "minWidth": 1024,
         "height": 800,
@@ -42,8 +42,6 @@
     ],
     "resources": [
       "resources/LICENSE",
-      "resources/bin/mlx-server",
-      "resources/bin/mlx-swift_Cmlx.bundle",
       "resources/bin/jan-llama-worker",
       "resources/bin/libggml*"
     ],

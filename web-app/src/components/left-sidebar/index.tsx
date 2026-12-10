@@ -21,7 +21,7 @@ import { useTitlebarLayout } from '@/stores/titlebar-layout-store'
 
 export function LeftSidebar() {
   const { open: isLeftPanelOpen } = useLeftPanel()
-  // Right-align the header and hide "Jan" when native controls own the top-left
+  // Right-align the header and hide "Orbit" when native controls own the top-left
   // (macOS, or a Linux DE placing buttons left).
   const leftButtons = useTitlebarLayout((s) => s.layout.left.length)
   const reserveLeft = IS_MACOS || leftButtons > 0
@@ -41,7 +41,7 @@ export function LeftSidebar() {
       <Sidebar variant="floating" collapsible="offcanvas">
         <SidebarHeader className="flex px-1">
           <div className={cn("flex items-center w-full justify-between", reserveLeft && "justify-end")}>
-            {!reserveLeft && <span className="ml-2 font-medium font-studio">Jan</span>}
+            {!reserveLeft && <span className="ml-2 font-medium font-studio">Orbit</span>}
             <div className="flex items-center">
               {/* On mobile the page header already hosts the download indicator. */}
               {isLeftPanelOpen && !isMobile && <DownloadManagement />}

@@ -1,4 +1,4 @@
-//! `jan mcp serve`: run Jan's built-in toolset as an MCP server so another
+//! `jan mcp serve`: run Orbit's built-in toolset as an MCP server so another
 //! agent can call it.
 //!
 //! The protocol work lives in `core::mcp::server`; this is only the CLI's entry
@@ -34,7 +34,7 @@ pub struct ServeFlags {
 ///
 /// `[tools].allow_network` and `[tools].sandbox` are honored exactly as the
 /// agent loop honors them, so a project that has configured its toolset gets the
-/// same behavior whether the caller is Jan's own agent or someone else's.
+/// same behavior whether the caller is Orbit's own agent or someone else's.
 fn options_for(project: &str, flags: &ServeFlags) -> Result<ServeOptions, String> {
     let root = PathBuf::from(project)
         .canonicalize()

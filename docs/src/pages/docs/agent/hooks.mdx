@@ -1,14 +1,14 @@
 ---
 title: Hooks
 description: Shell commands the agent runs at fixed points of a run, to enforce a policy the model cannot ignore.
-keywords: [Jan, Jan Agent, hooks, lifecycle, PreToolUse, PostToolUse, policy, audit, plugin tools]
+keywords: [Orbit, Orbit Agent, hooks, lifecycle, PreToolUse, PostToolUse, policy, audit, plugin tools]
 ---
 
 import { Callout } from 'nextra/components'
 
 # Hooks
 
-A hook is a shell command Jan runs at a fixed point of a run: before a tool call, after it, when a
+A hook is a shell command Orbit runs at a fixed point of a run: before a tool call, after it, when a
 prompt is submitted, when a session starts or ends, and before a compaction. The payload arrives on
 stdin as JSON and the command's stdout is its answer.
 

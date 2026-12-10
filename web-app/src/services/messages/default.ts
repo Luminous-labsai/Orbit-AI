@@ -2,8 +2,8 @@
  * Default Messages Service - Web implementation
  */
 
-import type { ThreadMessage } from '@janhq/core'
-import { Emitter } from '@janhq/extension-api'
+import type { ThreadMessage } from '@orbit-ai/core'
+import { Emitter } from '@orbit-ai/extension-api'
 import { TEMPORARY_CHAT_ID } from '@/constants/chat'
 import type { MessagesService } from './types'
 

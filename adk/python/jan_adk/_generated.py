@@ -133,7 +133,7 @@ CompactionReason = Union[Literal["preflight"], Literal["context_overflow"], Lite
 
 # What a finished compaction did, carried on [`StreamEvent::Compaction`] so a consumer can show the summarizer as an agent of its own: what it read, which model wrote the summary, what it cost and what it wrote.
 class CompactionReport(TypedDict):
-    # The model that wrote the summary: the `smol` model when it answered, else the run's own. `None` when no model answered and the history was folded into Jan's fallback note instead.
+    # The model that wrote the summary: the `smol` model when it answered, else the run's own. `None` when no model answered and the history was folded into Orbit's fallback note instead.
     model: NotRequired[Union[str, None]]
     # Estimated tokens of the span that was folded, before it was clamped for the summarizer: how much conversation the summary stands in for.
     input_tokens: int
@@ -169,7 +169,7 @@ class PendingSubagent(TypedDict):
     name: str
     phase: int
 
-# Who gates host tool calls. `jan` prompts through `permission_request` the way any opaque tool is prompted; `host` means the host's own callback is the gate, so Jan never asks about a host tool.
+# Who gates host tool calls. `jan` prompts through `permission_request` the way any opaque tool is prompted; `host` means the host's own callback is the gate, so Orbit never asks about a host tool.
 PermissionOwner = Literal["jan", "host"]
 
 # One image in an outbound request, as [`StreamEvent::RequestProvenance`] reports it: identity, not content.
@@ -241,7 +241,7 @@ class SessionStartParams(TypedDict):
     builtins: NotRequired[bool]
     # Whether the session may delegate to subagents; defaults to `builtins`. With `builtins: false` it adds only `dispatch_subagent`, `list_subagents`, `message_subagent` and `stop_subagent`, and every child is held to the session's host tools. `false` withholds subagent tools even from a session with built-ins.
     subagents: NotRequired[Union[bool, None]]
-    # The session's whole system prompt, sent byte for byte in place of the one Jan composes: no Jan identity, guides, environment, date, git state or recalled project memory. Its answers are still indexed for later sessions unless it is `ephemeral`. Jan may still append runtime notices to the conversation. Children keep their own prompts.
+    # The session's whole system prompt, sent byte for byte in place of the one Orbit composes: no Orbit identity, guides, environment, date, git state or recalled project memory. Its answers are still indexed for later sessions unless it is `ephemeral`. Orbit may still append runtime notices to the conversation. Children keep their own prompts.
     systemPrompt: NotRequired[Union[str, None]]
     permissions: NotRequired[PermissionOwner]
 
@@ -359,7 +359,7 @@ class SubagentStartEvent(TypedDict):
     task: NotRequired[Union[str, None]]
     # Where the child works: its own worktree and branch, or the checkout it was given, marked when read-only.
     workspace: NotRequired[Union[str, None]]
-    # An agent Jan runs for itself (memory tidy) rather than one the model dispatched. A consumer lists it with the other subagents, marked as Jan's own, and keeps its run out of the conversation.
+    # An agent Orbit runs for itself (memory tidy) rather than one the model dispatched. A consumer lists it with the other subagents, marked as Orbit's own, and keeps its run out of the conversation.
     internal: NotRequired[bool]
     type: Literal["subagent_start"]
 
@@ -541,7 +541,7 @@ class RequestProvenanceEvent(TypedDict):
     model: str
     # The wire API the request is built for (`anthropic`, `google`, `openai-responses`), absent for chat/completions.
     api_type: NotRequired[Union[str, None]]
-    # SHA-256 of the request body as Jan built it, as canonical JSON: every object's keys sorted, recursively, so re-encoding the same members in another order gives the same digest. It is the value that makes two runs comparable even when a field this record does not itemize has changed. The body hashed is the one Jan built, before the provider adapter appends its transport fields (`stream`, `stream_options`), so it is not byte-for-byte what the provider received: a harness recomputes it by sorting keys and dropping those two fields.
+    # SHA-256 of the request body as Orbit built it, as canonical JSON: every object's keys sorted, recursively, so re-encoding the same members in another order gives the same digest. It is the value that makes two runs comparable even when a field this record does not itemize has changed. The body hashed is the one Orbit built, before the provider adapter appends its transport fields (`stream`, `stream_options`), so it is not byte-for-byte what the provider received: a harness recomputes it by sorting keys and dropping those two fields.
     request_sha256: str
     # The canonical body's serialized length. Key order does not change it, so it describes the built body either way.
     body_bytes: int

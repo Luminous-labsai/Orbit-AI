@@ -67,7 +67,7 @@ vi.mock('@/hooks/useAppState', () => ({
       }),
   },
 }))
-vi.mock('@janhq/tauri-plugin-llamacpp-api', () => ({
+vi.mock('@orbit-ai/tauri-plugin-llamacpp-api', () => ({
   getLoadedModels: async () => [],
   unloadLlamaModel: async () => ({ success: true }),
 }))

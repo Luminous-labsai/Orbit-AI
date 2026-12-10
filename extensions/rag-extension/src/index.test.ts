@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import * as ragApi from '@janhq/tauri-plugin-rag-api'
-import { ServiceKeys, type VectorDBService } from '@janhq/core'
+import * as ragApi from '@orbit-ai/tauri-plugin-rag-api'
+import { ServiceKeys, type VectorDBService } from '@orbit-ai/core'
 import { activate, applySetting, type Rag, type RagConfig } from './index'
 import { fakeContext } from './test/fake-context'
 
@@ -499,13 +499,13 @@ describe('settings', () => {
 
   it('migrates the legacy localStorage settings before reading them', async () => {
     localStorage.setItem(
-      '@janhq/rag-extension',
+      '@orbit-ai/rag-extension',
       JSON.stringify([{ key: 'retrieval_limit', controllerProps: { value: 6 } }])
     )
     const { services } = await activated()
     const rag = services.get(ServiceKeys.RAG) as unknown as { config: RagConfig }
     expect(rag.config.retrievalLimit).toBe(6)
-    expect(localStorage.getItem('@janhq/rag-extension')).toBeNull()
+    expect(localStorage.getItem('@orbit-ai/rag-extension')).toBeNull()
   })
 
   it('applySetting coerces values and ignores unknown keys', () => {

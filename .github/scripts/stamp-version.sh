@@ -16,7 +16,7 @@
 #
 # A release stamp only lives in that build's workspace and is never committed,
 # so a `jan` built from a v0.8.6+ tag or release branch reported the last
-# committed version, 0.8.5 (janhq/jan-internal#454). --check keeps the
+# committed version, 0.8.5 (orbit-ai/jan-internal#454). --check keeps the
 # committed manifests in step with each other and with the latest release;
 # bumping them is still a commit (see `chore(release): bump app version to
 # 0.8.5`).

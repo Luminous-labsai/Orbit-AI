@@ -1,30 +1,27 @@
-declare module '@janhq/assistant-extension' {
+declare module '@orbit-ai/assistant-extension' {
   export function activate(
-    ctx: import('@janhq/core').InternalExtensionContext
+    ctx: import('@orbit-ai/core').InternalExtensionContext
   ): Promise<void>
 }
-declare module '@janhq/download-extension' {
   export function activate(
-    ctx: import('@janhq/core').InternalExtensionContext
+    ctx: import('@orbit-ai/core').InternalExtensionContext
   ): Promise<void>
 }
-declare module '@janhq/llamacpp-extension' {
   export function activate(
-    ctx: import('@janhq/core').InternalExtensionContext
+    ctx: import('@orbit-ai/core').InternalExtensionContext
   ): Promise<void>
 }
-declare module '@janhq/mlx-extension' {
   export function activate(
-    ctx: import('@janhq/core').InternalExtensionContext
+    ctx: import('@orbit-ai/core').InternalExtensionContext
   ): Promise<void>
 }
-declare module '@janhq/rag-extension' {
+declare module '@orbit-ai/rag-extension' {
   export function activate(
-    ctx: import('@janhq/core').InternalExtensionContext
+    ctx: import('@orbit-ai/core').InternalExtensionContext
   ): Promise<void>
 }
-declare module '@janhq/vector-db-extension' {
+declare module '@orbit-ai/vector-db-extension' {
   export function activate(
-    ctx: import('@janhq/core').InternalExtensionContext
+    ctx: import('@orbit-ai/core').InternalExtensionContext
   ): Promise<void>
 }

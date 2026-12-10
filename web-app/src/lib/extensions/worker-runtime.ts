@@ -5,7 +5,7 @@ import {
   type ProviderHandlers,
   type ToolHandler,
   type ValidatedManifest,
-} from '@janhq/extension-api'
+} from '@orbit-ai/extension-api'
 import {
   ACTIVATE_TIMEOUT_MS,
   DEACTIVATE_METHOD,
@@ -21,8 +21,8 @@ import {
   workerTransport,
   type HostMethod,
   type WorkerLike,
-} from '@janhq/extension-runtime'
-import prelude from '@janhq/extension-runtime/prelude-source'
+} from '@orbit-ai/extension-runtime'
+import prelude from '@orbit-ai/extension-runtime/prelude-source'
 import type { PermissionDispatcher } from './dispatcher'
 import { rateLimiter, type HostApi } from './host-api'
 import { startHeartbeat, type Heartbeat } from './watchdog'

@@ -2,7 +2,7 @@
  * Default MCP Service - Generic implementation with minimal returns
  */
 
-import { MCPTool } from '@janhq/core'
+import { MCPTool } from '@orbit-ai/core'
 import type { MCPServerConfig } from '@/hooks/useMCPServers'
 import type {
   MCPService,
@@ -76,7 +76,7 @@ export class DefaultMCPService implements MCPService {
     // No-op - not implemented in default service
   }
 
-  async checkJanBrowserExtensionConnected(): Promise<boolean> {
+  async checkOrbitBrowserExtensionConnected(): Promise<boolean> {
     return false
   }
 

@@ -6,13 +6,13 @@ This website is built using [Nextra](https://nextra.site/), a modern static webs
 
 We try to **keep routes consistent** to maintain SEO.
 
-- **`/docs/`**: Product documentation (Jan Desktop, Jan Agent).
+- **`/docs/`**: Product documentation (Orbit Desktop, Orbit Agent).
 
 - **`/handbook/`**: Handbook pages.
 
 - **`/research/`**: Research content.
 
-- **`/changelog/`**: A list of changes made to the Jan application with each release.
+- **`/changelog/`**: A list of changes made to the Orbit application with each release.
 
 - **`/blog/`**: The blog index; individual posts live under `/post/`.
 
@@ -26,7 +26,7 @@ We try to **keep routes consistent** to maintain SEO.
 
 ## How to Contribute
 
-Refer to the [Contributing Guide](https://github.com/janhq/jan/blob/main/CONTRIBUTING.md) for more comprehensive information on how to contribute to the Jan project.
+Refer to the [Contributing Guide](https://github.com/orbit-ai/jan/blob/main/CONTRIBUTING.md) for more comprehensive information on how to contribute to the Orbit project.
 
 ### Pre-requisites and Installation
 

@@ -277,7 +277,7 @@ export interface IndexVersion {
   permissions: string[]
   /**
    * An https link to a provenance attestation, as reported by the source.
-   * Jan only shows it; it does not verify it.
+   * Orbit only shows it; it does not verify it.
    */
   provenance?: string
 }

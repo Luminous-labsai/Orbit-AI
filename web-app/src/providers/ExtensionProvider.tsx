@@ -7,7 +7,7 @@ import { getServiceHub } from '@/hooks/useServiceHub'
 import { isPlatformAndroid, isPlatformIOS } from '@/lib/platform'
 import { APIs } from '@/lib/service'
 import { EventEmitter } from '@/services/events/EventEmitter'
-import { EngineManager, ModelManager, appSettings } from '@janhq/core'
+import { EngineManager, ModelManager, appSettings } from '@orbit-ai/core'
 import { toast } from 'sonner'
 import { getCurrentWebviewWindow } from '@tauri-apps/api/webviewWindow'
 import { emit } from '@tauri-apps/api/event'
@@ -127,7 +127,7 @@ export function ExtensionProvider({ children }: PropsWithChildren) {
   useEffect(() => {
     const caption = document.getElementById('initial-loader-caption')
     if (caption) {
-      caption.textContent = status ? t(status.key, status.vars) : t('settingUpJan')
+      caption.textContent = status ? t(status.key, status.vars) : t('settingUpOrbit')
     }
   }, [status, t])
 

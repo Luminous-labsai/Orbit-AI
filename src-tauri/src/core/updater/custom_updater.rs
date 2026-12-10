@@ -1,5 +1,5 @@
 /**
- * Custom Updater for Jan with HMAC request signing
+ * Custom Updater for Orbit with HMAC request signing
  *
  * This module provides a custom update checker that:
  * 1. Reads endpoints from tauri.conf.json (plugins.updater.endpoints)
@@ -7,7 +7,7 @@
  * 3. Remaining endpoints are FALLBACK - no signing needed
  *
  * Convention: The first endpoint in the list should be the signed endpoint
- * (e.g., https://apps.jan.ai/update-check)
+ * (e.g., https://orbit-ai.app/update-check)
  */
 use super::hmac_client::SignedRequestHeaders;
 use reqwest::Client;
@@ -82,11 +82,11 @@ impl CustomUpdater {
         })
     }
 
-    /// Build User-Agent header: Jan/{version} ({os}; {arch})
+    /// Build User-Agent header: Orbit/{version} ({os}; {arch})
     fn build_user_agent(app_version: &str) -> String {
         let os = std::env::consts::OS;
         let arch = std::env::consts::ARCH;
-        format!("Jan/{} ({}; {})", app_version, os, arch)
+        format!("Orbit/{} ({}; {})", app_version, os, arch)
     }
 
     /// Check for updates using endpoints list

@@ -11,7 +11,7 @@ import {
   splitHtmlArtifacts,
   isLocalProvider,
 } from '../utils'
-import { EngineManager, type AIEngine } from '@janhq/core'
+import { EngineManager, type AIEngine } from '@orbit-ai/core'
 
 describe('getProviderLogo', () => {
   it('returns correct logo paths for known providers', () => {

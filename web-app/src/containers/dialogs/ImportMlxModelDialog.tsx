@@ -14,7 +14,7 @@ import {
   IconLoader2,
   IconCheck,
 } from '@tabler/icons-react'
-import { EngineManager } from '@janhq/core'
+import { EngineManager } from '@orbit-ai/core'
 
 type ImportMlxModelDialogProps = {
   provider: ModelProvider

@@ -2,7 +2,7 @@ import type { UploadsService, UploadResult } from './types'
 import type { Attachment } from '@/types/attachment'
 import { ulid } from 'ulidx'
 import { getExtensionHost } from '@/lib/extensions/host'
-import { ServiceKeys, type IngestAttachmentsResult } from '@janhq/core'
+import { ServiceKeys, type IngestAttachmentsResult } from '@orbit-ai/core'
 
 const ragService = () => getExtensionHost().services.get(ServiceKeys.RAG)
 

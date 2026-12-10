@@ -69,7 +69,7 @@ fn installs_the_packed_sample() {
     assert_eq!(installed.granted, requested);
 
     let entry = install::read_entry(&state, &id).expect("read_entry");
-    assert!(entry.code.starts_with("var JanExtension"), "not the sample's IIFE bundle");
+    assert!(entry.code.starts_with("var OrbitExtension"), "not the sample's IIFE bundle");
 
     let reg = registry::load(&root).expect("load the registry").registry;
     let record = &reg.extensions[&id];

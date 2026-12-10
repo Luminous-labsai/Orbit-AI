@@ -56,7 +56,7 @@ pub enum CompactionReason {
 pub struct CompactionReport {
     /// The model that wrote the summary: the `smol` model when it answered,
     /// else the run's own. `None` when no model answered and the history was
-    /// folded into Jan's fallback note instead.
+    /// folded into Orbit's fallback note instead.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub model: Option<String>,
     /// Estimated tokens of the span that was folded, before it was clamped
@@ -144,9 +144,9 @@ pub enum StreamEvent {
         /// checkout it was given, marked when read-only.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         workspace: Option<String>,
-        /// An agent Jan runs for itself (memory tidy) rather than one the
+        /// An agent Orbit runs for itself (memory tidy) rather than one the
         /// model dispatched. A consumer lists it with the other subagents,
-        /// marked as Jan's own, and keeps its run out of the conversation.
+        /// marked as Orbit's own, and keeps its run out of the conversation.
         #[serde(default, skip_serializing_if = "std::ops::Not::not")]
         internal: bool,
     },
@@ -379,7 +379,7 @@ pub enum StreamEvent {
     ///
     /// Every outbound request gets one, including the side calls a turn makes
     /// (compaction, a session title) and every child run's own requests; the
-    /// hashes describe the body Jan built for the adapter, so two runs can be
+    /// hashes describe the body Orbit built for the adapter, so two runs can be
     /// compared field by field. Nothing here is model input or output: it never
     /// joins the transcript, and a consumer may render it, store it or ignore
     /// it.
@@ -401,13 +401,13 @@ pub enum StreamEvent {
         /// `openai-responses`), absent for chat/completions.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         api_type: Option<String>,
-        /// SHA-256 of the request body as Jan built it, as canonical JSON:
+        /// SHA-256 of the request body as Orbit built it, as canonical JSON:
         /// every object's keys sorted, recursively, so re-encoding the same
         /// members in another order gives the same digest. It is the value that
         /// makes two runs comparable even when a field this record does not
         /// itemize has changed.
         ///
-        /// The body hashed is the one Jan built, before the provider adapter
+        /// The body hashed is the one Orbit built, before the provider adapter
         /// appends its transport fields (`stream`, `stream_options`), so it is
         /// not byte-for-byte what the provider received: a harness recomputes it
         /// by sorting keys and dropping those two fields.

@@ -1,7 +1,7 @@
 ---
 title: Skills
 description: Reusable procedures the agent loads when a task calls for them.
-keywords: [Jan, Jan Agent, skills, SKILL.md, procedures, reusable, skill hub]
+keywords: [Orbit, Orbit Agent, skills, SKILL.md, procedures, reusable, skill hub]
 ---
 
 import { Callout } from 'nextra/components'
@@ -36,7 +36,7 @@ Run `/skills` in the console to see every skill with its scope. A skill hidden b
 higher-precedence one is marked `shadowed by project`.
 
 Skill folders can be symlinks in either scope, for example
-`~/.jan/skills/review -> ~/my-skills/review`. Jan follows them. If the same folder is reached twice,
+`~/.jan/skills/review -> ~/my-skills/review`. Orbit follows them. If the same folder is reached twice,
 it's listed once. Dangling links and symlink loops are skipped.
 
 The folder form is what new and imported skills are written as, and it lets a skill ship helper
@@ -117,12 +117,12 @@ enabled = []        # empty means all skills are enabled
 name and purpose goes into the system prompt, and the body loads on demand.
 
 <Callout type="info">
-Older scaffolds had an `inject = "always" | "relevance"` key. It was never read, and Jan removes
+Older scaffolds had an `inject = "always" | "relevance"` key. It was never read, and Orbit removes
 it from your `agent.toml` the next time the agent starts.
 </Callout>
 
 <Callout type="info">
-[Jan Desktop's Cowork surface](/docs/desktop/cowork) (`nightly` channel only) keeps its own skill
+[Orbit Desktop's Cowork surface](/docs/desktop/cowork) (`nightly` channel only) keeps its own skill
 store under `<data folder>/agent-workspace/skills`. It layers the attached folder's project skills on
 top of that store. It doesn't read `~/.jan/skills` yet.
 </Callout>

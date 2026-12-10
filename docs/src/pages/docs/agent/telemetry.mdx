@@ -1,24 +1,24 @@
 ---
 title: Telemetry (OpenTelemetry)
-description: Export Jan Agent usage metrics and events over OTLP to your own collector, so a team can see tokens, cost, tool activity and errors in one place.
-keywords: [Jan, Jan Agent, OpenTelemetry, OTLP, telemetry, monitoring, metrics, observability, Grafana, collector]
+description: Export Orbit Agent usage metrics and events over OTLP to your own collector, so a team can see tokens, cost, tool activity and errors in one place.
+keywords: [Orbit, Orbit Agent, OpenTelemetry, OTLP, telemetry, monitoring, metrics, observability, Grafana, collector]
 ---
 
 import { Callout } from 'nextra/components'
 
 # Telemetry (OpenTelemetry)
 
-Jan Agent can export usage **metrics**, **events** and (opt-in) **traces** over [OTLP](https://opentelemetry.io/docs/specs/otlp/)
+Orbit Agent can export usage **metrics**, **events** and (opt-in) **traces** over [OTLP](https://opentelemetry.io/docs/specs/otlp/)
 to a collector you run: an OpenTelemetry Collector, Grafana, Honeycomb, Datadog, or anything else
 that accepts OTLP/HTTP. A team can then see its token usage, cost, tool calls and errors across
 every machine and every session.
 
 It covers the TUI, `jan cli agent run` (including `--output-format stream-json`) and the
-`jan cli agent rpc` runtime the ADKs drive. Jan Desktop doesn't export it yet.
+`jan cli agent rpc` runtime the ADKs drive. Orbit Desktop doesn't export it yet.
 
 <Callout type="info">
 Telemetry is **off by default**, and when it's on, data goes only to the endpoint you configure,
-never to Jan. It's separate from the anonymous update-check ping (see
+never to Orbit. It's separate from the anonymous update-check ping (see
 [CLI](/docs/agent/cli), `JAN_CLI_NO_UPDATE_CHECK`), which is unchanged.
 </Callout>
 
@@ -85,10 +85,10 @@ setup you already use for another agent works unchanged.
 | `JAN_AGENT_ENABLE_TELEMETRY` | off | Turn the exporter on (`1`) or off (`0`). |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | `http://localhost:4318` | Base URL. `/v1/metrics` and `/v1/logs` are appended. |
 | `OTEL_EXPORTER_OTLP_METRICS_ENDPOINT`, `OTEL_EXPORTER_OTLP_LOGS_ENDPOINT` | derived from the base | Full URL for one signal, used as is. |
-| `OTEL_EXPORTER_OTLP_PROTOCOL` (and `_METRICS_` / `_LOGS_` variants) | `http/protobuf` | `http/protobuf` or `http/json`. `grpc` isn't supported yet: Jan logs a warning and uses `http/protobuf`. |
+| `OTEL_EXPORTER_OTLP_PROTOCOL` (and `_METRICS_` / `_LOGS_` variants) | `http/protobuf` | `http/protobuf` or `http/json`. `grpc` isn't supported yet: Orbit logs a warning and uses `http/protobuf`. |
 | `OTEL_EXPORTER_OTLP_HEADERS` (and `_METRICS_` / `_LOGS_` variants) | none | `key=value,key2=value2`, e.g. `Authorization=Bearer%20<token>`. Values are never logged. |
 | `OTEL_EXPORTER_OTLP_TIMEOUT` | `10000` | Per-export timeout in ms. |
-| `OTEL_METRICS_EXPORTER`, `OTEL_LOGS_EXPORTER` | `otlp` | `none` turns that signal off. `console` isn't supported, because stdout carries the RPC and stream-json protocol: Jan logs a warning and doesn't export that signal. Any other value is treated the same way. |
+| `OTEL_METRICS_EXPORTER`, `OTEL_LOGS_EXPORTER` | `otlp` | `none` turns that signal off. `console` isn't supported, because stdout carries the RPC and stream-json protocol: Orbit logs a warning and doesn't export that signal. Any other value is treated the same way. |
 | `OTEL_SERVICE_NAME` | `jan-agent` | `service.name` resource attribute. |
 | `OTEL_RESOURCE_ATTRIBUTES` | none | Extra resource attributes, e.g. `tenant.id=acme,deployment.environment=ci`. |
 | `OTEL_METRIC_EXPORT_INTERVAL` | `60000` | How often metrics are exported, in ms. |
@@ -177,7 +177,7 @@ can read them directly. For Langfuse, point a collector's `otlphttp` exporter at
 
 ### Compared with Claude Code
 
-| Claude Code | Jan |
+| Claude Code | Orbit |
 | --- | --- |
 | `claude_code.session.count`, `token.usage`, `cost.usage`, `active_time.total` | `jan_agent.*` with the same name |
 | `claude_code.code_edit_tool.decision` | `jan_agent.tool.count` (all tools, `decision` label) |
@@ -233,7 +233,7 @@ The [TypeScript](/docs/agent/adk-ts) and [Python](/docs/agent/adk-python) ADKs s
 their own environment plus the `env` option, so either way works:
 
 ```ts
-const runtime = new JanRuntime({
+const runtime = new OrbitRuntime({
   env: {
     JAN_AGENT_ENABLE_TELEMETRY: '1',
     OTEL_EXPORTER_OTLP_ENDPOINT: 'https://otel.example.com',
@@ -244,7 +244,7 @@ const runtime = new JanRuntime({
 ```
 
 ```python
-runtime = JanRuntime(env={
+runtime = OrbitRuntime(env={
     "JAN_AGENT_ENABLE_TELEMETRY": "1",
     "OTEL_EXPORTER_OTLP_ENDPOINT": "https://otel.example.com",
 })
@@ -257,5 +257,5 @@ runtime = JanRuntime(env={
 - `TRACEPARENT` passed to shell commands, and `traceparent` on model requests
 - `tool.execution` / `tool.blocked_on_user` sub-spans
 - gRPC transport
-- Jan Desktop
+- Orbit Desktop
 - Admin-enforced (managed) settings

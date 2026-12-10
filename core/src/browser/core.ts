@@ -1,11 +1,11 @@
 import { SystemInformation } from '../types'
 
 /**
- * Gets Jan's data folder path.
+ * Gets Orbit's data folder path.
  *
- * @returns {Promise<string>} A Promise that resolves with Jan's data folder path.
+ * @returns {Promise<string>} A Promise that resolves with Orbit's data folder path.
  */
-const getJanDataFolderPath = (): Promise<string> => globalThis.core.api?.getJanDataFolderPath()
+const getOrbitDataFolderPath = (): Promise<string> => globalThis.core.api?.getOrbitDataFolderPath()
 
 /**
  * Opens the file explorer at a specific path.
@@ -91,7 +91,7 @@ const showToast: (title: string, message: string) => void = (title, message) =>
  * Functions exports
  */
 export {
-  getJanDataFolderPath,
+  getOrbitDataFolderPath,
   openFileExplorer,
   getResourcePath,
   joinPath,

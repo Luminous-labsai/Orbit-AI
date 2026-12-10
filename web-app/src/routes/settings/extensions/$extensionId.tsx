@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
-import type { PermissionString } from '@janhq/extension-api'
+import type { PermissionString } from '@orbit-ai/extension-api'
 import { IconChevronLeft } from '@tabler/icons-react'
 import { route } from '@/constants/routes'
 import { Card } from '@/containers/Card'

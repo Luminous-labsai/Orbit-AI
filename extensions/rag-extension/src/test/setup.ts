@@ -1,6 +1,6 @@
 import { vi } from 'vitest'
 
-vi.mock('@janhq/tauri-plugin-rag-api', () => ({
+vi.mock('@orbit-ai/tauri-plugin-rag-api', () => ({
   parseDocument: vi.fn(),
 }))
 

@@ -1,6 +1,6 @@
-# @janhq/extension-api
+# @orbit-ai/extension-api
 
-The API for Jan desktop extensions: the `ExtensionContext` an extension's
+The API for Orbit desktop extensions: the `ExtensionContext` an extension's
 `activate(ctx)` receives, the manifest types for the `jan` field of its
 `package.json`, and the validator the app runs on install and load.
 
@@ -30,7 +30,7 @@ Licensed under Apache-2.0.
 Lint it with the same code the app uses:
 
 ```ts
-import { validateManifest } from '@janhq/extension-api/manifest'
+import { validateManifest } from '@orbit-ai/extension-api/manifest'
 
 const result = validateManifest(JSON.parse(packageJsonText))
 if (!result.ok) console.error(result.errors)
@@ -44,11 +44,11 @@ item stays for at least one minor and 90 days and is removed only in a major.
 
 Every change to the public declarations shows up as a diff of the committed
 `api-report.d.ts`; `src/__tests__/api-report.test.ts` fails until it is
-regenerated with `yarn workspace @janhq/extension-api api-report`.
+regenerated with `yarn workspace @orbit-ai/extension-api api-report`.
 
 ## Build
 
 ```bash
-yarn workspace @janhq/extension-api build   # tsc -> dist/ (ESM + .d.ts)
+yarn workspace @orbit-ai/extension-api build   # tsc -> dist/ (ESM + .d.ts)
 yarn test:packages
 ```

@@ -1,4 +1,4 @@
-import type { InternalExtensionContext } from '@janhq/core'
+import type { InternalExtensionContext } from '@orbit-ai/core'
 
 export type SettingsApi = InternalExtensionContext['settings']
 export type SettingValue = Parameters<SettingsApi['set']>[1]
@@ -7,7 +7,7 @@ export type SettingValue = Parameters<SettingsApi['set']>[1]
  * Where the pre-host extension kept its settings: a localStorage array of
  * `{ key, controllerProps: { value } }` under the package name.
  */
-export const LEGACY_SETTINGS_KEY = '@janhq/rag-extension'
+export const LEGACY_SETTINGS_KEY = '@orbit-ai/rag-extension'
 
 // Older profiles stored the chunk sizes under token-named keys.
 const LEGACY_ALIASES: Record<string, string> = {

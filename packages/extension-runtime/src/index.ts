@@ -1,5 +1,5 @@
 /**
- * The worker runtime for Jan extensions: the wire protocol, the endpoint both
+ * The worker runtime for Orbit extensions: the wire protocol, the endpoint both
  * sides run, the handle tables that carry callbacks and disposables across
  * the boundary, and the composition of a worker script. The prelude itself
  * is `./prelude-source`; the node:vm sandbox for tests is `./testing`.

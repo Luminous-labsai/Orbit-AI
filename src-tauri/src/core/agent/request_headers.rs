@@ -1,5 +1,5 @@
 //! The headers an inference request carries beyond its transport's own: the
-//! serving provider's configured custom headers, and the ones Jan owns
+//! serving provider's configured custom headers, and the ones Orbit owns
 //! (`User-Agent`, `X-Client-Request-Id`, `X-Session-Id`).
 //!
 //! Built once per request by the invoker and handed to both send paths -- the
@@ -59,20 +59,20 @@ pub fn user_agent() -> Option<&'static str> {
     USER_AGENT.get().map(String::as_str)
 }
 
-/// `Jan-Agent/<version> (<os>; <arch>)`, the CLI's product token. "Jan Agent",
-/// not "Jan": the desktop's own update checks send `Jan/<version>`, and both
+/// `Orbit-Agent/<version> (<os>; <arch>)`, the CLI's product token. "Orbit Agent",
+/// not "Orbit": the desktop's own update checks send `Orbit/<version>`, and both
 /// share one version number, so the product name is the only thing that tells
 /// a gateway which client it is talking to.
 pub fn agent_user_agent(version: &str) -> String {
     format!(
-        "Jan-Agent/{} ({}; {})",
+        "Orbit-Agent/{} ({}; {})",
         version,
         std::env::consts::OS,
         std::env::consts::ARCH
     )
 }
 
-/// The headers Jan owns on a request: the `User-Agent` when the binary set one,
+/// The headers Orbit owns on a request: the `User-Agent` when the binary set one,
 /// and the correlation and session ids when the request belongs to a session.
 ///
 /// `X-Session-Id` is derived from the correlation id rather than from the raw
@@ -96,13 +96,13 @@ pub fn owned(user_agent: Option<&str>, client_request_id: Option<&str>) -> Vec<(
 }
 
 /// The extra headers for one request: the provider's custom headers, then the
-/// Jan-owned ones, as one list with no name twice.
+/// Orbit-owned ones, as one list with no name twice.
 ///
 /// A custom header is dropped (with a warning, once per name) when its name is
 /// [reserved](RESERVED) or not a valid header, or its value is not a valid
 /// header value -- `reqwest` would otherwise fail the whole request at send
-/// time. A custom header with the name of a Jan-owned one is dropped silently:
-/// Jan's value wins, and saying so on every request would be noise. Two custom
+/// time. A custom header with the name of a Orbit-owned one is dropped silently:
+/// Orbit's value wins, and saying so on every request would be noise. Two custom
 /// headers with one name keep the later, the way a later config layer wins.
 pub fn extras(
     custom: &[ProviderCustomHeader],
@@ -226,7 +226,7 @@ mod tests {
             "nothing in the library sets a User-Agent; only the jan binary does"
         );
         let ua = agent_user_agent("0.8.5-1");
-        assert!(ua.starts_with("Jan-Agent/0.8.5-1 ("), "{ua}");
+        assert!(ua.starts_with("Orbit-Agent/0.8.5-1 ("), "{ua}");
         assert_eq!(owned(Some(&ua), None), vec![("User-Agent".to_string(), ua)]);
     }
 
@@ -253,7 +253,7 @@ mod tests {
         );
     }
 
-    /// Jan's own values win over a custom header of the same name, whatever its
+    /// Orbit's own values win over a custom header of the same name, whatever its
     /// case, and a name never appears twice.
     #[test]
     fn jan_owned_headers_win_over_custom_ones() {
@@ -264,7 +264,7 @@ mod tests {
                 ("X-CLIENT-REQUEST-ID", "nor-this"),
                 ("X-Tokamak-Launch-Id", "abc"),
             ]),
-            owned(Some("Jan-Agent/1 (linux; x86_64)"), Some("jan-s1")),
+            owned(Some("Orbit-Agent/1 (linux; x86_64)"), Some("jan-s1")),
         );
         assert_eq!(
             out,
@@ -272,7 +272,7 @@ mod tests {
                 ("X-Tokamak-Launch-Id".to_string(), "abc".to_string()),
                 (
                     "User-Agent".to_string(),
-                    "Jan-Agent/1 (linux; x86_64)".to_string()
+                    "Orbit-Agent/1 (linux; x86_64)".to_string()
                 ),
                 ("X-Client-Request-Id".to_string(), "jan-s1".to_string()),
                 ("X-Session-Id".to_string(), "s1".to_string()),

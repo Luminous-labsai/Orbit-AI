@@ -3,13 +3,13 @@ import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { backendStorage } from '@/lib/backendStorage'
 
-export type JanModelPromptDismissedState = {
+export type OrbitModelPromptDismissedState = {
   dismissedModelName: string | null
   setDismissedModelName: (modelName: string) => void
 }
 
-export const useJanModelPromptDismissed =
-  create<JanModelPromptDismissedState>()(
+export const useOrbitModelPromptDismissed =
+  create<OrbitModelPromptDismissedState>()(
     persist(
       (set) => ({
         dismissedModelName: null,
@@ -26,7 +26,7 @@ export const useJanModelPromptDismissed =
           if ('dismissed' in state && !('dismissedModelName' in state)) {
             return { dismissedModelName: null }
           }
-          return state as JanModelPromptDismissedState
+          return state as OrbitModelPromptDismissedState
         },
       }
     )

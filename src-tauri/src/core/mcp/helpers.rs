@@ -22,7 +22,7 @@ use crate::core::{
     mcp::models::{extract_active_status, extract_command_args, McpSettings},
     mcp::identity,
     mcp::oauth,
-    mcp::progress::JanClientHandler,
+    mcp::progress::OrbitClientHandler,
     state::{AppState, RunningMcpService, SharedMcpServers},
 };
 use jan_utils::{can_override_npx, can_override_uvx};
@@ -445,7 +445,7 @@ async fn schedule_mcp_start_task<R: Runtime>(
                  connecting over Streamable HTTP instead"
             );
         }
-        let handler = JanClientHandler::new(jan_client_info(), name.clone(), app.clone());
+        let handler = OrbitClientHandler::new(jan_client_info(), name.clone(), app.clone());
 
         let client = match authorized {
             Some(c) => serve_http(c, &url, handler).await,
@@ -475,7 +475,7 @@ async fn schedule_mcp_start_task<R: Runtime>(
             }
         }
     } else {
-        if name == "Jan Browser MCP" {
+        if name == "Orbit Browser MCP" {
             if let Some(port_str) = config_params.envs.get("BRIDGE_PORT") {
                 if let Some(port_str) = port_str.as_str() {
                     if let Ok(port) = port_str.parse::<u16>() {
@@ -487,7 +487,7 @@ async fn schedule_mcp_start_task<R: Runtime>(
                                 }
                                 Ok(false) => {
                                     return Err(format!(
-                                        "Port {} is already in use. Please close the application using this port or restart Jan.",
+                                        "Port {} is already in use. Please close the application using this port or restart Orbit.",
                                         port
                                     ));
                                 }
@@ -548,7 +548,7 @@ async fn schedule_mcp_start_task<R: Runtime>(
             // Make the child a process-group leader (pgid == pid) so teardown can
             // signal the whole tree; MCP bridges fork grandchildren that hold the
             // port and outlive a single-PID kill. A new session, not just a new
-            // group, so the server can never take over a terminal Jan runs in.
+            // group, so the server can never take over a terminal Orbit runs in.
             #[cfg(unix)]
             tauri_plugin_agent_tools::tools::proc::detach_from_terminal(&mut cmd);
             cmd.kill_on_drop(true);
@@ -584,7 +584,7 @@ async fn schedule_mcp_start_task<R: Runtime>(
                 pids.insert(name.clone(), pid);
             }
 
-            let handler = JanClientHandler::new(jan_client_info(), name.clone(), app.clone());
+            let handler = OrbitClientHandler::new(jan_client_info(), name.clone(), app.clone());
             match handler.serve(process).await {
                 Ok(server) => break (server, stderr),
                 Err(e) => {
@@ -713,7 +713,7 @@ async fn schedule_mcp_start_task<R: Runtime>(
         // If all attempts failed, we still proceed to emit the event.
         // The health monitor will handle ongoing reconnection.
 
-        if name == "Jan Browser MCP" {
+        if name == "Orbit Browser MCP" {
             if let Some(port_str) = config_params.envs.get("BRIDGE_PORT") {
                 if let Some(port_str) = port_str.as_str() {
                     if let Ok(port) = port_str.parse::<u16>() {
@@ -740,7 +740,7 @@ async fn schedule_mcp_start_task<R: Runtime>(
     Ok(())
 }
 
-/// Route an MCP server's stderr line through Jan's logger at the level the
+/// Route an MCP server's stderr line through Orbit's logger at the level the
 /// server itself reported, defaulting to info when no level tag is present.
 fn log_mcp_stderr_line(server_name: &str, line: &str) {
     let trimmed = line.trim_start();
@@ -777,14 +777,14 @@ fn header_map(headers: &serde_json::Map<String, Value>) -> reqwest13::header::He
     map
 }
 
-/// What every MCP server sees in `initialize.clientInfo`: Jan and its app
+/// What every MCP server sees in `initialize.clientInfo`: Orbit and its app
 /// version. Servers use it for logs, audit and per-client policy, so leaving
-/// the `rmcp` crate default would make Jan indistinguishable from any other
+/// the `rmcp` crate default would make Orbit indistinguishable from any other
 /// client built on it.
 pub(crate) fn jan_client_info() -> ClientInfo {
     ClientInfo::new(
         ClientCapabilities::default(),
-        Implementation::new("Jan", env!("CARGO_PKG_VERSION")),
+        Implementation::new("Orbit", env!("CARGO_PKG_VERSION")),
     )
 }
 
@@ -793,7 +793,7 @@ pub(crate) fn jan_client_info() -> ClientInfo {
 async fn serve_http<C>(
     client: C,
     url: &str,
-    handler: JanClientHandler,
+    handler: OrbitClientHandler,
 ) -> Result<RunningMcpService, String>
 where
     C: StreamableHttpClient + Send + Sync + 'static,
@@ -917,7 +917,7 @@ pub async fn kill_orphaned_mcp_process_with_app<R: Runtime>(
 
     if !jan_utils::network::is_orphaned_mcp_process(&process_info) {
         log::warn!(
-            "Port {} occupied by non-Jan process '{}' (PID {})",
+            "Port {} occupied by non-Orbit process '{}' (PID {})",
             port,
             process_info.name,
             process_info.pid
@@ -1003,7 +1003,7 @@ async fn kill_process_by_pid(pid: u32) -> Result<(), String> {
     Ok(())
 }
 
-/// Tear down a Jan Browser MCP child and confirm its `port` is released.
+/// Tear down a Orbit Browser MCP child and confirm its `port` is released.
 /// Kills the recorded child's process group (Phase 1 makes children group
 /// leaders, so this reaps forked grandchildren that hold the port), then polls;
 /// if some straggler still binds the port it is found and group-killed too.
@@ -1117,7 +1117,7 @@ pub async fn stop_mcp_servers_with_context<R: Runtime>(
         let mut result = Vec::new();
         for key in keys {
             if let Some(service) = servers_map.remove(&key) {
-                let port = if key == "Jan Browser MCP" {
+                let port = if key == "Orbit Browser MCP" {
                     let active_servers = state.mcp_active_servers.lock().await;
                     active_servers.get(&key).and_then(|config| {
                         config
@@ -1159,7 +1159,7 @@ pub async fn stop_mcp_servers_with_context<R: Runtime>(
                     .map(|r| r.is_ok())
                     .unwrap_or(false);
 
-                if name == "Jan Browser MCP" {
+                if name == "Orbit Browser MCP" {
                     if let Some(port) = port {
                         use crate::core::mcp::lockfile::delete_lock_file;
                         terminate_browser_mcp(child_pid, port).await;

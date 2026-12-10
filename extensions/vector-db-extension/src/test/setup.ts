@@ -1,6 +1,6 @@
 import { vi } from 'vitest'
 
-vi.mock('@janhq/tauri-plugin-vector-db-api', () => ({
+vi.mock('@orbit-ai/tauri-plugin-vector-db-api', () => ({
   getStatus: vi.fn(),
   createCollection: vi.fn().mockResolvedValue(undefined),
   insertChunks: vi.fn().mockResolvedValue(undefined),
@@ -14,7 +14,7 @@ vi.mock('@janhq/tauri-plugin-vector-db-api', () => ({
   chunkText: vi.fn().mockResolvedValue([]),
 }))
 
-vi.mock('@janhq/tauri-plugin-rag-api', () => ({
+vi.mock('@orbit-ai/tauri-plugin-rag-api', () => ({
   parseDocument: vi.fn().mockResolvedValue(''),
 }))
 

@@ -1,4 +1,4 @@
-# Builds the Jan Agent CLI binary for Linux aarch64.
+# Builds the Orbit Agent CLI binary for Linux aarch64.
 # Runs natively on GitHub's arm64 hosted runner; no Tauri bundler, no frontend.
 name: cli-build-linux-aarch64
 on:

@@ -7,14 +7,14 @@
 //! 1. **OSC 9999 agent-status protocol** - `\x1b]9999;{json}\x07` with a JSON
 //!    payload carrying `agentType` and `state` (`working` | `blocked` |
 //!    `waiting` | `done`).
-//! 2. **Terminal titles (OSC 2)** - a spinner glyph + `Jan` while working,
-//!    `Jan - action required` while blocked/waiting, and `Jan ready` when idle.
+//! 2. **Terminal titles (OSC 2)** - a spinner glyph + `Orbit` while working,
+//!    `Orbit - action required` while blocked/waiting, and `Orbit ready` when idle.
 //!
 //! 3. **Terminal bell (BEL)** - rung when the session starts needing the
 //!    user, per the `bell` preference ([`BellMode`]).
 //!
-//! Orca 1.4.191 accepts Jan's OSC 9999 status, but its `tui-idle` wait does not
-//! consume that protocol or recognize Jan's settled titles. Jan icons and
+//! Orca 1.4.191 accepts Orbit's OSC 9999 status, but its `tui-idle` wait does not
+//! consume that protocol or recognize Orbit's settled titles. Orbit icons and
 //! title-based idle recognition require Orca-side support.
 
 use std::io::{self, Write};
@@ -103,14 +103,14 @@ const SPINNER_FRAMES: [&str; 10] = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "�
 
 /// Title shown while a turn is running (spinner frame + agent name).
 fn working_title(frame: usize) -> String {
-    format!("{} Jan", SPINNER_FRAMES[frame % SPINNER_FRAMES.len()])
+    format!("{} Orbit", SPINNER_FRAMES[frame % SPINNER_FRAMES.len()])
 }
 
 /// Title shown when waiting for input or idle.
 fn settled_title(state: AgentStatusState) -> &'static str {
     match state {
-        AgentStatusState::Blocked | AgentStatusState::Waiting => "Jan - action required",
-        AgentStatusState::Working | AgentStatusState::Done => "Jan ready",
+        AgentStatusState::Blocked | AgentStatusState::Waiting => "Orbit - action required",
+        AgentStatusState::Working | AgentStatusState::Done => "Orbit ready",
     }
 }
 
@@ -370,25 +370,25 @@ mod tests {
 
     #[test]
     fn titles_describe_agent_state() {
-        // Working: animated indicator + "Jan".
-        assert!(title_sequence(AgentStatusState::Working, 0).contains(" Jan\x07"));
+        // Working: animated indicator + "Orbit".
+        assert!(title_sequence(AgentStatusState::Working, 0).contains(" Orbit\x07"));
         assert_eq!(
             title_sequence(AgentStatusState::Working, 0),
-            "\x1b]2;⠋ Jan\x07"
+            "\x1b]2;⠋ Orbit\x07"
         );
         // Both kinds of input wait require user attention.
         assert_eq!(
             title_sequence(AgentStatusState::Blocked, 3),
-            "\x1b]2;Jan - action required\x07"
+            "\x1b]2;Orbit - action required\x07"
         );
         assert_eq!(
             title_sequence(AgentStatusState::Waiting, 3),
-            "\x1b]2;Jan - action required\x07"
+            "\x1b]2;Orbit - action required\x07"
         );
         // Idle: ready for another message.
         assert_eq!(
             title_sequence(AgentStatusState::Done, 3),
-            "\x1b]2;Jan ready\x07"
+            "\x1b]2;Orbit ready\x07"
         );
     }
 
@@ -407,7 +407,7 @@ mod tests {
         reporter.animate();
         assert_eq!(
             title_sequence(AgentStatusState::Working, reporter.spinner_frame),
-            "\x1b]2;⠙ Jan\x07"
+            "\x1b]2;⠙ Orbit\x07"
         );
         assert!(reporter.transition(AgentStatusState::Done, None, off).is_some());
         assert_eq!(reporter.spinner_frame, 0);

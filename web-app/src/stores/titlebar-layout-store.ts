@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-/** Shared height of Jan's draggable titlebar and caption-control strip. */
+/** Shared height of Orbit's draggable titlebar and caption-control strip. */
 export const TITLEBAR_HEIGHT = 60
 
 export type ButtonId = 'minimize' | 'maximize' | 'close'

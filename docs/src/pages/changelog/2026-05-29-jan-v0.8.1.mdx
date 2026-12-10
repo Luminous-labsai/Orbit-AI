@@ -1,14 +1,14 @@
 ---
-title: "Jan v0.8.1: Anthropic-Compatible Custom Providers, Per-Message Errors & llama.cpp Settings Overhaul"
+title: "Orbit v0.8.1: Anthropic-Compatible Custom Providers, Per-Message Errors & llama.cpp Settings Overhaul"
 version: 0.8.1
-description: "Jan v0.8.1 adds Anthropic-compatible custom providers, OS-native TLS trust, a composer-anchored sampler popover with capability gating, persistent per-thread and per-message errors, and a major llama.cpp settings overhaul with split version/backend selectors, file-backed persistence, and per-model context sizing."
+description: "Orbit v0.8.1 adds Anthropic-compatible custom providers, OS-native TLS trust, a composer-anchored sampler popover with capability gating, persistent per-thread and per-message errors, and a major llama.cpp settings overhaul with split version/backend selectors, file-backed persistence, and per-model context sizing."
 date: 2026-05-29
 ---
 
 import ChangelogHeader from "@/components/Changelog/ChangelogHeader"
 
 <ChangelogHeader
-  title="Jan v0.8.1: Anthropic-Compatible Custom Providers, Per-Message Errors & llama.cpp Settings Overhaul"
+  title="Orbit v0.8.1: Anthropic-Compatible Custom Providers, Per-Message Errors & llama.cpp Settings Overhaul"
   date="2026-05-29"
 />
 
@@ -16,7 +16,7 @@ import ChangelogHeader from "@/components/Changelog/ChangelogHeader"
 
 **Anthropic-Compatible Custom Providers**
 
-You can now point Jan at any endpoint that speaks the Anthropic Messages API wire format, including LiteLLM, Bedrock proxies, and self-hosted Claude gateways. The Add Provider dialog gained an API-format selector (OpenAI or Anthropic), and the built-in Anthropic provider is backfilled by an automatic store migration. The dialog also now requires an API key up front, matching backend gates that previously refused to register or list models for key-less providers.
+You can now point Orbit at any endpoint that speaks the Anthropic Messages API wire format, including LiteLLM, Bedrock proxies, and self-hosted Claude gateways. The Add Provider dialog gained an API-format selector (OpenAI or Anthropic), and the built-in Anthropic provider is backfilled by an automatic store migration. The dialog also now requires an API key up front, matching backend gates that previously refused to register or list models for key-less providers.
 
 **OS-Native TLS Trust**
 
@@ -44,7 +44,7 @@ The sampler editor moved out of the model sidebar into a composer-anchored popov
 - A categorized "Add parameter" menu, with grouped blocks for coupled samplers (mirostat, dry, xtc, dynatemp).
 - A provider/model capability table gates which parameters are exposed, with live mutual-exclusion handling (mirostat shadows top-k / top-p / min-p, Anthropic's temperature and top_p are mutually exclusive, etc.).
 - Family-specific rejections are encoded for OpenAI o-series and gpt-5* (which reject temperature, top_p, and penalties), and for grok-3-mini and grok-4 quirks.
-- Unsupported sampler keys are stripped at the dispatch chokepoint. If an upstream still rejects a request as a sampling error, Jan retries once with all injected sampling params stripped and shows a toast explaining what happened.
+- Unsupported sampler keys are stripped at the dispatch chokepoint. If an upstream still rejects a request as a sampling error, Orbit retries once with all injected sampling params stripped and shows a toast explaining what happened.
 - The sampler UI and stored overrides are now hidden and stripped for predefined remote providers (like Gemini) that reject unknown JSON fields, preventing local-model overrides from leaking into remote requests.
 - The popover trigger is disabled while the assistant is still hydrating, so edits cannot land on hardcoded defaults and get clobbered when persisted assistants load from disk.
 
@@ -96,6 +96,6 @@ Italian translations were added across assistants, chat interface, common terms,
 
 ---
 
-Update your Jan or [download the latest](https://jan.ai/).
+Update your Orbit or [download the latest](https://jan.ai/).
 
-For the complete list of changes, see the [GitHub release notes](https://github.com/janhq/jan/releases/tag/v0.8.1)
+For the complete list of changes, see the [GitHub release notes](https://github.com/orbit-ai/jan/releases/tag/v0.8.1)

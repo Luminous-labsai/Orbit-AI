@@ -5,7 +5,7 @@ import {
   type Assistant,
   type AssistantService,
   type ServiceRegistry,
-} from '@janhq/core'
+} from '@orbit-ai/core'
 import { DefaultAssistantsService } from '../assistants/default'
 
 const h = vi.hoisted(() => ({ services: undefined as unknown }))

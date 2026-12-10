@@ -43,7 +43,7 @@ vi.mock('@/constants/routes', () => ({
   route: { settings: { general: '/settings/general' }, appLogs: '/logs' },
 }))
 
-vi.mock('@janhq/core', () => ({
+vi.mock('@orbit-ai/core', () => ({
   DownloadEvent: {
     onFileDownloadUpdate: 'fdu',
     onFileDownloadError: 'fde',

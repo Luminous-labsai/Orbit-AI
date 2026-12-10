@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import * as vecdb from '@janhq/tauri-plugin-vector-db-api'
-import * as ragApi from '@janhq/tauri-plugin-rag-api'
+import * as vecdb from '@orbit-ai/tauri-plugin-vector-db-api'
+import * as ragApi from '@orbit-ai/tauri-plugin-rag-api'
 import {
   ServiceKeys,
   createServiceRegistry,
   type InternalExtensionContext,
-} from '@janhq/core'
+} from '@orbit-ai/core'
 import { VectorDB, activate } from './index'
 
 const mockVecdb = vecdb as unknown as Record<string, ReturnType<typeof vi.fn>>

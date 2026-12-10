@@ -4,10 +4,10 @@ import {
   type Assistant,
   type AssistantService,
   type InternalExtensionContext,
-} from '@janhq/core'
+} from '@orbit-ai/core'
 
 const V2_IDENTITY_LINE =
-  'You are Jan, a helpful AI assistant who assists users with their requests. Jan is trained by Menlo Research (https://www.menlo.ai).'
+  'You are Orbit, a helpful AI assistant who assists users with their requests. Orbit is trained by Menlo Research (https://www.menlo.ai).'
 
 /**
  * Runs the assistant migrations, seeds the default assistant on first run and
@@ -119,7 +119,7 @@ class Assistants implements AssistantService {
    */
   private async migrateAssistantInstructions(): Promise<void> {
     const OLD_INSTRUCTION = 'You are a helpful AI assistant.'
-    const NEW_INSTRUCTION = 'You are Jan, a helpful AI assistant.' // TODO: Update with new instruction
+    const NEW_INSTRUCTION = 'You are Orbit, a helpful AI assistant.' // TODO: Update with new instruction
 
     if (!(await this.fs.existsSync('file://assistants'))) {
       return
@@ -160,7 +160,7 @@ class Assistants implements AssistantService {
    * Migration v2: Update assistant instructions to Menlo Research format and set default parameters
    */
   private async migrateToMenloInstructions(): Promise<void> {
-    const OLD_INSTRUCTION_PREFIX = 'You are Jan, a helpful AI assistant.'
+    const OLD_INSTRUCTION_PREFIX = 'You are Orbit, a helpful AI assistant.'
     const NEW_INSTRUCTION = `${V2_IDENTITY_LINE}
 
 You must output your response in the exact language used in the latest user message. Do not provide translations or switch languages unless explicitly instructed to do so. If the input is mostly English, respond in English.
@@ -323,9 +323,9 @@ Current date: {{current_date}}`
     id: 'jan',
     object: 'assistant',
     created_at: Date.now() / 1000,
-    name: 'Jan',
+    name: 'Orbit',
     description:
-      'Jan is a helpful desktop assistant that can reason through complex tasks and use tools to complete them on the user\u2019s behalf.',
+      'Orbit is a helpful desktop assistant that can reason through complex tasks and use tools to complete them on the user\u2019s behalf.',
     model: '*',
     instructions: `You must output your response in the exact language used in the latest user message. Do not provide translations or switch languages unless explicitly instructed to do so. If the input is mostly English, respond in English.
 

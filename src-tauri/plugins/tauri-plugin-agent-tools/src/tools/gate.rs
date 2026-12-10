@@ -135,17 +135,17 @@ impl SessionGrants {
 pub enum DenyReason {
     /// `[tools] deny` in agent.toml names this tool.
     Policy,
-    /// The call reaches the Jan home (`~/.jan`), hidden from every tool.
+    /// The call reaches the Orbit home (`~/.jan`), hidden from every tool.
     Hidden,
     /// An escalated shell call would start in the held shell cwd, which is in
-    /// the Jan home or above it. Told apart from [`DenyReason::Hidden`]
+    /// the Orbit home or above it. Told apart from [`DenyReason::Hidden`]
     /// because the command itself may name nothing hidden: the fix is to
     /// move the shell back, which a message has to say.
     HiddenShellCwd,
     /// The command, or a path argument, is too large or deeply nested to
     /// resolve within the gate's budget (see
     /// [`crate::tools::sandbox::MAX_RESOLVE_COST`]), so it cannot be shown to
-    /// stay out of the Jan home. Told apart from [`DenyReason::Hidden`]
+    /// stay out of the Orbit home. Told apart from [`DenyReason::Hidden`]
     /// because the call may name nothing hidden: the fix is to simplify it,
     /// not to avoid a path.
     TooComplex,
@@ -170,7 +170,7 @@ pub struct GateContext<'a> {
     /// The subset of `read_roots` the caller marked writable: writes inside one
     /// are ordinary in-project writes rather than escapes.
     pub write_roots: &'a [PathBuf],
-    /// The Jan home (`~/.jan`: `config.toml` with keys and hooks, every
+    /// The Orbit home (`~/.jan`: `config.toml` with keys and hooks, every
     /// project's store). Set while the shell is sandboxed; paths and commands
     /// reaching it are refused outright, wherever it sits relative to the
     /// project (running in `$HOME` puts it inside). See
@@ -278,8 +278,8 @@ pub fn resolve_decision_with_cwd(
         //
         // Not covered: a link the model made earlier to `/proc/self/cwd`
         // (`ln -s /proc/self/cwd l`, then an escalated `cat l/../../.jan/x`).
-        // Resolving the token follows `/proc/self` as Jan's own process, not
-        // the shell's, so the climb is checked from Jan's cwd and passes; the
+        // Resolving the token follows `/proc/self` as Orbit's own process, not
+        // the shell's, so the climb is checked from Orbit's cwd and passes; the
         // user still approves the escalation, and a confined run is masked.
         let tokens = match args.get("command").and_then(|v| v.as_str()) {
             Some(c) if tool.capability == Capability::Exec => match hidden_tokens(hidden, c) {
@@ -369,7 +369,7 @@ pub fn resolve_decision_with_cwd(
             }
         }
         // Native web tools (Net) touch no filesystem path and run no shell
-        // command; they only perform outbound HTTP through Jan's provider
+        // command; they only perform outbound HTTP through Orbit's provider
         // adapter. Treat them like read-only reads inside the project: allowed
         // without a prompt (an explicit agent.toml deny above still wins).
         Capability::Net => Decision::Allow,
@@ -551,7 +551,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&root);
     }
 
-    /// Regression for the #9065 review: with `$HOME` as the project, the Jan
+    /// Regression for the #9065 review: with `$HOME` as the project, the Orbit
     /// home is inside it, and neither default permissions, a session Write
     /// grant nor an allow-all policy may reach its keys, hooks or the agent's
     /// own permissions.
@@ -600,7 +600,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&home);
     }
 
-    /// The Jan home is refused from any project, not only when it is inside:
+    /// The Orbit home is refused from any project, not only when it is inside:
     /// an escaping read of `~/.jan/config.toml` must not reach a prompt.
     #[test]
     fn the_jan_home_is_refused_from_an_ordinary_project() {
@@ -738,7 +738,7 @@ mod tests {
     }
 
     /// The two hard denies still win: a denied shell, and a command reaching
-    /// the Jan home, are refused before anyone is asked to unconfine them.
+    /// the Orbit home, are refused before anyone is asked to unconfine them.
     #[test]
     fn hard_denies_win_over_escalation() {
         let root = unique_root();
@@ -1235,7 +1235,7 @@ mod tests {
     /// The parent may read its subagents' worktrees under `~/.jan/worktrees`
     /// through a read root: by path with the read tools, and from the shell
     /// only while it runs sandboxed, where the root is mounted read-only. The
-    /// rest of the Jan home stays hidden, a read root grants no write, and a
+    /// rest of the Orbit home stays hidden, a read root grants no write, and a
     /// shell call that leaves the sandbox (`escalate`) or a root the sandbox
     /// mounts writable gets no carve-out at all.
     #[test]
@@ -1292,7 +1292,7 @@ mod tests {
         );
         assert_eq!(write, Decision::HardDeny(DenyReason::Hidden), "a read root is not writable");
         // Out of the sandbox nothing mounts the root read-only, so a command
-        // naming it is refused like any other path in the Jan home.
+        // naming it is refused like any other path in the Orbit home.
         let rm = format!("rm -rf {}", file.parent().unwrap().display());
         let unsandboxed = resolve_decision(
             lookup(crate::tools::SHELL_TOOL).unwrap(),
@@ -1565,7 +1565,7 @@ mod tests {
     }
 
     /// After `cd ~` a relative token names a path under the held directory,
-    /// so `cat .jan/config.toml` reaches the Jan home even though the project
+    /// so `cat .jan/config.toml` reaches the Orbit home even though the project
     /// root has no `.jan` of its own.
     #[test]
     fn a_held_shell_cwd_resolves_relative_tokens_for_the_hidden_deny() {
@@ -1618,7 +1618,7 @@ mod tests {
 
     /// The worktree exception stays keyed on the project root: a relative
     /// token that climbs out of the worktree from the held directory lands in
-    /// the Jan home and is refused, though the same token read from the
+    /// the Orbit home and is refused, though the same token read from the
     /// project root would climb above the home and pass.
     #[test]
     fn a_held_shell_cwd_resolves_relative_tokens_for_the_worktree_escape() {
@@ -1649,7 +1649,7 @@ mod tests {
     }
 
     /// A parent held in a child's worktree (an attached read root under the
-    /// Jan home, which the sandbox mounts) can still run confined commands
+    /// Orbit home, which the sandbox mounts) can still run confined commands
     /// there and leave it: every word, the command name too, resolves into
     /// the home from there, and is carved out by the same root. The rest of
     /// the home stays refused. An escalated command gets no carve-out, so
@@ -1695,7 +1695,7 @@ mod tests {
         // Nor start there with only absolute words: its start dir is in the
         // home whatever it names.
         assert_eq!(gate("/bin/true", true), start);
-        // `/proc/self/cwd` is where the command starts, not Jan's own cwd.
+        // `/proc/self/cwd` is where the command starts, not Orbit's own cwd.
         let leak = format!(
             "/usr/bin/cp /proc/self/cwd/../../../config.toml {}",
             project.join("leak").display()
@@ -1705,7 +1705,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&home);
     }
 
-    /// `/proc/self/cwd` names the shell's own start directory, not Jan's: a
+    /// `/proc/self/cwd` names the shell's own start directory, not Orbit's: a
     /// command spelling a path through it is checked as if it were relative,
     /// with or without a held directory.
     #[cfg(unix)]
@@ -1963,7 +1963,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&outside);
     }
 
-    /// A held directory swapped for a symlink into the Jan home is where an
+    /// A held directory swapped for a symlink into the Orbit home is where an
     /// escalated command would really start, so it is refused even when the
     /// command names nothing under it.
     #[cfg(unix)]

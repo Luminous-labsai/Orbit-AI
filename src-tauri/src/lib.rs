@@ -428,14 +428,14 @@ pub fn run() {
     //
     // Not in e2e builds: single-instance keys off a hardcoded /tmp socket on
     // macOS (a D-Bus name on Linux, a named mutex on Windows), none of which the
-    // test harness's HOME/XDG/TMPDIR overrides isolate. With a real Jan already running, the
+    // test harness's HOME/XDG/TMPDIR overrides isolate. With a real Orbit already running, the
     // test binary would hand over its argv and exit before the embedded
     // WebDriver server ever bound.
     #[cfg(all(desktop, not(feature = "e2e")))]
     let builder = builder.plugin(tauri_plugin_single_instance::init(|app, argv, _cwd| {
         println!("a new app instance was opened with {argv:?} and the deep link event was already triggered");
         // The second process exits right after this runs, so whatever the user
-        // expected from launching Jan again has to happen here: bring the
+        // expected from launching Orbit again has to happen here: bring the
         // running window back, even when it was minimized or hidden to the tray.
         core::system::commands::show_main_window(app);
         // when defining deep link schemes at runtime, you must also check `argv` here
@@ -566,7 +566,7 @@ pub fn run() {
                 });
             }
 
-            // Reap engines a previous Jan left running: the llama-server router of
+            // Reap engines a previous Orbit left running: the llama-server router of
             // a 0.8.4 that was updated in place, or an mlx-server whose app was
             // killed. Neither can be stopped by the version that started it.
             #[cfg(not(any(target_os = "ios", target_os = "android")))]
@@ -575,7 +575,7 @@ pub fn run() {
                 tauri::async_runtime::spawn_blocking(move || {
                     let killed = core::system::orphans::sweep_orphaned_engines(&data_folder);
                     if killed > 0 {
-                        log::warn!("Reaped {killed} engine process(es) left by a previous Jan");
+                        log::warn!("Reaped {killed} engine process(es) left by a previous Orbit");
                     }
                 });
             }
@@ -636,7 +636,7 @@ pub fn run() {
             // Not in e2e builds: on Windows `register_all` writes HKCU
             // Software\Classes\jan\shell\open\command and points it at the
             // running exe, so every run would repoint the developer's real
-            // `jan://` handler at target/debug/Jan-Desktop.exe. The registry is
+            // `jan://` handler at target/debug/Orbit-Desktop.exe. The registry is
             // outside everything the harness's env overrides can reach. (On
             // Linux it writes into `data_dir()/applications`, which XDG_DATA_HOME
             // does redirect -- but no spec opens a deep link, so skip both.)

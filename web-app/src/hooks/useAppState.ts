@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { ThreadMessage } from '@janhq/core'
+import { ThreadMessage } from '@orbit-ai/core'
 import { MCPTool } from '@/types/completion'
 import type { ExtensionTool } from '@/lib/extensions/tools'
 

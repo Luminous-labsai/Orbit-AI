@@ -48,9 +48,9 @@ if (-not $Dir) {
     $Dir = $env:JAN_INSTALL_DIR
   } else {
     # Same place as install-jan-agent.sh (and uv's Windows installer). Never the
-    # desktop app's %LOCALAPPDATA%\Programs\Jan: its updater runs the old
+    # desktop app's %LOCALAPPDATA%\Programs\Orbit: its updater runs the old
     # uninstaller, which deletes that whole directory, and up to 0.8.4 the
-    # desktop executable there was Jan.exe, which jan.exe would overwrite.
+    # desktop executable there was Orbit.exe, which jan.exe would overwrite.
     $Dir = Join-Path $env:USERPROFILE '.local\bin'
   }
 }
@@ -68,9 +68,9 @@ function ConvertTo-FullPath {
 
 # The desktop uninstaller, which every app update runs, ends with
 # `RMDir /r "$INSTDIR"`, so nothing at or under the app's directory survives,
-# and that directory may not exist yet. The app installs as Jan or Jan-<channel>
-# (Jan-nightly, Jan-beta); matching that segment rather than a bare `Jan*`
-# keeps unrelated folders such as Programs\Janus usable.
+# and that directory may not exist yet. The app installs as Orbit or Orbit-<channel>
+# (Orbit-nightly, Orbit-beta); matching that segment rather than a bare `Orbit*`
+# keeps unrelated folders such as Programs\Orbitus usable.
 function Test-DesktopAppDir {
   param([string]$Path)
   $full = ConvertTo-FullPath $Path
@@ -81,7 +81,7 @@ function Test-DesktopAppDir {
     $prefix = (ConvertTo-FullPath $root) + '\'
     if ($full.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)) {
       $segment = $full.Substring($prefix.Length).Split('\')[0]
-      if ($segment -eq 'Jan' -or $segment -like 'Jan-*') { return $true }
+      if ($segment -eq 'Orbit' -or $segment -like 'Orbit-*') { return $true }
     }
   }
   # Catches a desktop install in a custom location.
@@ -90,7 +90,7 @@ function Test-DesktopAppDir {
 }
 
 if (Test-DesktopAppDir $Dir) {
-  throw "$Dir is (or is inside) the Jan desktop app's install directory, which is deleted on every app update; choose another -Dir"
+  throw "$Dir is (or is inside) the Orbit desktop app's install directory, which is deleted on every app update; choose another -Dir"
 }
 
 if ([Environment]::Is64BitOperatingSystem -eq $false) {
@@ -158,7 +158,7 @@ function Add-ToUserPath {
   $manual = "add $Entry to your user PATH yourself (System Properties > Advanced > Environment Variables)"
   try {
     # Edit the raw registry value rather than SetEnvironmentVariable, which
-    # rewrites Path as REG_SZ with every %VAR% expanded (janhq/jan#9096).
+    # rewrites Path as REG_SZ with every %VAR% expanded (orbit-ai/jan#9096).
     $envKey = $Key.CreateSubKey('Environment')
     try {
       $raw = $envKey.GetValue('Path', $null, 'DoNotExpandEnvironmentNames')
@@ -190,7 +190,7 @@ function Add-ToUserPath {
 
 # The directory a new terminal runs `jan` from: the machine Path, then the
 # user Path, each entry expanded, PATHEXT order within a directory.
-function Find-JanOnPath {
+function Find-OrbitOnPath {
   param([string]$MachinePath, [string]$UserPath)
   $exts = @(if ($env:PATHEXT) { $env:PATHEXT -split ';' | Where-Object { $_ } } else { '.COM', '.EXE', '.BAT', '.CMD' })
   $scopes = @(@{ Name = 'system'; Value = $MachinePath }, @{ Name = 'user'; Value = $UserPath })
@@ -221,13 +221,13 @@ function Get-PathWarning {
     if ($AddToPathRequested) { return $null }
     return "$Dir is not on your PATH, so ``jan`` will not be found; re-run with -AddToPath or add it yourself"
   }
-  $winner = Find-JanOnPath -MachinePath $MachinePath -UserPath $UserPath
+  $winner = Find-OrbitOnPath -MachinePath $MachinePath -UserPath $UserPath
   if (-not $winner -or (ConvertTo-FullPath $winner.Dir) -eq $target) { return $null }
 
   $msg = "``jan`` in a new terminal will run $($winner.File), not $Dest, because $($winner.Dir) comes earlier on your $($winner.Scope) PATH. "
-  if ($winner.Dir -match '\\Programs\\Jan[^\\]*\\resources\\bin$') {
-    $msg += "Jan desktop 0.8.0-0.8.4 added that entry; remove it from your PATH as described at https://jan.ai/docs/desktop/troubleshooting#jan-is-not-recognized-after-updating-the-desktop-app"
-  } elseif ($winner.Dir -match '\\Programs\\Jan[^\\]*$') {
+  if ($winner.Dir -match '\\Programs\\Orbit[^\\]*\\resources\\bin$') {
+    $msg += "Orbit desktop 0.8.0-0.8.4 added that entry; remove it from your PATH as described at https://jan.ai/docs/desktop/troubleshooting#jan-is-not-recognized-after-updating-the-desktop-app"
+  } elseif ($winner.Dir -match '\\Programs\\Orbit[^\\]*$') {
     $msg += 'An earlier version of this installer added that entry; remove it from your PATH. The jan.exe there may be the 0.8.4 desktop app itself, so do not delete files from it.'
   } else {
     $msg += 'Remove that entry from your PATH'

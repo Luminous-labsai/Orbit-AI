@@ -1,7 +1,7 @@
 ---
 title: Slash Commands
-description: Every slash command available in the Jan Agent console.
-keywords: [Jan, Jan Agent, slash commands, commands, TUI, console]
+description: Every slash command available in the Orbit Agent console.
+keywords: [Orbit, Orbit Agent, slash commands, commands, TUI, console]
 ---
 
 import { Callout } from 'nextra/components'
@@ -73,8 +73,8 @@ See [Run modes](/docs/agent/run-modes), [Goals and todos](/docs/agent/goals-and-
 | `/model [id]` | Switch model. Bare: pick interactively. Opening the picker re-lists each provider's models once per session; <kbd>Ctrl</kbd>+<kbd>R</kbd> inside it re-lists them again on demand |
 | `/effort [low\|medium\|high]` | Set reasoning effort. Bare: show current; `low` is faster, `high` thinks deeper |
 | `/mcp` | List, toggle, add, edit, and remove MCP servers; Enter opens a server's detail screen, where you can list its tools and sign in to it |
-| `/plugin [list\|install <spec>\|remove <name>\|search [query]\|setup [name]]` | Install and manage plugins. Installation opens setup automatically: masked API-key entry, then confirmation to enable declared MCP servers and sign in when required. Bare `setup` opens a single-plugin picker; `setup <name>` resumes that plugin directly without manual MCP configuration or restarting Jan |
-| `/skills` | List every skill Jan can see from this project, with its scope (`project`, `plugin`, `user`, `built-in`), invocation flags, and whether it is disabled. A skill hidden by a same-named higher-precedence one is marked `shadowed by <scope>` |
+| `/plugin [list\|install <spec>\|remove <name>\|search [query]\|setup [name]]` | Install and manage plugins. Installation opens setup automatically: masked API-key entry, then confirmation to enable declared MCP servers and sign in when required. Bare `setup` opens a single-plugin picker; `setup <name>` resumes that plugin directly without manual MCP configuration or restarting Orbit |
+| `/skills` | List every skill Orbit can see from this project, with its scope (`project`, `plugin`, `user`, `built-in`), invocation flags, and whether it is disabled. A skill hidden by a same-named higher-precedence one is marked `shadowed by <scope>` |
 | `/reload [config\|plugin\|skills\|system-prompt]` | Re-read on-disk state into the running session without a restart (bare: all). `config` re-applies the project's `agent.toml` limits - `context_window`, `compaction_ratio`, `compaction_reserve_tokens`, `max_tokens`, `send_reasoning`, `[budget].max_tokens` - to the next run and lists what changed; the model, `[tools]`, `[provider]` and `[budget].max_usd` still need a restart. `plugin`/`skills` re-scan and rebuild the catalog, reporting added/removed/changed entries. `system-prompt` re-reads the project instructions (`AGENTS.md`, or a legacy `JAN.md` where a directory has one), which apply on the next run |
 | `/login` | Sign in to Tokamak and save the API key |
 | `/config [what you want]` | View provider config (`~/.jan/config.toml`). With words, it is `/vibe-setting` |
@@ -90,7 +90,7 @@ See [Run modes](/docs/agent/run-modes), [Goals and todos](/docs/agent/goals-and-
 
 The session's model receives the `/settings` keys (name, file, type, default, current value, what
 it does) and your sentence, in one request of its own. The conversation is not included, and
-nothing is added to it. The model answers with a list of changes. Jan checks each one with the
+nothing is added to it. The model answers with a list of changes. Orbit checks each one with the
 same rules `/settings` uses, then shows a diff:
 
 ```
@@ -108,7 +108,7 @@ each one applies:
 | Keys | Applies |
 | --- | --- |
 | `context_window`, `compaction_ratio`, `compaction_reserve_tokens`, `max_tokens`, `send_reasoning`, `budget.max_tokens` | After `/reload config`, from the next run |
-| Everything else (`max_parallel_subagents`, `tools.default`, `show_reasoning`, ...) | When Jan restarts |
+| Everything else (`max_parallel_subagents`, `tools.default`, `show_reasoning`, ...) | When Orbit restarts |
 
 - It only changes `/settings` keys. The model, providers, API keys, MCP servers and skills are out
   of scope; when a request needs one, the reply names the command to use (`/model`, `/login`, ...).

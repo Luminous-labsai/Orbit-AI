@@ -6,7 +6,7 @@ import {
   type InternalToolRegistry,
   type RAGIngestService,
   type ServiceRegistry,
-} from '@janhq/core'
+} from '@orbit-ai/core'
 
 let host: { services: ServiceRegistry; internalTools: InternalToolRegistry }
 

@@ -168,7 +168,7 @@ async fn fetch_manifest(channel: &str, timeout: Duration) -> Result<UpdateManife
 }
 
 /// One manifest GET. `signed` attaches the HMAC headers the analytics service
-/// verifies (`hmac_client::SignedRequestHeaders`) plus the `Jan-Agent` user
+/// verifies (`hmac_client::SignedRequestHeaders`) plus the `Orbit-Agent` user
 /// agent, which is what lets the backend attribute the request to this install
 /// instead of falling back to hashing the source IP.
 async fn fetch_one(

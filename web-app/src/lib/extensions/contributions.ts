@@ -16,7 +16,7 @@ import {
   type ToolContribution,
   type ToolHandler,
   type ValidatedManifest,
-} from '@janhq/extension-api'
+} from '@orbit-ai/extension-api'
 import type { L10nTables } from './l10n'
 
 export type RegisteredCommand = CommandContribution & {

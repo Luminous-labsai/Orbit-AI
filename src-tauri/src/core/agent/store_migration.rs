@@ -54,7 +54,7 @@ impl Outcome {
                 from.display()
             )),
             Outcome::Tracked { from, to } => Some(format!(
-                "{} is tracked by git, so it was not moved; Jan now reads {}. Copy what you \
+                "{} is tracked by git, so it was not moved; Orbit now reads {}. Copy what you \
                  need there, then remove {} from the repo",
                 from.display(),
                 to.display(),
@@ -294,7 +294,7 @@ mod tests {
         assert!(!project.join(".jan/agent").exists());
     }
 
-    /// Running in `$HOME` makes `<workspace>/.jan` the global Jan home, which
+    /// Running in `$HOME` makes `<workspace>/.jan` the global Orbit home, which
     /// holds `config.toml` and every other project's store.
     #[test]
     fn the_global_jan_home_is_never_migrated() {

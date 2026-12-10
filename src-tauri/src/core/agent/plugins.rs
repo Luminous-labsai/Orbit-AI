@@ -1308,7 +1308,7 @@ mod tests {
             "commit",
             "-m",
             "init",
-            "--author=Jan Test <test@jan.ai>",
+            "--author=Orbit Test <test@jan.ai>",
         ])
         .unwrap();
         repo

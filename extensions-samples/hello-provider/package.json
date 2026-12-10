@@ -1,10 +1,10 @@
 {
-  "name": "@janhq/sample-hello-provider",
+  "name": "@orbit-ai/sample-hello-provider",
   "version": "0.1.0",
   "private": true,
-  "description": "Sample Jan extension: a command, a setting, a status item, a tool and a model provider, run in a worker",
+  "description": "Sample Orbit extension: a command, a setting, a status item, a tool and a model provider, run in a worker",
   "license": "Apache-2.0",
-  "author": "Jan <service@jan.ai>",
+  "author": "Orbit <service@jan.ai>",
   "type": "module",
   "main": "dist/index.js",
   "engines": {
@@ -14,7 +14,7 @@
     "id": "jan-samples.hello-provider",
     "displayName": "Hello Provider",
     "description": "Shows every contribution point a worker extension can use.",
-    "publisher": "Jan",
+    "publisher": "Orbit",
     "apiVersion": "^1.0.0",
     "main": "dist/index.js",
     "permissions": [
@@ -109,8 +109,8 @@
     "test": "vitest run"
   },
   "devDependencies": {
-    "@janhq/extension-api": "workspace:*",
-    "@janhq/extension-runtime": "workspace:*",
+    "@orbit-ai/extension-api": "workspace:*",
+    "@orbit-ai/extension-runtime": "workspace:*",
     "@types/node": "^22.10.0",
     "rolldown": "1.0.0-beta.1",
     "typescript": "5.9.2",

@@ -1,5 +1,5 @@
 # Guards the release-update feeds that the in-app updater polls
-# (apps.jan.ai/update-check for stable, delta.jan.ai/nightly/latest.json for
+# (orbit-ai.app/update-check for stable, delta.jan.ai/nightly/latest.json for
 # nightly). The updater only fires when the feed is well-formed -- semver
 # version, one manifest entry per shipped platform, live asset URLs, valid
 # signatures -- and any drift silently disables the update prompt for part of
@@ -23,7 +23,7 @@
 # checker push cannot eat an in-flight nightly verification.
 #
 # Scope limit worth knowing: the live mode probes the feeds this script lists --
-# apps.jan.ai/update-check and delta.jan.ai/nightly/latest.json. Nightly builds
+# orbit-ai.app/update-check and delta.jan.ai/nightly/latest.json. Nightly builds
 # point the updater at apps-nightly.jan.ai/update-check first, and stable has a
 # GitHub releases fallback (tauri.conf.json); neither is probed here yet.
 #

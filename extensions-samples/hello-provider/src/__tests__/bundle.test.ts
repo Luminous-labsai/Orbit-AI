@@ -1,19 +1,19 @@
 // The built dist/index.js (vitest.global-setup.mjs rebuilds it) against the
-// bundle contract: one IIFE assigning `JanExtension`, nothing imported at
+// bundle contract: one IIFE assigning `OrbitExtension`, nothing imported at
 // runtime, and it boots behind the real prelude (SES lockdown included) in
 // the worker sandbox.
 import { readFileSync } from 'node:fs'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { validateManifest, type ValidatedManifest } from '@janhq/extension-api'
+import { validateManifest, type ValidatedManifest } from '@orbit-ai/extension-api'
 import {
   Endpoint,
   assertBundleShape,
   composeWorkerSource,
   workerTransport,
   type ControlMessage,
-} from '@janhq/extension-runtime'
-import prelude from '@janhq/extension-runtime/prelude-source'
-import { runInSandbox } from '@janhq/extension-runtime/testing'
+} from '@orbit-ai/extension-runtime'
+import prelude from '@orbit-ai/extension-runtime/prelude-source'
+import { runInSandbox } from '@orbit-ai/extension-runtime/testing'
 
 const root = new URL('../../', import.meta.url)
 const bundle = readFileSync(new URL('dist/index.js', root), 'utf8')
@@ -33,9 +33,9 @@ afterEach(() => {
 
 describe('hello-provider bundle', () => {
   it('is a single IIFE with no runtime imports', () => {
-    // The host refuses anything but one top-level `var JanExtension = ...`.
+    // The host refuses anything but one top-level `var OrbitExtension = ...`.
     expect(() => assertBundleShape(bundle)).not.toThrow()
-    expect(bundle).toMatch(/^var JanExtension = \(function/m)
+    expect(bundle).toMatch(/^var OrbitExtension = \(function/m)
     expect(bundle).not.toMatch(/\bimport\s*[({"'*]|\brequire\s*\(|^export\b/m)
   })
 

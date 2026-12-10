@@ -5,7 +5,7 @@ import { Card } from '@/containers/Card'
 import { useTranslation } from '@/i18n/react-i18next-compat'
 import { useLocalize } from '@/lib/extensions/l10n'
 import { getExtensionHost, type HostedExtension } from '@/lib/extensions/host'
-import type { ValidatedManifest } from '@janhq/extension-api'
+import type { ValidatedManifest } from '@orbit-ai/extension-api'
 import { ExtensionSettingsForm } from './ExtensionSettingsForm'
 import { errorMessage } from './useExtensions'
 

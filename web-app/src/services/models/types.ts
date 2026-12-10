@@ -2,9 +2,9 @@
  * Models Service Types
  */
 
-import { SessionInfo, modelInfo, ThreadMessage, UnloadResult } from '@janhq/core'
-import type { SpecDraftKind } from '@janhq/core'
-import { Model as CoreModel } from '@janhq/core'
+import { SessionInfo, modelInfo, ThreadMessage, UnloadResult } from '@orbit-ai/core'
+import type { SpecDraftKind } from '@orbit-ai/core'
+import { Model as CoreModel } from '@orbit-ai/core'
 
 // Types for model catalog
 export interface ModelQuant {
@@ -111,7 +111,7 @@ export interface ModelsService {
   getModelContextLimit(modelId: string, provider: string): Promise<number | undefined>
   fetchModels(): Promise<modelInfo[]>
   fetchModelCatalog(): Promise<ModelCatalog>
-  fetchLatestJanModel(): Promise<CatalogModel | null>
+  fetchLatestOrbitModel(): Promise<CatalogModel | null>
   fetchHuggingFaceRepo(
     repoId: string,
     hfToken?: string

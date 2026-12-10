@@ -229,7 +229,7 @@ describe('chat critical path', () => {
 
     // Opening this menu is the one genuinely awkward interaction in the suite,
     // and both halves of the awkwardness come from the embedded driver rather
-    // than from Jan.
+    // than from Orbit.
     //
     // The driver has no real input: dispatch_pointer_event() builds a MouseEvent
     // in JS and dispatches it at the coordinates, and click_element() is

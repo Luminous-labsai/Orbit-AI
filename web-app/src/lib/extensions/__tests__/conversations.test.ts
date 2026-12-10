@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { MessageInfo, PermissionString } from '@janhq/extension-api'
+import type { MessageInfo, PermissionString } from '@orbit-ai/extension-api'
 import { TEMPORARY_CHAT_ID } from '@/constants/chat'
 import { DefaultMessagesService } from '@/services/messages/default'
 import { DefaultThreadsService } from '@/services/threads/default'

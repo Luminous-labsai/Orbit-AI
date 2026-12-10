@@ -7,7 +7,7 @@ import '@testing-library/jest-dom'
 const hoisted = vi.hoisted(() => ({
   janModel: null as any,
   metadataError: null as any,
-  fetchLatestJanModel: vi.fn(),
+  fetchLatestOrbitModel: vi.fn(),
   downloadStore: {
     downloads: {} as Record<string, any>,
     localDownloadingModels: new Set<string>(),
@@ -63,11 +63,11 @@ vi.mock('@/hooks/useServiceHub', () => {
   return { useServiceHub: stub, getServiceHub: stub }
 })
 
-vi.mock('@/hooks/useLatestJanModel', () => ({
-  useLatestJanModel: () => ({
+vi.mock('@/hooks/useLatestOrbitModel', () => ({
+  useLatestOrbitModel: () => ({
     model: hoisted.janModel,
     error: hoisted.metadataError,
-    fetchLatestJanModel: hoisted.fetchLatestJanModel,
+    fetchLatestOrbitModel: hoisted.fetchLatestOrbitModel,
   }),
 }))
 
@@ -94,7 +94,7 @@ vi.mock('@tanstack/react-router', () => ({
   useNavigate: () => hoisted.navigateMock,
 }))
 
-vi.mock('@janhq/core', () => ({
+vi.mock('@orbit-ai/core', () => ({
   AppEvent: { onModelImported: 'onModelImported' },
   DownloadEvent: { onFileDownloadSuccess: 'onFileDownloadSuccess' },
   events: {
@@ -141,7 +141,7 @@ import SetupScreen from '../SetupScreen'
 
 const sampleModel = {
   model_name: 'jan-model',
-  display_name: 'Jan Model',
+  display_name: 'Orbit Model',
   quants: [
     { model_id: 'jan-q4_k_m', path: '/models/q4', file_size: '2 GB' },
     { model_id: 'jan-q8_0', path: '/models/q8', file_size: '4 GB' },
@@ -223,9 +223,9 @@ describe('SetupScreen', () => {
     expect(screen.getByTestId('header-page')).toBeInTheDocument()
   })
 
-  it('calls fetchLatestJanModel on mount', async () => {
+  it('calls fetchLatestOrbitModel on mount', async () => {
     await renderStarted()
-    expect(hoisted.fetchLatestJanModel).toHaveBeenCalledWith(true)
+    expect(hoisted.fetchLatestOrbitModel).toHaveBeenCalledWith(true)
   })
 
   it('runs the engine and embedding probes on mount', async () => {
@@ -236,7 +236,7 @@ describe('SetupScreen', () => {
 
   it('routes all visible copy through i18n', async () => {
     await renderStarted()
-    expect(screen.queryByText('Hey, welcome to Jan!')).not.toBeInTheDocument()
+    expect(screen.queryByText('Hey, welcome to Orbit!')).not.toBeInTheDocument()
     expect(screen.queryByText('Recommended model')).not.toBeInTheDocument()
     expect(screen.queryByText('Download')).not.toBeInTheDocument()
   })

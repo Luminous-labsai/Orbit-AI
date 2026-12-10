@@ -1,10 +1,10 @@
 ---
-title: Jan Data Folder
-description: A guide to Jan's data structure.
+title: Orbit Data Folder
+description: A guide to Orbit's data structure.
 sidebar_position: 2
 keywords:
   [
-    Jan,
+    Orbit,
     Customizable Intelligence, LLM,
     local AI,
     privacy focus,
@@ -24,32 +24,32 @@ import { Callout, Steps } from 'nextra/components'
 import { Settings, FolderOpen } from 'lucide-react'
 
 
-# Jan Data Folder
-Jan stores your data locally in JSON format. Your data is yours alone.
+# Orbit Data Folder
+Orbit stores your data locally in JSON format. Your data is yours alone.
 
-## Open Jan Data Folder
+## Open Orbit Data Folder
 
-Via Jan:
+Via Orbit:
 1. Settings (<Settings width={16} height={16} style={{display:"inline"}}/>) > General > App Logs
 2. Click **Open Logs**
 
-![Open Jan Data Folder](./_assets/server-troubleshooting.png)
+![Open Orbit Data Folder](./_assets/server-troubleshooting.png)
 
 Via Terminal:
 
 ```bash
 # Windows
-cd %APPDATA%/Jan/data
+cd %APPDATA%/Orbit/data
 
 # Mac
-cd ~/Library/Application\ Support/Jan/data
+cd ~/Library/Application\ Support/Orbit/data
 
 # Linux (default — resolves via XDG_DATA_HOME)
-cd ~/.local/share/Jan/data
+cd ~/.local/share/Orbit/data
 ```
 
 <Callout type="info">
-The data folder location can be customised from **Settings > General > Jan Data Folder**. Once changed, the path above no longer applies — check the Settings page for the active location.
+The data folder location can be customised from **Settings > General > Orbit Data Folder**. Once changed, the path above no longer applies — check the Settings page for the active location.
 </Callout>
 
 ## Directory Structure
@@ -93,7 +93,7 @@ Inside the data folder you will typically find:
 
 ### `agent-workspace/`
 The agent workspace, shared by the [Cowork](/docs/desktop/cowork) surface
-(`nightly` channel only) and the [Jan Agent](/docs/agent). Memories (`memory/`),
+(`nightly` channel only) and the [Orbit Agent](/docs/agent). Memories (`memory/`),
 skills (`skills/`), and saved subagent definitions (`subagents/`) live here
 permanently. Each Cowork task and each chat thread that uses agent tools gets
 a sandbox under `threads/<thread_id>/` - the agent can only write inside its
@@ -114,8 +114,8 @@ Where AI personalities live. The default one (`/assistants/jan/`):
   "id": "jan",
   "object": "assistant",
   "created_at": 1750945742.536,
-  "name": "Jan",
-  "description": "Jan is a helpful AI assistant that can use tools and help complete tasks for its users.",
+  "name": "Orbit",
+  "description": "Orbit is a helpful AI assistant that can use tools and help complete tasks for its users.",
   "model": "*",
   "instructions": "You have access to a set of tools to help you answer the user’s question. You can use only one tool per message, and you’ll receive the result of that tool in the user’s next response. To complete a task, use tools step by step—each step should be guided by the outcome of the previous one.\nTool Usage Rules:\n1. Always provide the correct values as arguments when using tools. Do not pass variable names—use actual values instead.\n2. You may perform multiple tool steps to complete a task.\n3. Avoid repeating a tool call with exactly the same parameters to prevent infinite loops.",
   "tools": [
@@ -143,7 +143,7 @@ Parameters:
 | avatar                 | Assistant image                                              | string  | None    |
 | object                 | OpenAI API compatibility marker                              | string  | None    |
 | created_at             | Creation timestamp                                          | string  | None    |
-| name                   | Display name                                                | string  | Jan     |
+| name                   | Display name                                                | string  | Orbit     |
 | description            | Role description                                            | string  | Default |
 | model                  | Allowed models (* = all)                                    | string  | *       |
 | instructions           | Default thread instructions                                 | string  | None    |
@@ -165,15 +165,15 @@ extensions are part of the app and are not stored here.
 - `extensions.json`: what is installed, from where, the active and previous
   version, the permissions you granted, and whether safe mode is on. Manage it
   from **Settings > Extensions** rather than by hand; an unreadable file is moved
-  aside to `extensions.json.corrupt-<timestamp>` and Jan starts with an empty list.
-  The list and the `@janhq/` folders that older versions of Jan kept here for
+  aside to `extensions.json.corrupt-<timestamp>` and Orbit starts with an empty list.
+  The list and the `@orbit-ai/` folders that older versions of Orbit kept here for
   their built-in extensions are removed on the first launch after an upgrade.
 - `sources.json`: the index sources you added, with their pinned public keys.
 - `<extension_id>/<version>/`: the unpacked package of the active version and,
   after an update, the previous one kept for rollback.
 - `.staging/`: packages being checked or waiting for your consent.
 
-Settings of extensions are stored with Jan's other settings (secret ones in the
+Settings of extensions are stored with Orbit's other settings (secret ones in the
 OS keyring). A factory reset removes this folder.
 
 ### `logs/`
@@ -186,8 +186,8 @@ Debugging headquarters (`/logs/app.log`):
 Installed models, organised per engine. Each model has its own `model.yml`:
 
 ```yaml
-model_path: llamacpp/models/janhq/Jan-v3-4B-base-instruct-gguf/Jan-v3-4b-base-instruct-Q4_K_XL.gguf
-name: Jan-v3-4B-base-instruct-gguf
+model_path: llamacpp/models/orbit-ai/Orbit-v3-4B-base-instruct-gguf/Orbit-v3-4b-base-instruct-Q4_K_XL.gguf
+name: Orbit-v3-4B-base-instruct-gguf
 size_bytes: 2999182272
 embedding: false
 model_sha256: 1dc700f26bfb10e53d1b2daebd86d4c5f2accc50fe13acd863c59453f9abfa48
@@ -220,7 +220,7 @@ Chat archive. Each thread (`/threads/jan_unixstamp/`) contains:
         "avatar": "👋",
         "id": "jan",
         "instructions": "You have access to a set of tools to help you answer the user's question. You can use only one tool per message, and you'll receive the result of that tool in the user's next response. To complete a task, use tools step by step—each step should be guided by the outcome of the previous one.\nTool Usage Rules:\n1. Always provide the correct values as arguments when using tools. Do not pass variable names—use actual values instead.\n2. You may perform multiple tool steps to complete a task.\n3. Avoid repeating a tool call with exactly the same parameters to prevent infinite loops.",
-        "name": "Jan",
+        "name": "Orbit",
         "parameters": ""
       },
       "tokenSpeed": {
@@ -254,6 +254,6 @@ Chat archive. Each thread (`/threads/jan_unixstamp/`) contains:
 
 
 
-## Delete Jan Data
+## Delete Orbit Data
 Uninstall guides: [Mac](/docs/desktop/install/mac#step-2-clean-up-data-optional),
 [Windows](/docs/desktop/install/windows#step-2-handle-jan-data), or [Linux](docs/desktop/install/linux#uninstall-jan).

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import type { PermissionString } from '@janhq/extension-api'
+import type { PermissionString } from '@orbit-ai/extension-api'
 import { toast } from 'sonner'
 import { useTranslation } from '@/i18n/react-i18next-compat'
 import { localize } from '@/lib/extensions/l10n'

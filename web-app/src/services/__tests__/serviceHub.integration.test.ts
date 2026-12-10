@@ -16,8 +16,8 @@ vi.mock('@jan/extensions-web', () => ({
   WEB_EXTENSIONS: {}
 }))
 
-// Mock @janhq/core EngineManager to prevent initialization issues
-vi.mock('@janhq/core', () => ({
+// Mock @orbit-ai/core EngineManager to prevent initialization issues
+vi.mock('@orbit-ai/core', () => ({
   EngineManager: {
     instance: vi.fn(() => ({
       engines: new Map()

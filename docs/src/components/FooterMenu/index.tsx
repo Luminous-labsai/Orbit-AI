@@ -19,10 +19,10 @@ const FOOTER_MENUS: FooterMenu[] = [
     title: 'Product',
     links: [
       {
-        name: 'Jan Desktop',
+        name: 'Orbit Desktop',
         href: '/docs/desktop/quickstart',
       },
-      { name: 'Jan Agent', href: '/docs/agent/quickstart' },
+      { name: 'Orbit Agent', href: '/docs/agent/quickstart' },
     ],
   },
   {
@@ -49,7 +49,7 @@ const FOOTER_MENUS: FooterMenu[] = [
         href: 'https://discord.com/invite/FTk2MvZwJH',
         external: true,
       },
-      { name: 'GitHub', href: 'https://github.com/janhq/jan', external: true },
+      { name: 'GitHub', href: 'https://github.com/orbit-ai/jan', external: true },
       {
         name: 'LinkedIn',
         href: 'https://www.linkedin.com/company/opensuperintelligence',
@@ -125,9 +125,9 @@ export default function Footer() {
             )
           })}
 
-          {/* Jan Logo — first on mobile (brand → nav → legal), right column on desktop */}
+          {/* Orbit Logo — first on mobile (brand → nav → legal), right column on desktop */}
           <div className="order-first mb-6 lg:order-none lg:mb-0 lg:col-span-2 lg:text-right">
-            <h2 className="text-[52px] font-bold leading-none">Jan</h2>
+            <h2 className="text-[52px] font-bold leading-none">Orbit</h2>
           </div>
         </div>
 

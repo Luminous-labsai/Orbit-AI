@@ -3,7 +3,7 @@ import { twMerge } from 'tailwind-merge'
 import type { Node, Position } from 'unist'
 import type { Code, Paragraph, Parent, Text } from 'mdast'
 import { visit } from 'unist-util-visit'
-import { EngineManager } from '@janhq/core'
+import { EngineManager } from '@orbit-ai/core'
 import path from 'path'
 import type { VFile } from 'vfile'
 
@@ -176,7 +176,7 @@ export const getProviderTitle = (
     return provider.display_name || getProviderTitle(provider.provider)
   switch (provider) {
     case 'jan':
-      return 'Jan'
+      return 'Orbit'
     case 'llamacpp':
       return 'Llama.cpp'
     case 'mlx':

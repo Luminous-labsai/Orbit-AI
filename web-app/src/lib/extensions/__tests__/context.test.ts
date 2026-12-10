@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { ConversationsApi, PermissionString } from '@janhq/extension-api'
-import { Emitter } from '@janhq/extension-api'
+import type { ConversationsApi, PermissionString } from '@orbit-ai/extension-api'
+import { Emitter } from '@orbit-ai/extension-api'
 import { ContributionStore } from '../contributions'
 import { createContext, type ContextDeps } from '../context'
 import { PermissionDispatcher } from '../dispatcher'

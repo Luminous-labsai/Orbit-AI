@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { TauriHardwareService } from '../hardware/tauri'
 import { HardwareData, SystemUsage } from '@/hooks/useHardware'
-import { getSystemInfo, getSystemUsage } from '@janhq/tauri-plugin-hardware-api'
+import { getSystemInfo, getSystemUsage } from '@orbit-ai/tauri-plugin-hardware-api'
 
-vi.mock('@janhq/tauri-plugin-hardware-api', () => ({
+vi.mock('@orbit-ai/tauri-plugin-hardware-api', () => ({
   getSystemInfo: vi.fn(),
   getSystemUsage: vi.fn(),
   refreshSystemInfo: vi.fn(),

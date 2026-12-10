@@ -3,7 +3,7 @@ import type {
   CommandContext,
   MenuLocation,
   WhenClause,
-} from '@janhq/extension-api'
+} from '@orbit-ai/extension-api'
 import { own, useContributions } from '@/lib/extensions/contributions'
 import { useLocalize } from '@/lib/extensions/l10n'
 import { useMessages } from '@/hooks/useMessages'

@@ -30,12 +30,12 @@ if (scenario === 'migration' && (!process.env.JAN_E2E_HOME || !['1', '2'].includ
 //   Windows FOLDERID_RoamingAppData                    -> nothing
 //
 // Windows has no lever of its own -- `dirs` goes straight to the known-folder
-// API, which takes no environment input -- so Jan reads `JAN_DATA_ROOT` ahead of
+// API, which takes no environment input -- so Orbit reads `JAN_DATA_ROOT` ahead of
 // it, and isolationEnv() sets that variable there. `paths.rs` honours it on all
 // three platforms, but the harness sets it only on Windows: macOS and Linux
 // already have a lever, and pushing them down the override branch would stop the
 // suite exercising the `dirs` lookup a real user actually gets. See
-// src-tauri/src/core/app/paths.rs for why the variable is Jan's own rather than
+// src-tauri/src/core/app/paths.rs for why the variable is Orbit's own rather than
 // `%APPDATA%`, and isolationEnv() for what is still not isolated on Windows.
 
 const repoRoot = resolve(import.meta.dirname, '..')
@@ -45,7 +45,7 @@ const repoRoot = resolve(import.meta.dirname, '..')
 const appBinary = join(
   repoRoot,
   'src-tauri/target/debug',
-  process.platform === 'win32' ? 'Jan-Desktop.exe' : 'Jan-Desktop'
+  process.platform === 'win32' ? 'Orbit-Desktop.exe' : 'Orbit-Desktop'
 )
 
 // Fail here rather than 2 minutes later inside a driver-connection retry loop,
@@ -58,7 +58,7 @@ if (!existsSync(appBinary)) {
 }
 
 // A throwaway profile per run, which is what keeps the suite away from the
-// developer's real Jan data. See isolationEnv() for the variables that confine
+// developer's real Orbit data. See isolationEnv() for the variables that confine
 // the app to it -- HOME alone is not sufficient on Linux.
 //
 // Deliberately NOT using JAN_DATA_FOLDER, which despite the name is a different
@@ -94,7 +94,7 @@ if (ownsTestHome) {
   // Cleanup on process exit rather than in onComplete: wdio runs user
   // onComplete hooks BEFORE service onComplete hooks (@wdio/cli, "user hooks
   // are run before service hooks"), and the tauri service's hook is what kills
-  // the app. Removing the tree from onComplete would race a live Jan process
+  // the app. Removing the tree from onComplete would race a live Orbit process
   // that still holds store/log handles -- which can throw EBUSY (force: true
   // only swallows ENOENT) or let the app recreate paths under the deleted tree.
   //
@@ -339,7 +339,7 @@ export const config: WebdriverIO.Config = {
   // afterCommand treats a successful, non-internal `switchToWindow` as the user
   // taking charge of window selection and suppresses focus recovery for the rest
   // of the session -- so switching to the handle we are already on is a no-op
-  // that turns the probe off. Jan runs a single window under test, so there is
+  // that turns the probe off. Orbit runs a single window under test, so there is
   // nothing for the recovery to recover.
   //
   // `before` runs once per worker, before any spec file.
@@ -357,7 +357,7 @@ export const config: WebdriverIO.Config = {
   // and an expensive one to chase.
   //
   // Two ways to get there, both ordinary: a second `yarn test` in another
-  // terminal, or an orphaned Jan-Desktop from a hard-killed run (the service
+  // terminal, or an orphaned Orbit-Desktop from a hard-killed run (the service
   // spawns with detached:false, which does not tie the child's lifetime to the
   // launcher's -- SIGKILL the launcher and the app survives holding the port).
   //
@@ -375,11 +375,11 @@ export const config: WebdriverIO.Config = {
       `something is already listening on 127.0.0.1:${driverPort}, the port the ` +
         'embedded WebDriver server uses. This run would drive that process ' +
         'instead of the app it launches. Most likely another e2e run is in ' +
-        'progress, or a previous one was killed and left Jan-Desktop alive ' +
+        'progress, or a previous one was killed and left Orbit-Desktop alive ' +
         `(\`${
           process.platform === 'win32'
-            ? 'taskkill /IM Jan-Desktop.exe /F'
-            : 'pkill -f Jan-Desktop'
+            ? 'taskkill /IM Orbit-Desktop.exe /F'
+            : 'pkill -f Orbit-Desktop'
         }\`). To use a different port instead, set TAURI_WEBDRIVER_PORT.`
     )
   },

@@ -800,7 +800,7 @@ fn chat_folder_record(
 /// A writable attached folder (Cowork's shared folder) is the workspace root
 /// itself, not merely a reachable side root: relative paths resolve against the
 /// root, so with the ephemeral sandbox as the root a bare `deck.html` lands in
-/// the Jan data folder instead of the directory the user selected (#8882).
+/// the Orbit data folder instead of the directory the user selected (#8882).
 ///
 /// Promoting the folder changes only where an unqualified path resolves, never
 /// what is reachable: the sandbox stays a read+write side root, so the agent's
@@ -1036,7 +1036,7 @@ async fn execute_tool_inner(
         }
         // No held shell cwd here, so `HiddenShellCwd` never comes up.
         Decision::HardDeny(gate::DenyReason::Hidden | gate::DenyReason::HiddenShellCwd) => {
-            return Err(format!("tool '{name}' is denied: the Jan home (~/.jan) is hidden").into());
+            return Err(format!("tool '{name}' is denied: the Orbit home (~/.jan) is hidden").into());
         }
         Decision::HardDeny(gate::DenyReason::TooComplex) => {
             return Err(format!(
@@ -1351,7 +1351,7 @@ mod tests {
     /// Chunks recorded by [`test_sink`]: monotonic `(seq, call_id, text)`.
     type SeenChunks = Arc<Mutex<Vec<(u64, Option<String>, String)>>>;
 
-    /// A temp dir standing in for the Jan data folder.
+    /// A temp dir standing in for the Orbit data folder.
     fn unique_data_folder() -> PathBuf {
         let n = COUNTER.fetch_add(1, Ordering::SeqCst);
         std::env::temp_dir().join(format!("jan_cmd_test_{}_{}", std::process::id(), n))
@@ -2421,7 +2421,7 @@ mod tests {
 
     /// #8882: a writable attached folder is the workspace root, so a *relative*
     /// path resolves into the directory the user selected -- not the ephemeral
-    /// sandbox under the Jan data folder.
+    /// sandbox under the Orbit data folder.
     #[tokio::test]
     async fn a_writable_attachment_is_the_root_for_relative_paths() {
         let data = unique_data_folder();

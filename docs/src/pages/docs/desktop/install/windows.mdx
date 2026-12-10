@@ -1,11 +1,11 @@
 ---
 title: Windows
-description: Download Jan on Windows to run AI models locally. Jan is a free, open-source ChatGPT alternative to run offline.
+description: Download Orbit on Windows to run AI models locally. Orbit is a free, open-source ChatGPT alternative to run offline.
 keywords:
   [
-    Jan,
+    Orbit,
     Customizable Intelligence, LLM,
-    Jan on Windows,
+    Orbit on Windows,
     local AI,
     privacy focus,
     free and open source,
@@ -22,8 +22,8 @@ keywords:
 twitter:
   card: summary_large_image
   site: "@jandotai"
-  title: "Jan on Windows"
-  description: "Download Jan on Windows to run AI models locally. Jan is a free, open-source ChatGPT alternative to run offline."
+  title: "Orbit on Windows"
+  description: "Download Orbit on Windows to run AI models locally. Orbit is a free, open-source ChatGPT alternative to run offline."
 ---
 
 import { Tabs, Callout, Steps } from 'nextra/components'
@@ -32,15 +32,15 @@ import { DownloadButton } from '@/components/DownloadButton'
 
 
 # Windows Installation
-Jan runs on Windows 10 and higher, supporting NVIDIA, AMD, and Intel Arc GPUs.
+Orbit runs on Windows 10 and higher, supporting NVIDIA, AMD, and Intel Arc GPUs.
 
-## Install Jan
+## Install Orbit
 
 <Steps>
 
 ### Download
 
-<DownloadButton href="https://app.jan.ai/download/latest/win-x64">Download Jan for Windows (x64)</DownloadButton>
+<DownloadButton href="https://app.jan.ai/download/latest/win-x64">Download Orbit for Windows (x64)</DownloadButton>
 
 On a Windows on ARM PC, get the **ARM64** installer from the [download page](/download) instead.
 
@@ -48,7 +48,7 @@ On a Windows on ARM PC, get the **ARM64** installer from the [download page](/do
 
 1. Run the downloaded `.exe` file
 2. Wait for installation to complete
-3. Launch Jan
+3. Launch Orbit
 
 </Steps>
 
@@ -60,17 +60,17 @@ On a Windows on ARM PC, get the **ARM64** installer from the [download page](/do
 - **GPU:** 6GB VRAM minimum for NVIDIA, AMD, or Intel Arc GPUs
 - **Storage:** 10GB free space minimum
 
-## Jan Data Folder
+## Orbit Data Folder
 
-Jan stores all your data locally — downloaded models, conversation threads, settings, and logs generated from using the app. Nothing is sent to the cloud.
+Orbit stores all your data locally — downloaded models, conversation threads, settings, and logs generated from using the app. Nothing is sent to the cloud.
 
 Default location:
 
 ```sh
-~\Users\<YourUsername>\AppData\Roaming\Jan\data
+~\Users\<YourUsername>\AppData\Roaming\Orbit\data
 ```
 
-See [Jan Data Folder](/docs/desktop/data-folder) for details.
+See [Orbit Data Folder](/docs/desktop/data-folder) for details.
 
 
 ## GPU Acceleration
@@ -115,7 +115,7 @@ and toggle the **ON** switch if not enabled.
 
 <Tabs.Tab>
 
-Jan's built-in engine runs AMD GPUs through **Vulkan**. For ROCm acceleration you can run llama.cpp's own HIP build next to Jan and connect it as a custom endpoint; it often performs better than Vulkan on supported AMD GPUs.
+Orbit's built-in engine runs AMD GPUs through **Vulkan**. For ROCm acceleration you can run llama.cpp's own HIP build next to Orbit and connect it as a custom endpoint; it often performs better than Vulkan on supported AMD GPUs.
 
 <Steps>
 
@@ -146,19 +146,19 @@ Verify your AMD GPU is recognized:
 hipInfo
 ```
 
-**3. Run llama.cpp's HIP build and connect it to Jan**
+**3. Run llama.cpp's HIP build and connect it to Orbit**
 
-Jan's built-in engine does not include HIP. Download it from the official llama.cpp releases and run it yourself:
+Orbit's built-in engine does not include HIP. Download it from the official llama.cpp releases and run it yourself:
 
 1. Go to the [llama.cpp releases page](https://github.com/ggml-org/llama.cpp/releases)
 2. Download the latest release with `hip` in the filename (e.g., `llama-<version>-bin-win-hip-x64.zip`)
 3. Extract the downloaded archive
-4. Start `llama-server` from it with your model and add it to Jan as a custom provider, as described in [Use a different llama.cpp version](/docs/desktop/remote-models/custom-endpoint#use-a-different-llamacpp-version)
+4. Start `llama-server` from it with your model and add it to Orbit as a custom provider, as described in [Use a different llama.cpp version](/docs/desktop/remote-models/custom-endpoint#use-a-different-llamacpp-version)
 
 </Steps>
 
 <Callout type="info">
-The HIP build requires a compatible AMD GPU (RX 6000 series or newer recommended) and ROCm installed. If you encounter issues, use Jan's built-in engine, which runs on Vulkan.
+The HIP build requires a compatible AMD GPU (RX 6000 series or newer recommended) and ROCm installed. If you encounter issues, use Orbit's built-in engine, which runs on Vulkan.
 </Callout>
 
 </Tabs.Tab>
@@ -172,7 +172,7 @@ and toggle the **ON** switch if not enabled.
 </Tabs>
 
 
-## Uninstall Jan
+## Uninstall Orbit
 
 <Steps>
 
@@ -181,7 +181,7 @@ and toggle the **ON** switch if not enabled.
 1. Open **Control Panels**
 2. Go to **Programs** section
 3. Click **Uninstall Program**
-4. Search for **Jan**
+4. Search for **Orbit**
 5. Click the **Three Dots Icon** > **Uninstall**
 6. Click **Uninstall** again to confirm
 7. Click **OK**
@@ -191,13 +191,13 @@ and toggle the **ON** switch if not enabled.
 Remove app data:
 
 1. Navigate to `C:\Users\[username]\AppData\Roaming`
-2. Delete Jan folder
+2. Delete Orbit folder
 
 or via **Terminal**:
 
 ```sh
 cd C:\Users\%USERNAME%\AppData\Roaming
-rmdir /S Jan
+rmdir /S Orbit
 ```
 </Steps>
 

@@ -1,4 +1,4 @@
-//! Installs, verifies and serves runtime Jan extensions.
+//! Installs, verifies and serves runtime Orbit extensions.
 //!
 //! The pure modules ([`bundle`], [`integrity`], [`manifest`], [`registry`],
 //! [`sources`], [`index`]) take paths and bytes and need no `AppHandle`;
@@ -6,7 +6,7 @@
 //! [`state::ExtensionsState`], so the whole pipeline is tested without a
 //! Tauri runtime. The `tauri` feature adds the command surface.
 //!
-//! Jan ships no index URL and no key: catalogs come only from index sources
+//! Orbit ships no index URL and no key: catalogs come only from index sources
 //! the user adds.
 
 pub mod bundle;

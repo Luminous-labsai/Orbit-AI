@@ -9,7 +9,7 @@ import {
   type DiagnosticsEvent,
   type DiagnosticsFamilyStatus,
   type DiagnosticsPreset,
-} from '@janhq/tauri-plugin-llamacpp-api'
+} from '@orbit-ai/tauri-plugin-llamacpp-api'
 
 /**
  * Non-failing cases kept for the detail table. Failures are always kept in

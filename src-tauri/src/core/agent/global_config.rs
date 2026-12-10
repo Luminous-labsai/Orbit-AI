@@ -1,5 +1,5 @@
-//! User-wide `~/.jan/config.toml` provider config. Lets Jan Agent run
-//! standalone (no Jan Desktop) with credentials scoped to the whole user, not
+//! User-wide `~/.jan/config.toml` provider config. Lets Orbit Agent run
+//! standalone (no Orbit Desktop) with credentials scoped to the whole user, not
 //! just one project. Optional: a missing file yields an empty provider set,
 //! not an error.
 
@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::core::state::ProviderConfig;
 
-const GLOBAL_CONFIG_TEMPLATE: &str = r#"# Jan Agent global provider config.
+const GLOBAL_CONFIG_TEMPLATE: &str = r#"# Orbit Agent global provider config.
 # Applies to every project unless overridden by that project's
 # agent.toml [provider] section (~/.jan/projects/<project>/agent.toml).
 #
@@ -54,7 +54,7 @@ const GLOBAL_CONFIG_TEMPLATE: &str = r#"# Jan Agent global provider config.
 #                                     # /terminal-setup when this terminal is
 #                                     # dropping Shift+Enter or Option+Delete.
 #                                     # On by default
-# claude_code_alias = false             # allow Jan to reuse Claude Code's
+# claude_code_alias = false             # allow Orbit to reuse Claude Code's
 #                                     # keychain login; on by default
 # hide_secrets = true                 # replace secret-named env values, URL
 #                                     # passwords and credential-shaped tokens
@@ -178,8 +178,8 @@ struct GlobalConfigToml {
     /// for the check to know it was answered.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     terminal_hint: Option<bool>,
-    /// Allow Jan to reuse Claude Code's keychain login. `None` = the default,
-    /// on; set false to keep Jan from reading or refreshing that credential.
+    /// Allow Orbit to reuse Claude Code's keychain login. `None` = the default,
+    /// on; set false to keep Orbit from reading or refreshing that credential.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     claude_code_alias: Option<bool>,
     /// Hide secrets from model requests (`core::agent::secrets`). `None` = the
@@ -522,7 +522,7 @@ pub(crate) fn terminal_hint_enabled() -> bool {
         .unwrap_or(true)
 }
 
-/// Whether Jan may reuse Claude Code's keychain login
+/// Whether Orbit may reuse Claude Code's keychain login
 /// (`claude_code_alias` in `~/.jan/config.toml`), defaulting to on. This
 /// setting is deliberately opt-out to preserve existing behavior while making
 /// the cross-tool credential reuse explicit and reversible.
@@ -890,7 +890,7 @@ fn restrict_permissions(_path: &std::path::Path) {}
 
 /// Create or update a provider entry in `~/.jan/config.toml`, merging with any
 /// existing entry (see [`ProviderUpdate`]). Returns the config path. This is the
-/// headless write path that lets a standalone Jan Agent set credentials with no
+/// headless write path that lets a standalone Orbit Agent set credentials with no
 /// Desktop app present.
 pub(crate) fn set_provider(name: &str, update: ProviderUpdate) -> Result<PathBuf, String> {
     if name.trim().is_empty() {
@@ -1529,7 +1529,7 @@ mod tests {
 
             set_global_key("stream_reasoning", Some(toml_edit::value(false))).expect("set");
             let raw = std::fs::read_to_string(&path).unwrap();
-            assert!(raw.contains("Jan Agent global provider config"), "{raw}");
+            assert!(raw.contains("Orbit Agent global provider config"), "{raw}");
             assert!(!stream_reasoning_enabled());
         });
     }

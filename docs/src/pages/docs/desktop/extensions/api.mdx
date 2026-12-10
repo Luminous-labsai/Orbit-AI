@@ -1,9 +1,9 @@
 ---
 title: Extension API
-description: Reference for the ExtensionContext a Jan extension's activate function receives (@janhq/extension-api 1.0.0).
+description: Reference for the ExtensionContext a Orbit extension's activate function receives (@orbit-ai/extension-api 1.0.0).
 keywords:
   [
-    Jan,
+    Orbit,
     extensions,
     extension API,
     ExtensionContext,
@@ -14,11 +14,11 @@ import { Callout } from 'nextra/components'
 
 # Extension API
 
-The types live in the `@janhq/extension-api` package (version **1.0.0**). An
+The types live in the `@orbit-ai/extension-api` package (version **1.0.0**). An
 extension's bundle imports only types from it; at runtime everything comes
 through the `ctx` object passed to `activate`. The authoritative signatures are
 in the package's committed
-[`api-report.d.ts`](https://github.com/janhq/jan/blob/main/packages/extension-api/api-report.d.ts).
+[`api-report.d.ts`](https://github.com/orbit-ai/jan/blob/main/packages/extension-api/api-report.d.ts).
 
 ```ts
 export interface ExtensionModule {
@@ -180,7 +180,7 @@ interface ToolResult {
 }
 ```
 
-`input` is whatever the model sent; Jan does not validate it against
+`input` is whatever the model sent; Orbit does not validate it against
 `inputSchema`. JSON parts are serialized to text before the model sees them, and
 results are capped to the chat's tool output budget. A call times out after
 120 s.
@@ -208,7 +208,7 @@ type ModelCapability =
   | 'completion' | 'tools' | 'vision' | 'audio' | 'video' | 'embeddings' | 'reasoning'
 ```
 
-Jan runs inference against `baseUrl` itself (OpenAI-compatible chat
+Orbit runs inference against `baseUrl` itself (OpenAI-compatible chat
 completions), using the API key from the `apiKeySetting` secret if declared.
 Tokens are not streamed through the extension.
 
@@ -240,7 +240,7 @@ interface HttpResponse {
 ```
 
 Bodies are UTF-8 text. Response headers have lowercase names and no cookie
-headers. Redirects are followed by Jan (at most 5), each hop checked against the
+headers. Redirects are followed by Orbit (at most 5), each hop checked against the
 grants. Only installed extensions have a network path; a folder loaded unpacked
 gets `E_NOT_FOUND`.
 

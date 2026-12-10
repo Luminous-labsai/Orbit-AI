@@ -475,9 +475,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@janhq/e2e@workspace:.":
+"@orbit-ai/e2e@workspace:.":
   version: 0.0.0-use.local
-  resolution: "@janhq/e2e@workspace:."
+  resolution: "@orbit-ai/e2e@workspace:."
   dependencies:
     "@types/node": "npm:^20.11.30"
     "@wdio/cli": "npm:^9.30.0"

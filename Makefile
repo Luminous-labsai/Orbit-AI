@@ -1,10 +1,10 @@
-# Makefile for Jan Electron App - Build, Lint, Test, and Clean
+# Makefile for Orbit Electron App - Build, Lint, Test, and Clean
 
 REPORT_PORTAL_URL ?= ""
 REPORT_PORTAL_API_KEY ?= ""
 REPORT_PORTAL_PROJECT_NAME ?= ""
-REPORT_PORTAL_LAUNCH_NAME ?= "Jan App"
-REPORT_PORTAL_DESCRIPTION ?= "Jan App report"
+REPORT_PORTAL_LAUNCH_NAME ?= "Orbit App"
+REPORT_PORTAL_DESCRIPTION ?= "Orbit App report"
 
 # Detect OS
 ifeq ($(OS),Windows_NT)
@@ -93,10 +93,10 @@ build-web-app: install-web-app
 	yarn build:web
 
 serve-web-app:
-	yarn workspace @janhq/web-app preview
+	yarn workspace @orbit-ai/web-app preview
 
 build-serve-web-app: build-web-app
-	yarn workspace @janhq/web-app preview
+	yarn workspace @orbit-ai/web-app preview
 
 # Mobile
 dev-android: install-and-build install-android-rust-targets
@@ -583,7 +583,7 @@ else
 	bash src-tauri/build-utils/stage-engine.sh debug
 endif
 
-# Build the Jan agent CLI (the `jan` binary with the `cli` feature)
+# Build the Orbit agent CLI (the `jan` binary with the `cli` feature)
 # The compiled binary lives at two locations after build:
 #   1. src-tauri/resources/bin/jan[.exe] (bundled copy)
 #   2. src-tauri/target/<triple>/release/jan[.exe] (Cargo output)
@@ -596,13 +596,13 @@ build-agent:
 ifeq ($(DETECTED_OS),Windows)
 	cd src-tauri/jan-cli && cargo build --release --no-default-features --features cli
 	copy src-tauri\target\release\jan.exe src-tauri\resources\bin\jan.exe
-	@echo "Jan agent built at:"
+	@echo "Orbit agent built at:"
 	@echo "  src-tauri/resources/bin/jan.exe"
 	@echo "  src-tauri/target/release/jan.exe"
 else
 	cd src-tauri/jan-cli && cargo build --release --no-default-features --features cli
 	install -m755 src-tauri/target/release/jan src-tauri/resources/bin/jan
-	@echo "Jan agent built at:"
+	@echo "Orbit agent built at:"
 	@echo "  src-tauri/resources/bin/jan"
 	@echo "  src-tauri/target/release/jan"
 endif

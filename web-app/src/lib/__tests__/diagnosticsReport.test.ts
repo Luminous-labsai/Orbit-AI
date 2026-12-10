@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { DiagnosticsEvent } from '@janhq/tauri-plugin-llamacpp-api'
+import type { DiagnosticsEvent } from '@orbit-ai/tauri-plugin-llamacpp-api'
 
 import { formatDiagnosticsReport } from '@/lib/diagnosticsReport'
 import {
@@ -217,7 +217,7 @@ describe('formatDiagnosticsReport', () => {
       os: 'Windows 11',
     })
     expect(md).toContain('## llama.cpp hardware check')
-    expect(md).toContain('- Jan: 0.7.1')
+    expect(md).toContain('- Orbit: 0.7.1')
     expect(md).toContain('- OS: Windows 11')
     expect(md).toContain('llama.cpp 0.9.0 (b12110, cd959bae)')
     expect(md).toContain('CUDA (libggml-cuda.so)')

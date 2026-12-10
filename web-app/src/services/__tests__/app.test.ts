@@ -7,7 +7,7 @@ vi.mock('@tauri-apps/api/core', () => ({
 }))
 
 // Mock EngineManager
-vi.mock('@janhq/core', async (importOriginal) => {
+vi.mock('@orbit-ai/core', async (importOriginal) => {
   const actual = await importOriginal()
   return {
     ...actual,
@@ -114,24 +114,24 @@ describe('TauriAppService', () => {
     })
   })
 
-  describe('getJanDataFolder', () => {
+  describe('getOrbitDataFolder', () => {
     it('should get jan data folder path', async () => {
       const mockConfig = { data_folder: '/path/to/jan/data' }
       mockWindow.core.api.getAppConfigurations.mockResolvedValue(mockConfig)
 
-      const result = await appService.getJanDataFolder()
+      const result = await appService.getOrbitDataFolder()
 
       expect(mockWindow.core.api.getAppConfigurations).toHaveBeenCalled()
       expect(result).toBe('/path/to/jan/data')
     })
   })
 
-  describe('relocateJanDataFolder', () => {
+  describe('relocateOrbitDataFolder', () => {
     it('should relocate jan data folder', async () => {
       const newPath = '/new/path/to/jan/data'
       mockWindow.core.api.changeAppDataFolder.mockResolvedValue(undefined)
 
-      await appService.relocateJanDataFolder(newPath)
+      await appService.relocateOrbitDataFolder(newPath)
 
       expect(mockWindow.core.api.changeAppDataFolder).toHaveBeenCalledWith({
         newDataFolder: newPath,

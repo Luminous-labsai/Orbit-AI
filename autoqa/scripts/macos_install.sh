@@ -1,7 +1,7 @@
 #!/bin/bash
-# macOS install script for Jan app
+# macOS install script for Orbit app
 
-echo "Installing Jan app from DMG..."
+echo "Installing Orbit app from DMG..."
 
 # Mount the DMG
 hdiutil attach "/tmp/jan-installer.dmg" -mountpoint "/tmp/jan-mount"
@@ -40,8 +40,8 @@ find "/Applications/$APP_NAME/Contents/MacOS/" -type f -perm +111 -ls
 APP_BASE_NAME=$(basename "$APP_NAME" .app)
 POTENTIAL_EXECUTABLES=(
     "/Applications/$APP_NAME/Contents/MacOS/$APP_BASE_NAME"
-    "/Applications/$APP_NAME/Contents/MacOS/Jan"
-    "/Applications/$APP_NAME/Contents/MacOS/Jan-nightly"
+    "/Applications/$APP_NAME/Contents/MacOS/Orbit"
+    "/Applications/$APP_NAME/Contents/MacOS/Orbit-nightly"
 )
 
 APP_PATH=""
@@ -76,16 +76,16 @@ echo "Process name: $PROCESS_NAME"
 echo "JAN_APP_PATH=$APP_PATH" >> $GITHUB_ENV
 echo "PROCESS_NAME=$PROCESS_NAME" >> $GITHUB_ENV
 
-echo "[INFO] Waiting for Jan app first initialization (120 seconds)..."
-echo "This allows Jan to complete its initial setup and configuration"
+echo "[INFO] Waiting for Orbit app first initialization (120 seconds)..."
+echo "This allows Orbit to complete its initial setup and configuration"
 sleep 120
 echo "[SUCCESS] Initialization wait completed"
 
 # Verify installation
 if [ -f "$APP_PATH" ]; then
-    echo "[SUCCESS] Jan app installed successfully"
+    echo "[SUCCESS] Orbit app installed successfully"
     ls -la "/Applications/$APP_NAME"
 else
-    echo "[FAILED] Jan app installation failed - executable not found"
+    echo "[FAILED] Orbit app installation failed - executable not found"
     exit 1
 fi

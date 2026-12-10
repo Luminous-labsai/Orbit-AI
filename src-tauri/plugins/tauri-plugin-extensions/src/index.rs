@@ -54,7 +54,7 @@ pub struct IndexVersion {
     /// Exactly the manifest's `jan.permissions`.
     pub permissions: Vec<String>,
     /// An https link to a provenance attestation the index maintainer
-    /// checked. Shown as reported by the source; Jan does not verify it.
+    /// checked. Shown as reported by the source; Orbit does not verify it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub provenance: Option<String>,
 }
@@ -139,7 +139,7 @@ pub fn parse(bytes: &[u8]) -> Result<CuratedIndex> {
         .and_then(serde_json::Value::as_u64);
     if schema != Some(u64::from(SCHEMA)) {
         return Err(Error::Invalid(format!(
-            "the index has schema {}, and this Jan reads schema {SCHEMA}",
+            "the index has schema {}, and this Orbit reads schema {SCHEMA}",
             schema.map_or("none".to_string(), |s| s.to_string())
         )));
     }
@@ -155,7 +155,7 @@ pub fn parse(bytes: &[u8]) -> Result<CuratedIndex> {
             return bad(format!("an invalid extension id '{}'", ext.id));
         }
         if is_reserved_id(&ext.id) {
-            return bad(format!("'{}', an id reserved for Jan's built-in extensions", ext.id));
+            return bad(format!("'{}', an id reserved for Orbit's built-in extensions", ext.id));
         }
         if !ids.insert(ext.id.as_str()) {
             return bad(format!("{} twice", ext.id));
@@ -255,7 +255,7 @@ pub fn resolve<'a>(index: &'a CuratedIndex, id: &str, version: &str) -> Result<&
 /// Redirects stay allowed because common tarball hosts (GitHub release
 /// assets, CDNs) answer with one to another host. Every URL must stay on
 /// https and name a host by DNS: an IP literal or a localhost name is
-/// refused, so a listing cannot point or bounce Jan onto loopback or a
+/// refused, so a listing cannot point or bounce Orbit onto loopback or a
 /// private address it spells out. A name that resolves to a private address
 /// is the accepted DNS risk described in [`crate::http`]; TLS still has to
 /// verify for it.

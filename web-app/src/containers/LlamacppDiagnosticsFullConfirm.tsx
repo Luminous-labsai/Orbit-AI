@@ -3,7 +3,7 @@ import { IconAlertTriangle } from '@tabler/icons-react'
 import {
   getLoadedModels,
   unloadLlamaModel,
-} from '@janhq/tauri-plugin-llamacpp-api'
+} from '@orbit-ai/tauri-plugin-llamacpp-api'
 
 import { Button } from '@/components/ui/button'
 import {

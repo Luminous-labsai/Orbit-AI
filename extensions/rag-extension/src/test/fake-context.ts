@@ -5,7 +5,7 @@ import {
   type InternalExtensionContext,
   type VectorDBService,
   ServiceKeys,
-} from '@janhq/core'
+} from '@orbit-ai/core'
 import pkg from '../../package.json'
 import type { SettingValue, SettingsApi } from '../settings'
 

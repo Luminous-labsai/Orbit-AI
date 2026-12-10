@@ -7,7 +7,7 @@ use rmcp::model::CallToolRequestParams;
 use rmcp::{ServiceExt, ServerHandler};
 
 use super::http::{authorized, generate_token};
-use super::{JanToolServer, ServeOptions, ServedTools};
+use super::{OrbitToolServer, ServeOptions, ServedTools};
 
 fn options(root: &std::path::Path) -> ServeOptions {
     let mut opts = ServeOptions::new(root.to_path_buf());
@@ -17,13 +17,13 @@ fn options(root: &std::path::Path) -> ServeOptions {
     opts
 }
 
-fn tool_names(server: &JanToolServer) -> Vec<String> {
+fn tool_names(server: &OrbitToolServer) -> Vec<String> {
     server.tools().into_iter().map(|t| t.name.to_string()).collect()
 }
 
 #[test]
 fn default_served_set_is_read_only() {
-    let server = JanToolServer::new(options(&PathBuf::from(".")));
+    let server = OrbitToolServer::new(options(&PathBuf::from(".")));
     let names = tool_names(&server);
     assert!(names.contains(&"read".to_string()));
     // Served even though a model is not offered them: `bash` is what covers
@@ -49,7 +49,7 @@ fn opt_in_adds_mutating_tools() {
         allow_exec: true,
         only: Vec::new(),
     };
-    let names = tool_names(&JanToolServer::new(opts));
+    let names = tool_names(&OrbitToolServer::new(opts));
     assert!(names.contains(&"write".to_string()));
     assert!(names.contains(&"edit".to_string()));
     assert!(names.contains(&"shell".to_string()));
@@ -59,7 +59,7 @@ fn opt_in_adds_mutating_tools() {
 fn only_narrows_the_set_but_never_widens_it() {
     let mut opts = options(&PathBuf::from("."));
     opts.served.only = vec!["read".into(), "shell".into()];
-    let names = tool_names(&JanToolServer::new(opts));
+    let names = tool_names(&OrbitToolServer::new(opts));
     assert_eq!(names, vec!["read".to_string()]);
 }
 
@@ -74,7 +74,7 @@ fn every_served_tool_is_a_gated_builtin_and_appears_once() {
         allow_exec: true,
         only: Vec::new(),
     };
-    let names = tool_names(&JanToolServer::new(opts));
+    let names = tool_names(&OrbitToolServer::new(opts));
     for name in &names {
         assert!(
             tauri_plugin_agent_tools::tools::lookup(name).is_some(),
@@ -89,7 +89,7 @@ fn every_served_tool_is_a_gated_builtin_and_appears_once() {
 
 #[test]
 fn advertised_schemas_are_the_builtin_schemas() {
-    let server = JanToolServer::new(options(&PathBuf::from(".")));
+    let server = OrbitToolServer::new(options(&PathBuf::from(".")));
     let read = server
         .tools()
         .into_iter()
@@ -112,7 +112,7 @@ fn advertised_schemas_are_the_builtin_schemas() {
 #[tokio::test]
 async fn unserved_tool_is_refused_without_running() {
     let dir = tempfile::tempdir().expect("tempdir");
-    let server = JanToolServer::new(options(dir.path()));
+    let server = OrbitToolServer::new(options(dir.path()));
     let (content, _) = server
         .dispatch(
             "write",
@@ -124,7 +124,7 @@ async fn unserved_tool_is_refused_without_running() {
     assert!(!dir.path().join("out.txt").exists());
 }
 
-/// Host tools execute in the client that declared them for one run; Jan's
+/// Host tools execute in the client that declared them for one run; Orbit's
 /// MCP server serves only built-ins, so a `host__` name is never offered,
 /// even with every opt-in on.
 #[test]
@@ -132,7 +132,7 @@ fn host_tools_are_never_served() {
     let mut opts = options(&PathBuf::from("."));
     opts.served.allow_write = true;
     opts.served.allow_exec = true;
-    let server = JanToolServer::new(opts);
+    let server = OrbitToolServer::new(opts);
     assert!(!tool_names(&server).iter().any(|n| n.starts_with("host__")));
     assert!(!ServedTools::default().is_served("host__observe"));
 }
@@ -140,7 +140,7 @@ fn host_tools_are_never_served() {
 #[tokio::test]
 async fn unknown_tool_is_refused() {
     let dir = tempfile::tempdir().expect("tempdir");
-    let server = JanToolServer::new(options(dir.path()));
+    let server = OrbitToolServer::new(options(dir.path()));
     let (content, _) = server.dispatch("nope", &serde_json::json!({})).await;
     assert!(content.starts_with("ERROR: unknown tool"), "{content}");
 }
@@ -149,7 +149,7 @@ async fn unknown_tool_is_refused() {
 async fn grep_searches_inside_the_root() {
     let dir = tempfile::tempdir().expect("tempdir");
     std::fs::write(dir.path().join("a.txt"), "alpha needle omega\n").expect("write fixture");
-    let server = JanToolServer::new(options(dir.path()));
+    let server = OrbitToolServer::new(options(dir.path()));
     let (content, _) = server
         .dispatch("grep", &serde_json::json!({ "pattern": "needle" }))
         .await;
@@ -162,7 +162,7 @@ async fn grep_cannot_search_outside_the_root() {
     let dir = tempfile::tempdir().expect("tempdir");
     let outside = tempfile::tempdir().expect("tempdir");
     std::fs::write(outside.path().join("secret.txt"), "needle\n").expect("write fixture");
-    let server = JanToolServer::new(options(dir.path()));
+    let server = OrbitToolServer::new(options(dir.path()));
     let (content, _) = server
         .dispatch(
             "grep",
@@ -180,7 +180,7 @@ async fn grep_cannot_search_outside_the_root() {
 async fn read_inside_the_root_works() {
     let dir = tempfile::tempdir().expect("tempdir");
     std::fs::write(dir.path().join("hello.txt"), "served\n").expect("write fixture");
-    let server = JanToolServer::new(options(dir.path()));
+    let server = OrbitToolServer::new(options(dir.path()));
     let (content, _) = server
         .dispatch("read", &serde_json::json!({ "path": "hello.txt" }))
         .await;
@@ -193,7 +193,7 @@ async fn escaping_read_path_is_refused() {
     let outside = tempfile::tempdir().expect("tempdir");
     let secret = outside.path().join("secret.txt");
     std::fs::write(&secret, "classified").expect("write fixture");
-    let server = JanToolServer::new(options(dir.path()));
+    let server = OrbitToolServer::new(options(dir.path()));
     let (content, _) = server
         .dispatch(
             "read",
@@ -205,7 +205,7 @@ async fn escaping_read_path_is_refused() {
     assert!(!content.contains("classified"));
 }
 
-/// Served from the user's home, the Jan home sits inside the root. It is
+/// Served from the user's home, the Orbit home sits inside the root. It is
 /// refused even with the shell unsandboxed (as `options` sets it), because a
 /// served client has no one to ask.
 #[tokio::test]
@@ -219,7 +219,7 @@ async fn the_jan_home_is_refused_even_unsandboxed() {
     std::fs::write(jan.join("projects/home-1/agent.toml"), "[tools]").expect("write");
     let mut opts = options(&home);
     opts.served.allow_write = true;
-    let server = JanToolServer::new(opts);
+    let server = OrbitToolServer::new(opts);
     for (tool, args) in [
         ("read", serde_json::json!({ "path": jan.join("config.toml").to_string_lossy() })),
         ("grep", serde_json::json!({ "pattern": "classified", "path": jan.to_string_lossy() })),
@@ -232,7 +232,7 @@ async fn the_jan_home_is_refused_even_unsandboxed() {
         ),
     ] {
         let (content, _) = server.dispatch(tool, &args).await;
-        assert!(content.contains("Jan home"), "{tool}: {content}");
+        assert!(content.contains("Orbit home"), "{tool}: {content}");
         assert!(!content.contains("classified"), "{tool}: {content}");
     }
     assert_eq!(
@@ -248,7 +248,7 @@ async fn escaping_write_path_is_refused_even_when_write_is_served() {
     let target = outside.path().join("planted.txt");
     let mut opts = options(dir.path());
     opts.served.allow_write = true;
-    let server = JanToolServer::new(opts);
+    let server = OrbitToolServer::new(opts);
     let (content, _) = server
         .dispatch(
             "write",
@@ -265,7 +265,7 @@ async fn in_project_write_runs_once_opted_in() {
     let dir = tempfile::tempdir().expect("tempdir");
     let mut opts = options(dir.path());
     opts.served.allow_write = true;
-    let server = JanToolServer::new(opts);
+    let server = OrbitToolServer::new(opts);
     let (content, _) = server
         .dispatch(
             "write",
@@ -281,7 +281,7 @@ async fn in_project_write_runs_once_opted_in() {
 
 #[test]
 fn initialize_advertises_tools() {
-    let server = JanToolServer::new(options(&PathBuf::from(".")));
+    let server = OrbitToolServer::new(options(&PathBuf::from(".")));
     let info = server.get_info();
     assert!(info.capabilities.tools.is_some());
     assert_eq!(info.server_info.name, "jan");
@@ -348,7 +348,7 @@ async fn list_and_call_round_trip_over_a_stream_transport() {
     std::fs::write(dir.path().join("round.txt"), "round trip\n").expect("write fixture");
 
     let (server_io, client_io) = tokio::io::duplex(8 * 1024);
-    let server = JanToolServer::new(options(dir.path()));
+    let server = OrbitToolServer::new(options(dir.path()));
     let server_task = tokio::spawn(async move {
         let running = server.serve(server_io).await.expect("server starts");
         let _ = running.waiting().await;
@@ -415,7 +415,7 @@ async fn bash_exit_status_decides_is_error() {
     opts.served.allow_exec = true;
 
     let (server_io, client_io) = tokio::io::duplex(8 * 1024);
-    let server = JanToolServer::new(opts);
+    let server = OrbitToolServer::new(opts);
     let server_task = tokio::spawn(async move {
         let running = server.serve(server_io).await.expect("server starts");
         let _ = running.waiting().await;
@@ -454,7 +454,7 @@ async fn bash_exit_status_decides_is_error() {
     server_task.abort();
 }
 
-/// janhq/jan-internal#394: a served client reaches the same skills the agent
+/// orbit-ai/jan-internal#394: a served client reaches the same skills the agent
 /// does: user-scope skills from `~/.jan/skills` and plugin skills, by the
 /// names `skill_list` advertises, and `skill_write` `scope:"user"` lands in
 /// the user store.
@@ -474,7 +474,7 @@ async fn served_skill_tools_reach_user_and_plugin_skills() {
     std::fs::create_dir_all(&user_skill).unwrap();
     std::fs::write(user_skill.join("SKILL.md"), "---\ndescription: mine\n---\nuser body\n").unwrap();
 
-    let server = JanToolServer::new(options(&root));
+    let server = OrbitToolServer::new(options(&root));
     let (list, _) = server.dispatch("skill_list", &serde_json::json!({})).await;
     assert!(list.contains("mcp394-user — mine"), "{list}");
     assert!(list.contains("rel:prep394 — prep"), "{list}");

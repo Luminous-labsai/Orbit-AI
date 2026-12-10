@@ -14,7 +14,7 @@
 //! summary; what it holds beyond that is `detail` (see `EventRow`), drawn only
 //! while its step is in progress or once the user expands it.
 //!
-//! Internal agents (compaction, memory tidy; janhq/jan-internal#511) plug in
+//! Internal agents (compaction, memory tidy; orbit-ai/jan-internal#511) plug in
 //! here rather than with a layout of their own: build an `EventRow` whose
 //! title names the agent, whose one child is its summary, and whose `detail`
 //! is its run; push it with `Transcript::push_event`, `live` while the agent

@@ -76,7 +76,7 @@ const coreHoisted = vi.hoisted(() => ({
   readdirSyncMock: vi.fn(),
 }))
 const { fileStatMock, readdirSyncMock } = coreHoisted
-vi.mock('@janhq/core', () => ({
+vi.mock('@orbit-ai/core', () => ({
   ServiceKeys: { VectorDB: { id: 'vector-db' } },
   fs: {
     fileStat: coreHoisted.fileStatMock,

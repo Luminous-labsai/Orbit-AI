@@ -1,5 +1,5 @@
 // End-to-end smoke install of the sample extension (`make
-// test-extensions-smoke`): build @janhq/sample-hello-provider, `yarn pack`
+// test-extensions-smoke`): build @orbit-ai/sample-hello-provider, `yarn pack`
 // it into a temporary directory, install the tarball with the extensions
 // plugin's Rust install pipeline (tests/smoke.rs) into a fresh extensions
 // root, then load that root in the web-app's extension host
@@ -11,7 +11,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url))
-const SAMPLE = '@janhq/sample-hello-provider'
+const SAMPLE = '@orbit-ai/sample-hello-provider'
 
 function run(command, args, options = {}) {
   console.log(`\n$ ${command} ${args.join(' ')}`)
@@ -65,7 +65,7 @@ try {
       'vitest',
       'run',
       '--project',
-      '@janhq/web-app',
+      '@orbit-ai/web-app',
       'src/lib/extensions/__tests__/smoke.installed.test.ts',
     ],
     { env }

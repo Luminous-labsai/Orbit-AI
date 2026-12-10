@@ -1,6 +1,6 @@
 import { describe, expect, expectTypeOf, it, vi } from 'vitest'
-import { HOST_METHODS, type HostMethod } from '@janhq/extension-runtime'
-import type { PermissionString } from '@janhq/extension-api'
+import { HOST_METHODS, type HostMethod } from '@orbit-ai/extension-runtime'
+import type { PermissionString } from '@orbit-ai/extension-api'
 import { ContributionStore } from '../contributions'
 import { METHOD_POLICY, PermissionDispatcher } from '../dispatcher'
 import {

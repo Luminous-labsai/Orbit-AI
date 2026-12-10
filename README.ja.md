@@ -1,4 +1,4 @@
-# Jan - オープンソースのChatGPT代替アプリ
+# Orbit - オープンソースのChatGPT代替アプリ
 
 <img width="2048" height="280" alt="github jan banner" src="https://github.com/user-attachments/assets/f3f87889-c133-433b-b250-236218150d3f" />
 
@@ -10,10 +10,10 @@
 
 <p align="center">
   <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-  <img alt="GitHub commit activity" src="https://img.shields.io/github/commit-activity/m/janhq/jan"/>
-  <img alt="Github Last Commit" src="https://img.shields.io/github/last-commit/janhq/jan"/>
-  <img alt="Github Contributors" src="https://img.shields.io/github/contributors/janhq/jan"/>
-  <img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/janhq/jan"/>
+  <img alt="GitHub commit activity" src="https://img.shields.io/github/commit-activity/m/orbit-ai/jan"/>
+  <img alt="Github Last Commit" src="https://img.shields.io/github/last-commit/orbit-ai/jan"/>
+  <img alt="Github Contributors" src="https://img.shields.io/github/contributors/orbit-ai/jan"/>
+  <img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/orbit-ai/jan"/>
   <img alt="Discord" src="https://img.shields.io/discord/1107178041848909847?label=discord"/>
 </p>
 
@@ -21,10 +21,10 @@
   <a href="https://jan.ai/docs/desktop">はじめに</a>
   - <a href="https://discord.gg/Exe46xPMbK">コミュニティ</a>
   - <a href="https://jan.ai/changelog">変更履歴</a>
-  - <a href="https://github.com/janhq/jan/issues">バグ報告</a>
+  - <a href="https://github.com/orbit-ai/jan/issues">バグ報告</a>
 </p>
 
-Janはオープンソースの優れたAIを使いやすい製品として提供します。LLMをダウンロードして、**完全なコントロール**と**プライバシー**を保ちながら実行できます。
+Orbitはオープンソースの優れたAIを使いやすい製品として提供します。LLMをダウンロードして、**完全なコントロール**と**プライバシー**を保ちながら実行できます。
 
 ## インストール
 
@@ -44,7 +44,7 @@ Janはオープンソースの優れたAIを使いやすい製品として提供
       <td width="20"></td>
       <!-- Flathub Official Badge -->
       <td align="center" valign="middle">
-        <a href="https://flathub.org/apps/ai.jan.Jan">
+        <a href="https://flathub.org/apps/ai.jan.Orbit">
           <img height="60"
             width="200"
                alt="Flathubで入手"
@@ -80,11 +80,11 @@ Janはオープンソースの優れたAIを使いやすい製品として提供
   </tr>
   <tr>
     <td><b>Linux (Arm64)</b></td>
-    <td><a href='https://github.com/janhq/jan/issues/4543#issuecomment-4142429792'>手順</a></td>
+    <td><a href='https://github.com/orbit-ai/jan/issues/4543#issuecomment-4142429792'>手順</a></td>
   </tr>
 </table>
 
-[jan.ai](https://jan.ai/) または [GitHubリリース](https://github.com/janhq/jan/releases)からダウンロードできます。
+[jan.ai](https://jan.ai/) または [GitHubリリース](https://github.com/orbit-ai/jan/releases)からダウンロードできます。
 
 ## 機能
 
@@ -110,7 +110,7 @@ Janはオープンソースの優れたAIを使いやすい製品として提供
 ### Makeで実行
 
 ```bash
-git clone https://github.com/janhq/jan
+git clone https://github.com/orbit-ai/jan
 cd jan
 make dev
 ```
@@ -162,7 +162,7 @@ yarn dev
 
 ## お問い合わせ
 
-- **バグ**: [GitHub Issues](https://github.com/janhq/jan/issues)
+- **バグ**: [GitHub Issues](https://github.com/orbit-ai/jan/issues)
 - **ビジネス**: hello@jan.ai
 - **採用**: hr@jan.ai
 - **一般的な議論**: [Discord](https://discord.gg/FTk2MvZwJH)

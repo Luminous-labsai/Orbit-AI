@@ -11,7 +11,7 @@ import { janDataDir } from '../helpers/paths.js'
 // second evaluation of a module with top-level side effects.
 const testHome = process.env.JAN_E2E_HOME!
 
-describe('Jan desktop app', () => {
+describe('Orbit desktop app', () => {
   before(async () => {
     // The webview has loaded the document. React mounting into it is asserted
     // by the first test rather than here, so a mount failure names a test
@@ -58,7 +58,7 @@ describe('Jan desktop app', () => {
 // overridden environment actually reached the app process.
 describe('on-disk isolation', () => {
   it('wrote its config inside the throwaway profile', async () => {
-    // app_data_dir_with_fallback() -> data_dir()/Jan, + CONFIGURATION_FILE_NAME
+    // app_data_dir_with_fallback() -> data_dir()/Orbit, + CONFIGURATION_FILE_NAME
     // (core/app/commands.rs, core/app/constants.rs).
     const settings = join(janDataDir(testHome), 'settings.json')
 

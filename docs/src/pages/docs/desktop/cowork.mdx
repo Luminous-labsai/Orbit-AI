@@ -1,8 +1,8 @@
 ---
 title: Cowork
-description: Use Cowork to plan tasks, work with files, and review the results in Jan.
+description: Use Cowork to plan tasks, work with files, and review the results in Orbit.
 keywords:
-  [Jan, Cowork, agent, sandbox, workspace, plan mode, subagents, artifacts, tasks]
+  [Orbit, Cowork, agent, sandbox, workspace, plan mode, subagents, artifacts, tasks]
 ---
 
 import { Callout, Steps, Tabs } from 'nextra/components'
@@ -10,13 +10,13 @@ import { DownloadButton } from '@/components/DownloadButton'
 
 # Cowork
 
-Cowork lets you give Jan a task that takes more than a single response. Jan can
+Cowork lets you give Orbit a task that takes more than a single response. Orbit can
 break the task into steps, read and write files, run commands, and ask questions
 when it needs your input. You can review its progress and open the files it
 creates without leaving the conversation.
 
 <Callout type="warning">
-Cowork is a preview. It ships only in Jan's `nightly` channel, not in stable releases -
+Cowork is a preview. It ships only in Orbit's `nightly` channel, not in stable releases -
 expect nightly-quality builds.
 </Callout>
 
@@ -25,16 +25,16 @@ Download the nightly build for your platform:
 <Tabs items={['macOS', 'Windows', 'Linux']}>
 <Tabs.Tab>
 
-<DownloadButton href="https://app.jan.ai/download/nightly/mac-universal">Download Jan Nightly for Mac</DownloadButton>
+<DownloadButton href="https://app.jan.ai/download/nightly/mac-universal">Download Orbit Nightly for Mac</DownloadButton>
 
-Open the `.dmg` and drag Jan to **Applications**.
+Open the `.dmg` and drag Orbit to **Applications**.
 
 </Tabs.Tab>
 <Tabs.Tab>
 
-<DownloadButton href="https://app.jan.ai/download/nightly/win-x64">Download Jan Nightly for Windows</DownloadButton>
+<DownloadButton href="https://app.jan.ai/download/nightly/win-x64">Download Orbit Nightly for Windows</DownloadButton>
 
-Run the installer, then launch Jan.
+Run the installer, then launch Orbit.
 
 </Tabs.Tab>
 <Tabs.Tab>
@@ -58,36 +58,36 @@ See [Linux installation](/docs/desktop/install/linux) for the install commands.
 Start a chat with **New Chat** in the left sidebar. When the conversation
 should become a task, click **+** beside the message input, then
 **Continue as task**, and confirm. The conversation keeps its messages and its
-place in the **Chats** history list; from then on Jan works on it as a Cowork
+place in the **Chats** history list; from then on Orbit works on it as a Cowork
 task. A task can edit files and run commands without asking for each change,
-which is why Jan asks you to confirm first. A task cannot be switched back to a
+which is why Orbit asks you to confirm first. A task cannot be switched back to a
 chat.
 
 Adding a folder with **+** -> **Add folder** on a new chat does not start a
-task: the chat gets the folder, and Jan asks before every change it makes there
+task: the chat gets the folder, and Orbit asks before every change it makes there
 (see [Adding a Folder to an Existing Chat](#adding-a-folder-to-an-existing-chat)).
 
 ### Choose a Model and Workspace
 
 Select a model from the model selector at the top of the window. To work on an
 existing project, use the folder control beside the message input to attach a
-project folder. Jan can read and edit files in the attached folder, so review
+project folder. Orbit can read and edit files in the attached folder, so review
 its changes before keeping them.
 
-When no project folder is attached, for example after you remove it, Jan uses a separate workspace
-for the task in your Jan data folder. Files it creates there are available
+When no project folder is attached, for example after you remove it, Orbit uses a separate workspace
+for the task in your Orbit data folder. Files it creates there are available
 from **Files** and from artifact cards in the conversation.
 
 ### Describe Your Task
 
-Explain what you want Jan to produce and include any constraints. For example:
+Explain what you want Orbit to produce and include any constraints. For example:
 
 > Build an offline task dashboard with three cards: Draft outline, Review design,
 > and Publish notes. Save it as dashboard.html in this session's workspace.
 > Ask for approval before creating the file.
 
 You can also attach a PDF, DOCX, or other document using the **+** button beside
-the message input. Jan copies the document into the session workspace and
+the message input. Orbit copies the document into the session workspace and
 extracts its text so the agent can read it. Attachments appear on your message
 and in the **Files** panel.
 
@@ -105,18 +105,18 @@ Choose the project directory in your system's folder picker.
 
 ![Working folder control with Attach a folder highlighted](./_assets/cowork-working-folder.png)
 
-1. **Attach a folder**: Give Jan access to the project you want it to work on.
+1. **Attach a folder**: Give Orbit access to the project you want it to work on.
 
 Without an attached folder, generated files and scratch work stay in the
-session workspace. Attaching a folder lets Jan read and edit that project's
+session workspace. Attaching a folder lets Orbit read and edit that project's
 files in place; it does not create a separate copy of the project. Describe
-which files Jan should work on, and review **Agent changes** afterward.
+which files Orbit should work on, and review **Agent changes** afterward.
 Use **Plan** first if you want to review the proposed work before allowing edits.
 
 ### Adding a Folder to an Existing Chat
 
 In a chat that is already open, click **+** beside the message input, then
-**Add folder**. The chat stays a chat: Jan can read, list, and search the
+**Add folder**. The chat stays a chat: Orbit can read, list, and search the
 folder's files without asking, and asks you before every file it writes or
 edits and every command it runs there. Nothing you approve is remembered, so
 the next change asks again. To remove the folder, click its name beside the
@@ -124,12 +124,12 @@ message input, then **Detach folder**.
 
 ## Planning a Task
 
-Click **Plan** beside the message input, or type `/plan`, to ask Jan to plan
-before making changes. In Plan mode, Jan can read files, search, and research,
+Click **Plan** beside the message input, or type `/plan`, to ask Orbit to plan
+before making changes. In Plan mode, Orbit can read files, search, and research,
 but cannot edit files or run shell commands. It can read its memory but not
 change it.
 
-Review the proposed steps and answer any questions. When Jan offers a plan,
+Review the proposed steps and answer any questions. When Orbit offers a plan,
 you can choose:
 
 - **Execute plan**: Leave Plan mode and carry out the plan.
@@ -139,7 +139,7 @@ you can choose:
 ![Plan mode with an approval question highlighted](./_assets/cowork-plan-mode.png)
 
 1. **Plan**: Turn on planning before making changes.
-2. **Approval question**: Answer Jan's questions to clarify the task before proceeding.
+2. **Approval question**: Answer Orbit's questions to clarify the task before proceeding.
 
 ## Reviewing Progress and Changes
 
@@ -182,7 +182,7 @@ by the agent. Select a file to open its preview.
 ## Previewing Files
 
 Click an artifact card or select a file from **Files** to preview it beside the
-conversation. Use **Reload** after the file changes. Jan does not replace the
+conversation. Use **Reload** after the file changes. Orbit does not replace the
 preview while you are interacting with it.
 
 ![HTML preview with file controls and the generated task cards highlighted](./_assets/cowork-artifact-preview.png)
@@ -192,7 +192,7 @@ preview while you are interacting with it.
 
 HTML previews are sandboxed by default, with network access off. For a trusted
 page that needs browser storage or relative assets, use the toolbar's
-unsandboxed option. This loads the page through Jan's `preview://` scheme with
+unsandboxed option. This loads the page through Orbit's `preview://` scheme with
 an origin separate from the app. Only registered workspace or attached-project
 folders are served.
 
@@ -220,25 +220,25 @@ Files the agent only edited are not added to the library; review those in
 
 ### Subagents
 
-For a self-contained task, Jan can start a **subagent** with its own
+For a self-contained task, Orbit can start a **subagent** with its own
 instructions and tool set. The subagent works in the background and reports
 its result to the main conversation when it finishes. This can help with tasks
 such as researching several topics or reviewing a group of files.
 
 Type `/tasks` to inspect background work. Subagent definitions are stored in
-`agent-workspace/subagents` in your Jan data folder. Jan can also start a
+`agent-workspace/subagents` in your Orbit data folder. Orbit can also start a
 one-off subagent without a saved definition.
 
 ### Monitors and Parked Sessions
 
-Ask Jan to watch for a condition when a task depends on something finishing.
+Ask Orbit to watch for a condition when a task depends on something finishing.
 For example:
 
 > Watch for build.log to contain "BUILD FAILED" and report the matching line.
 
-A monitor checks the condition in the background while Jan continues other
+A monitor checks the condition in the background while Orbit continues other
 work. It ends when the condition matches, it reaches its timeout, or it is
-stopped. Ask Jan to list active monitors or stop a monitor you no longer need.
+stopped. Ask Orbit to list active monitors or stop a monitor you no longer need.
 The `monitor` tool supports `start`, `list`, and `stop` operations.
 
 A session can become **parked** when the model has answered but background
@@ -249,20 +249,20 @@ or subagent result can wake the agent to continue.
 ## Sessions from Earlier Versions
 
 Earlier nightly builds kept Cowork sessions in a separate list. On the first
-launch of a version with the shared **Chats** list, Jan copies each session
+launch of a version with the shared **Chats** list, Orbit copies each session
 into a conversation with the same id. Large histories finish in the
 background, so some tasks can appear a few seconds after the window opens.
 
 Nothing is moved or deleted:
 
-- Before the first copy, Jan saves `settings.pre-cowork-migration.json` next
+- Before the first copy, Orbit saves `settings.pre-cowork-migration.json` next
   to `settings.json` in your data folder. It holds the old session list and is
   never overwritten.
 - Each session's files are copied from `agent-workspace/sessions/<session_id>`
-  to `agent-workspace/threads/<session_id>`. The original folder stays. Jan
+  to `agent-workspace/threads/<session_id>`. The original folder stays. Orbit
   checks for enough free disk space first and tries again on the next launch
   if there is not.
-- Links and files Jan is not allowed to read are not copied. The task then
+- Links and files Orbit is not allowed to read are not copied. The task then
   shows **Some files were not copied** with a button to open the original
   folder.
 
@@ -273,7 +273,7 @@ read-only with **This task could not be imported** and the reason. Click
 folder.
 
 <Callout type="warning">
-Going back to an older Jan version afterward shows your sessions as they were
+Going back to an older Orbit version afterward shows your sessions as they were
 before the upgrade. Work done after the upgrade is not visible there.
 </Callout>
 
@@ -289,12 +289,12 @@ Open **Settings** in the left sidebar, then select **Agent**.
 ### Sandbox and Network
 
 Each task has a workspace in
-`agent-workspace/threads/<thread_id>` inside your Jan data folder. An attached
-project folder gives Jan additional read and write access to that project.
+`agent-workspace/threads/<thread_id>` inside your Orbit data folder. An attached
+project folder gives Orbit additional read and write access to that project.
 
 Under **Shell Commands**, check whether an OS sandbox is available. When it
 is, shell commands are restricted to permitted workspace locations. If no
-sandbox is available, Jan does not offer the shell tool rather than running
+sandbox is available, Orbit does not offer the shell tool rather than running
 commands without confinement.
 
 **Allow Network Access** is on by default for Cowork shell commands. Turn it
@@ -306,10 +306,10 @@ have network access, regardless of this Cowork setting.
 
 ### Memories and Skills
 
-Cowork stores reusable knowledge in your Jan data folder:
+Cowork stores reusable knowledge in your Orbit data folder:
 
 - **Memories**: Facts such as project decisions, preferences, and constraints, stored in `agent-workspace/memory`.
-- **Skills**: Reusable instructions for tasks such as releasing a project or debugging a subsystem, stored in `agent-workspace/skills`. Jan loads the full instructions when a task needs them.
+- **Skills**: Reusable instructions for tasks such as releasing a project or debugging a subsystem, stored in `agent-workspace/skills`. Orbit loads the full instructions when a task needs them.
 
 To manage an entry in **Settings > Agent**:
 
@@ -318,12 +318,12 @@ To manage an entry in **Settings > Agent**:
 3. Click **Open Folder** to view the underlying files in your file manager.
 
 You can also edit the files in your preferred editor. The formats follow the
-Jan Agent's [skills](/docs/agent/skills) and [memory](/docs/agent/memory)
+Orbit Agent's [skills](/docs/agent/skills) and [memory](/docs/agent/memory)
 conventions.
 
 ## Using Skills
 
-Skills give Jan reusable instructions for a task. Click **Customize** in the
+Skills give Orbit reusable instructions for a task. Click **Customize** in the
 Cowork sidebar to open **Manage skills**. Global skills are available to every
 session.
 
@@ -336,7 +336,7 @@ session.
 
 ![New skill editor with the name and instructions highlighted](./_assets/cowork-create-skill.png)
 
-1. **Skill definition**: Give the skill a descriptive name and instructions that explain what Jan should do.
+1. **Skill definition**: Give the skill a descriptive name and instructions that explain what Orbit should do.
 
 For example:
 
@@ -360,7 +360,7 @@ You can import an existing skill instead of writing one from scratch.
 1. **Import from hub**: Browse the available skills.
 2. **Import**: Add the selected skill to your skill collection.
 
-Review imported instructions before using them. A skill can direct Jan to
+Review imported instructions before using them. A skill can direct Orbit to
 run commands or change files when the available tools and permissions allow it.
 
 ### Invoking a Skill with a Slash Command
@@ -374,7 +374,7 @@ the message.
 1. **Skill command**: Select `/review-dashboard` to use the saved instructions.
 
 For example, use `/review-dashboard dashboard.html` to request a review of
-the generated dashboard. The visible invocation stays compact while Jan
+the generated dashboard. The visible invocation stays compact while Orbit
 receives the skill's instructions. Newly saved skills appear in the menu
 without restarting the app.
 
@@ -385,7 +385,7 @@ long. Model settings are available beside the message input.
 
 If a run exceeds its context window, **Increase Context Size** can increase
 the limit for supported local models and resume the conversation, including
-completed tool work. Larger context windows can require more memory. Jan
+completed tool work. Larger context windows can require more memory. Orbit
 checks the model's supported limit before increasing it. If the change is not
 supported or fails, open the relevant provider settings.
 
@@ -407,6 +407,6 @@ Type `/` in the message input to see available commands.
 | `/tasks` | Open background tasks |
 | `/init` | Study the attached project and create skills and memory for it |
 
-Use `/init` when starting work on a new project. Jan examines the directory
+Use `/init` when starting work on a new project. Orbit examines the directory
 structure and build and test commands, then records what it learns for later
 sessions.

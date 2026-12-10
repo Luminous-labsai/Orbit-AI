@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { ServiceKeys, createServiceRegistry } from '@janhq/core'
+import { ServiceKeys, createServiceRegistry } from '@orbit-ai/core'
 
 const h = vi.hoisted(() => ({ services: undefined as unknown }))
 vi.mock('@/lib/extensions/host', () => ({

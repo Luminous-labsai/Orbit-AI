@@ -1,4 +1,4 @@
-import type { ExtensionContext } from '@janhq/extension-api'
+import type { ExtensionContext } from '@orbit-ai/extension-api'
 import type { downloads } from '../download'
 import type { EngineManager } from '../extensions/engines/EngineManager'
 import type { fs } from '../fs'
@@ -20,7 +20,7 @@ export interface HostSecretsReader {
 }
 
 /**
- * `fetch` for Jan's own servers on loopback (the llama.cpp engine, MLX). The
+ * `fetch` for Orbit's own servers on loopback (the llama.cpp engine, MLX). The
  * host sends it from the native HTTP client with every proxy bypassed, so a
  * system, environment or VPN proxy never captures a local request; the body
  * streams as it arrives. `connectTimeout` is in milliseconds. Never for a
@@ -35,7 +35,7 @@ export type LoopbackFetch = (
 /**
  * The context in-process built-ins receive. `internal` reaches host
  * facilities that third-party extensions never get; it carries no stability
- * guarantee and lives here rather than in `@janhq/extension-api` for that
+ * guarantee and lives here rather than in `@orbit-ai/extension-api` for that
  * reason.
  */
 export interface InternalExtensionContext extends ExtensionContext {

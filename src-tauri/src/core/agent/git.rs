@@ -29,7 +29,7 @@ use std::path::PathBuf;
 use std::process::Command;
 
 /// A `git` command, resolved by [`jan_utils::git_program`] so Windows never
-/// runs a `git.exe` from Jan's own folder.
+/// runs a `git.exe` from Orbit's own folder.
 ///
 /// It never talks to the user's terminal: `GIT_TERMINAL_PROMPT=0` and (unix)
 /// its own session, so neither git nor anything it runs (a credential helper,
@@ -46,7 +46,7 @@ pub(crate) fn git_command() -> Result<Command, String> {
     Ok(cmd)
 }
 
-/// A plain `git` that shares Jan's terminal, so it can ask for credentials
+/// A plain `git` that shares Orbit's terminal, so it can ask for credentials
 /// there. Only for a caller that knows nothing else is using the terminal --
 /// a plain `jan plugin install`, never the TUI.
 pub(crate) fn git_command_on_terminal() -> Result<Command, String> {
@@ -92,9 +92,9 @@ fn run(repo: &Path, index: Option<&Path>, args: &[&str]) -> Result<String, Strin
 fn repo_command(repo: &Path, args: &[&str]) -> Result<Command, String> {
     let mut cmd = git_command()?;
     cmd.arg("-C").arg(repo).args(args);
-    cmd.env("GIT_AUTHOR_NAME", "Jan Agent")
+    cmd.env("GIT_AUTHOR_NAME", "Orbit Agent")
         .env("GIT_AUTHOR_EMAIL", "agent@jan.ai")
-        .env("GIT_COMMITTER_NAME", "Jan Agent")
+        .env("GIT_COMMITTER_NAME", "Orbit Agent")
         .env("GIT_COMMITTER_EMAIL", "agent@jan.ai");
     Ok(cmd)
 }
@@ -632,7 +632,7 @@ const TIDY_FACTS_MAX_LINES: usize = 200;
 /// it contains, the registered worktrees (one gone from disk flagged), and
 /// the PR numbers squash merges and reverts left in its recent log.
 ///
-/// Jan runs these itself, from a fixed list, so the tidy never needs a
+/// Orbit runs these itself, from a fixed list, so the tidy never needs a
 /// shell. Everything is local: no fetch, no `gh`, so a remote-tracking
 /// branch is only as fresh as the user's last fetch. `None` when `repo` is
 /// not in a git work tree, has no default branch, or git fails, so the tidy
@@ -665,7 +665,7 @@ pub(crate) fn tidy_facts(repo: &Path, today: &str) -> Option<String> {
     let prs = pr_numbers(&subjects);
 
     let mut out = vec![
-        "Facts Jan gathered from the project's local git (no fetch, so remote branches are as of \
+        "Facts Orbit gathered from the project's local git (no fetch, so remote branches are as of \
          the last fetch):"
             .to_string(),
         format!("Today: {today}"),
@@ -919,14 +919,14 @@ fn alternates(checkout: &Path) -> Result<Vec<PathBuf>, String> {
 
 /// Whether `key` (as `git config --list` spells it) is one a clone and
 /// everyday work in it leave behind and that cannot name a program. Every
-/// other key of a child's config is emptied for Jan's own git: whatever it is
+/// other key of a child's config is emptied for Orbit's own git: whatever it is
 /// (`filter.*`, `diff.*`, `merge.*`, `credential.*`, `remote.*.uploadpack`,
 /// `core.sshCommand`, ...), it may be a command git would run.
 ///
 /// The numeric and size tuning keys are left alone for a second reason: git
 /// parses them as numbers and dies on the empty value that would neutralise
 /// them (`bad numeric config value '' for 'core.compression'`), which would
-/// fail every one of Jan's reads of the checkout. A number cannot run
+/// fail every one of Orbit's reads of the checkout. A number cannot run
 /// anything. Only keys with no subsection are listed: `diff.<driver>.*` and
 /// `gc.<pattern>.*` are not these.
 #[cfg(feature = "cli")]
@@ -968,7 +968,7 @@ fn is_numeric_tuning(section: &str, name: &str) -> bool {
 }
 
 /// A repository made by [`clone_shared`] that its child has worked in, opened
-/// only while it is still what Jan made. Jan's git runs unsandboxed where the
+/// only while it is still what Orbit made. Orbit's git runs unsandboxed where the
 /// child's was confined to this checkout, and the child controls everything
 /// in its `.git`: its config can name programs git then runs, its `.git` can
 /// be a file, or hold a `commondir`, pointing at another repository, and its
@@ -1034,7 +1034,7 @@ impl Checkout {
                 return Err(format!("its git config sets {key}, which makes git read more"));
             }
             if key == "core.repositoryformatversion" && value != "0" {
-                return Err("its repository format is not the one Jan made".to_string());
+                return Err("its repository format is not the one Orbit made".to_string());
             }
             if inert_config(key) {
                 continue;
@@ -1052,7 +1052,7 @@ impl Checkout {
         Ok(Self { path: path.to_path_buf(), overrides })
     }
 
-    /// The options every git of Jan's in the checkout takes, ahead of the
+    /// The options every git of Orbit's in the checkout takes, ahead of the
     /// subcommand: the child's config emptied of anything that could run,
     /// then what no config may turn back on.
     fn hardened(&self) -> Vec<String> {
@@ -1666,7 +1666,7 @@ fn ignore_rules(
 /// from status with `update-index --skip-worktree` or `--assume-unchanged`.
 /// So a source counts only if it is a blob in HEAD (one `ls-tree`) whose id
 /// matches the file on disk (one `hash-object` of its bytes on stdin).
-/// `--no-filters`, since a clean filter is config the child could set; Jan
+/// `--no-filters`, since a clean filter is config the child could set; Orbit
 /// does the one conversion a checkout makes itself, CRLF to LF, because Git
 /// for Windows checks a tracked file out as CRLF under its default
 /// `core.autocrlf=true` while the blob is LF (git reads a rule line without
@@ -1745,7 +1745,7 @@ fn changed_paths_with(
 }
 
 /// Run `f` with `config` as the user's global git config, as a user's own
-/// `~/.gitconfig` reaches every git Jan runs (repo config does not reach a
+/// `~/.gitconfig` reaches every git Orbit runs (repo config does not reach a
 /// clone). Tests run with one thread, so the variable is safe to set; it is
 /// put back even when `f` panics.
 #[cfg(all(test, feature = "cli"))]
@@ -1796,7 +1796,7 @@ mod tests {
     /// git, and whatever it runs (credential helpers, ssh, aliases), cannot
     /// prompt on the TUI's terminal. The `/dev/tty` probe is only meaningful
     /// when the test runner has a terminal (it says "opened" for a git that
-    /// shares Jan's session); `GIT_TERMINAL_PROMPT` is checked regardless.
+    /// shares Orbit's session); `GIT_TERMINAL_PROMPT` is checked regardless.
     #[cfg(unix)]
     #[test]
     fn git_never_prompts_on_the_terminal() {
@@ -1931,7 +1931,7 @@ mod tests {
     /// `std::fs::canonicalize` yields a verbatim `\\?\C:\...` path on Windows,
     /// and `git worktree add` refuses to create directories under one
     /// (`could not create leading directories ... Invalid argument`) while
-    /// every other git call accepts it. Jan stores canonical paths for child
+    /// every other git call accepts it. Orbit stores canonical paths for child
     /// workspaces, so a worktree created from one must still be created.
     #[cfg(windows)]
     #[test]
@@ -2799,7 +2799,7 @@ mod tests {
         assert!(on_disk.windows(2).any(|w| w == b"\r\n"), "the checkout converted it");
         let child = Checkout::open(&wt, &objects).unwrap();
         std::fs::write(wt.join("dist/app.js"), "x").unwrap();
-        // The user's own config reaches every git Jan runs, so status reads
+        // The user's own config reaches every git Orbit runs, so status reads
         // the converted files as the clean checkout they are.
         let config = "[core]\n\tautocrlf = true\n";
         let work = || with_global_config(config, || child.uncommitted());

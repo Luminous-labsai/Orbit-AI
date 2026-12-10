@@ -16,7 +16,7 @@ import { join, relative, isAbsolute } from 'node:path'
 import test from 'node:test'
 
 import {
-  JanInstallError,
+  OrbitInstallError,
   PLATFORM_KEYS,
   binName,
   findRuntime,
@@ -79,7 +79,7 @@ test('a platform maps to the artifact the manifest publishes for it', () => {
   assert.equal(platformKey('win32', 'x64'), 'windows-x86_64')
   assert.equal(platformKey('win32', 'arm64'), 'windows-aarch64')
   assert.throws(() => platformKey('sunos', 'sparc'), (error) => {
-    assert.ok(error instanceof JanInstallError)
+    assert.ok(error instanceof OrbitInstallError)
     assert.match(error.message, /sunos\/sparc/)
     assert.match(error.message, /darwin-universal/)
     return true
@@ -148,7 +148,7 @@ test('a digest that does not match is an error, and leaves nothing behind', asyn
     await assert.rejects(
       installRuntime({ manifestUrl: published.url, root }),
       (error) => {
-        assert.ok(error instanceof JanInstallError)
+        assert.ok(error instanceof OrbitInstallError)
         assert.equal(error.expected, 'f'.repeat(64))
         assert.notEqual(error.actual, error.expected)
         assert.match(error.message, /hashes to/)
@@ -172,7 +172,7 @@ test('a version or digest that the manifest does not publish is refused, not sub
     await assert.rejects(
       installRuntime({ version: '0.0.0-other', manifestUrl: published.url, root }),
       (error) => {
-        assert.ok(error instanceof JanInstallError)
+        assert.ok(error instanceof OrbitInstallError)
         assert.match(error.message, /publishes 0\.0\.0-test, not 0\.0\.0-other/)
         return true
       },
@@ -180,7 +180,7 @@ test('a version or digest that the manifest does not publish is refused, not sub
     await assert.rejects(
       installRuntime({ sha256: 'a'.repeat(64), manifestUrl: published.url, root }),
       (error) => {
-        assert.ok(error instanceof JanInstallError)
+        assert.ok(error instanceof OrbitInstallError)
         assert.match(error.message, /not the a{64} this install pins/)
         return true
       },
@@ -199,7 +199,7 @@ test('a manifest without this platform is an error naming what it has', async ()
   const published = await channel({ archive: await makeArchive(source), omitPlatform: true })
   try {
     await assert.rejects(installRuntime({ manifestUrl: published.url, root }), (error) => {
-      assert.ok(error instanceof JanInstallError)
+      assert.ok(error instanceof OrbitInstallError)
       assert.match(error.message, new RegExp(`no entry for ${platformKey()}`))
       assert.equal(error.platform, platformKey())
       return true
@@ -255,7 +255,7 @@ test('an archive that names a member outside the staging directory is refused', 
   const published = await channel({ archive })
   try {
     await assert.rejects(installRuntime({ manifestUrl: published.url, root }), (error) => {
-      assert.ok(error instanceof JanInstallError)
+      assert.ok(error instanceof OrbitInstallError)
       assert.match(error.message, /member outside the install directory/)
       return true
     })
@@ -316,6 +316,6 @@ test('untrusted version paths are refused before downloading', async (t) => {
   t.after(() => rm(root, { recursive: true, force: true }))
   const published = await channel({ archive: await makeArchive(root), version: '../escaped' })
   t.after(published.close)
-  await assert.rejects(installRuntime({ root: join(root, 'cache'), manifestUrl: published.url }), JanInstallError)
+  await assert.rejects(installRuntime({ root: join(root, 'cache'), manifestUrl: published.url }), OrbitInstallError)
   assert.equal(published.artifacts(), 0)
 })

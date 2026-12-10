@@ -8,7 +8,7 @@ const consent = vi.hoisted(() => ({
   answer: vi.fn(),
   cancel: vi.fn(),
 }))
-vi.mock('@janhq/tauri-plugin-agent-tools-api', () => ({
+vi.mock('@orbit-ai/tauri-plugin-agent-tools-api', () => ({
   consentRequest: consent.request,
   consentAnswer: consent.answer,
   consentCancelThread: consent.cancel,

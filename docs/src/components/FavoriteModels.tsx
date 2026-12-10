@@ -44,7 +44,7 @@ export default function FavoriteModels() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          All the tools you need to make Jan yours
+          All the tools you need to make Orbit yours
         </motion.h2>
 
         {/* Step 1: Use any model you want */}
@@ -118,7 +118,7 @@ export default function FavoriteModels() {
                 </span>
               </h3>
               <p className="text-gray-700 mb-4 max-w-sm text-base -tracking-[0.4px]">
-                Your context carries over, so you don’t repeat yourself. Jan
+                Your context carries over, so you don’t repeat yourself. Orbit
                 remembers your context and preferences.
               </p>
               {/* <Button
@@ -156,7 +156,7 @@ export default function FavoriteModels() {
                   {/* Things to remember section */}
                   <div className="">
                     <h5 className="text-xl font-bold text-black mb-4 px-4">
-                      Things Jan keeps in mind
+                      Things Orbit keeps in mind
                     </h5>
                     <ul className="space-y-2 text-sm text-gray-800">
                       {thingsToRemember.map((item) => (

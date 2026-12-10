@@ -1,34 +1,34 @@
 ---
-title: Jan Nano 32k
-description: Jan-Nano-Gguf Model
+title: Orbit Nano 32k
+description: Orbit-Nano-Gguf Model
 ---
 
 import ResearchPostLayout from '@/components/ResearchPostLayout'
-import OpenInJanButton from '@/components/OpenInJanButton'
+import OpenInOrbitButton from '@/components/OpenInOrbitButton'
 import { Callout } from 'nextra/components'
 
-<ResearchPostLayout title="Jan Nano 32k">
+<ResearchPostLayout title="Orbit Nano 32k">
 
-![Jan Nano](https://catalog.jan.ai/docs/jan-nano0.png)
+![Orbit Nano](https://catalog.jan.ai/docs/jan-nano0.png)
 
-## Why Jan Nano?
+## Why Orbit Nano?
 
-Most language models face a fundamental tradeoff where powerful capabilities require a lot of computational resources. Jan
+Most language models face a fundamental tradeoff where powerful capabilities require a lot of computational resources. Orbit
 Nano breaks this constraint through a focused design philosophy where instead of trying to know everything, it excels at
 knowing how to find anything.
 
-<OpenInJanButton href="jan://models/huggingface/Menlo/Jan-nano-gguf" />
+<OpenInOrbitButton href="jan://models/huggingface/Menlo/Orbit-nano-gguf" />
 
-## What is Jan Nano?
+## What is Orbit Nano?
 
-Jan Nano is a compact 4-billion parameter language model specifically designed and trained for deep research tasks.
+Orbit Nano is a compact 4-billion parameter language model specifically designed and trained for deep research tasks.
 This model has been optimized to work seamlessly with Model Context Protocol (MCP) servers, enabling efficient integration
 with various research tools and data sources.
 
-The model and its different model variants are fully supported by Jan.
+The model and its different model variants are fully supported by Orbit.
 
 <Callout type="info">
-  To use Jan-Nano, you will need to use a search engine via MCP. You can enable MCP in the **Settings**
+  To use Orbit-Nano, you will need to use a search engine via MCP. You can enable MCP in the **Settings**
   tab under **Advanced Settings**.
 </Callout>
 
@@ -46,36 +46,36 @@ The model and its different model variants are fully supported by Jan.
   - RTX 30/40 series or newer
 
 
-## Using Jan-Nano-32k
+## Using Orbit-Nano-32k
 
 **Step 1**
-Download Jan from [here](https://jan.ai/download/).
+Download Orbit from [here](https://jan.ai/download/).
 
 **Step 2**
-Go to the Hub Tab, search for Jan-Nano-Gguf, and click on the download button to the best model size for your system.
+Go to the Hub Tab, search for Orbit-Nano-Gguf, and click on the download button to the best model size for your system.
 
-![Jan Nano](../docs/desktop/_assets/jan-nano1.png)
+![Orbit Nano](../docs/desktop/_assets/jan-nano1.png)
 
 **Step 3**
-Go to **Settings** > **Model Providers** > **Llama.cpp** click on the pencil icon and enable tool use for Jan-Nano-Gguf.
+Go to **Settings** > **Model Providers** > **Llama.cpp** click on the pencil icon and enable tool use for Orbit-Nano-Gguf.
 
 **Step 4**
-To take advantage of Jan-Nano's full capabilities, you need to enable MCP support. We're going to use it with Serper's
+To take advantage of Orbit-Nano's full capabilities, you need to enable MCP support. We're going to use it with Serper's
 API. You can get a free API key from [here](https://serper.dev/). Sign up and they will immediately generate one for you.
 
 **Step 5**
-Add the serper MCP to Jan via the **Settings** > **MCP Servers** tab.
+Add the serper MCP to Orbit via the **Settings** > **MCP Servers** tab.
 
 ![Serper MCP](../docs/desktop/_assets/serper-mcp.png)
 
 **Step 6**
-Open up a new chat and ask Jan-Nano to search the web for you.
+Open up a new chat and ask Orbit-Nano to search the web for you.
 
-![Jan Nano](https://catalog.jan.ai/docs/jan-nano-demo.gif)
+![Orbit Nano](https://catalog.jan.ai/docs/jan-nano-demo.gif)
 
 ## Queries to Try
 
-Here are some example queries to showcase Jan-Nano's web search capabilities:
+Here are some example queries to showcase Orbit-Nano's web search capabilities:
 
 1. **Current Events**: What are the latest developments in renewable energy adoption in Germany and Denmark?
 2. **International Business**: What is the current status of Tesla's Gigafactory in Berlin and how has it impacted the local economy?
@@ -108,21 +108,21 @@ Here are some example queries to showcase Jan-Nano's web search capabilities:
     - 4xA6000 for vllm server (inferencing)
 
 - What frontend should I use?
-  - Jan (recommended)
+  - Orbit (recommended)
   - Download link: https://jan.ai/download
 
 - Getting Jinja errors in LM Studio?
   - Use Qwen3 template from other LM Studio compatible models
   - Disable “thinking” and add the required system prompt
   - Fix coming soon in future GGUF releases
-- Having model loading issues in Jan?
-  - Use latest beta version: Jan-beta_0.5.18-rc6-beta
+- Having model loading issues in Orbit?
+  - Use latest beta version: Orbit-beta_0.5.18-rc6-beta
   - Ensure proper CUDA support for your GPU
   - Check VRAM requirements match your quantization choice
 
 ## Resources
 
-- [Jan-Nano Model on Hugging Face](https://huggingface.co/Menlo/Jan-nano)
-- [Jan-Nano GGUF on Hugging Face](https://huggingface.co/Menlo/Jan-nano-gguf)
+- [Orbit-Nano Model on Hugging Face](https://huggingface.co/Menlo/Orbit-nano)
+- [Orbit-Nano GGUF on Hugging Face](https://huggingface.co/Menlo/Orbit-nano-gguf)
 
 </ResearchPostLayout>

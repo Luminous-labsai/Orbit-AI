@@ -1,12 +1,12 @@
 ---
-title: Jan-v2-VL
+title: Orbit-v2-VL
 description: 8B vision-language model for long-horizon agentic automation in real software environments
 keywords:
   [
-    Jan,
-    Jan Models,
-    Jan-v2-VL,
-    Jan-v2-VL-med,
+    Orbit,
+    Orbit Models,
+    Orbit-v2-VL,
+    Orbit-v2-VL-med,
     vision language model,
     agentic automation,
     UI control,
@@ -18,12 +18,12 @@ keywords:
 
 import { Callout } from 'nextra/components'
 
-# Jan-v2-VL
+# Orbit-v2-VL
 
-Jan-v2-VL is an 8B vision-language model built on Qwen3-VL-8B-Thinking, designed for **long-horizon, multi-step agentic tasks** in real software environments — browsers, desktop apps, and beyond. It combines language reasoning with visual perception to execute stable, many-step automation chains with minimal drift.
+Orbit-v2-VL is an 8B vision-language model built on Qwen3-VL-8B-Thinking, designed for **long-horizon, multi-step agentic tasks** in real software environments — browsers, desktop apps, and beyond. It combines language reasoning with visual perception to execute stable, many-step automation chains with minimal drift.
 
 <a
-  href="jan://models/huggingface/janhq/Jan-v2-VL-med-gguf"
+  href="jan://models/huggingface/orbit-ai/Orbit-v2-VL-med-gguf"
   style={{
     display: 'inline-flex',
     alignItems: 'center',
@@ -38,18 +38,18 @@ Jan-v2-VL is an 8B vision-language model built on Qwen3-VL-8B-Thinking, designed
     marginTop: '8px',
   }}
 >
-  Open in Jan
+  Open in Orbit
 </a>
 
 ## Variants
 
-Jan-v2-VL comes in three variants tuned for different latency/quality tradeoffs:
+Orbit-v2-VL comes in three variants tuned for different latency/quality tradeoffs:
 
 | Variant | Focus |
 |---------|-------|
-| **Jan-v2-VL-low** | Efficiency-oriented, lower latency |
-| **Jan-v2-VL-med** | Balanced latency and quality |
-| **Jan-v2-VL-high** | Deeper reasoning, higher think time |
+| **Orbit-v2-VL-low** | Efficiency-oriented, lower latency |
+| **Orbit-v2-VL-med** | Balanced latency and quality |
+| **Orbit-v2-VL-high** | Deeper reasoning, higher think time |
 
 ## Capabilities
 
@@ -63,17 +63,17 @@ Jan-v2-VL comes in three variants tuned for different latency/quality tradeoffs:
 
 ### Long-Horizon Execution
 
-Jan-v2-VL dramatically outperforms competing VLMs on the long-horizon benchmark, completing tasks up to 49 steps in a single turn — nearly 10x more than the next best model.
+Orbit-v2-VL dramatically outperforms competing VLMs on the long-horizon benchmark, completing tasks up to 49 steps in a single turn — nearly 10x more than the next best model.
 
 ![Long Horizon Benchmark — Task Length Executed in Single Turn](../_assets/jan-v2-vl-bench-1.png)
 
-All three Jan-v2-VL variants significantly exceed the Qwen3-VL-8B-Thinking baseline (score: 5):
+All three Orbit-v2-VL variants significantly exceed the Qwen3-VL-8B-Thinking baseline (score: 5):
 
 ![Long Horizon Execution — variant comparison](../_assets/jan-v2-vl-bench-2.png)
 
 ### Text-Only Benchmarks
 
-Jan-v2-VL maintains strong performance on standard language benchmarks with no degradation from the base model:
+Orbit-v2-VL maintains strong performance on standard language benchmarks with no degradation from the base model:
 
 ![Text-Only Benchmarks — MMLU, SimpleQA, IF Bench, AIME25, EQ Bench, Creative Writing, SWE Bench](../_assets/jan-v2-vl-bench-3.png)
 
@@ -91,21 +91,21 @@ Core vision capabilities are fully preserved across all variants:
 - **Hardware**: GPU recommended for real-time agentic use
 - **API Support**: OpenAI-compatible at localhost:1337
 
-## Using Jan-v2-VL
+## Using Orbit-v2-VL
 
 ### Quick Start
 
-1. Download Jan Desktop
-2. Click **Open in Jan** above, or open the **Hub** and search for Jan-v2-VL
-3. Choose Jan-v2-VL-med or another variant that fits your hardware, then click **Download**
-4. Once downloaded, select the downloaded Jan-v2-VL variant from the model selector in any chat
+1. Download Orbit Desktop
+2. Click **Open in Orbit** above, or open the **Hub** and search for Orbit-v2-VL
+3. Choose Orbit-v2-VL-med or another variant that fits your hardware, then click **Download**
+4. Once downloaded, select the downloaded Orbit-v2-VL variant from the model selector in any chat
 5. Start using it for browser automation or visual tasks
 
 ### Deployment Options
 
 **Using vLLM:**
 ```bash
-vllm serve janhq/Jan-v2-VL-high \
+vllm serve orbit-ai/Orbit-v2-VL-high \
     --host 0.0.0.0 \
     --port 1234 \
     --enable-auto-tool-choice \
@@ -115,8 +115,8 @@ vllm serve janhq/Jan-v2-VL-high \
 
 **Using llama.cpp:**
 ```bash
-llama-server --model Jan-v2-VL-high-Q8_0.gguf \
-    --vision-model-path mmproj-Jan-v2-VL-high.gguf \
+llama-server --model Orbit-v2-VL-high-Q8_0.gguf \
+    --vision-model-path mmproj-Orbit-v2-VL-high.gguf \
     --host 0.0.0.0 \
     --port 1234 \
     --jinja \
@@ -133,7 +133,7 @@ repetition_penalty: 1.0
 presence_penalty: 1.5
 ```
 
-## What Jan-v2-VL Does Well
+## What Orbit-v2-VL Does Well
 
 - **UI automation**: Navigate and interact with browsers and desktop applications via screenshots
 - **Long-horizon tasks**: Execute multi-step plans without losing context or drifting
@@ -156,11 +156,11 @@ presence_penalty: 1.5
 
 ## Models Available
 
-- [Jan-v2-VL-low on Hugging Face](https://huggingface.co/janhq/Jan-v2-VL-low)
-- [Jan-v2-VL-med on Hugging Face](https://huggingface.co/janhq/Jan-v2-VL-med)
-- [Jan-v2-VL-high on Hugging Face](https://huggingface.co/janhq/Jan-v2-VL-high)
+- [Orbit-v2-VL-low on Hugging Face](https://huggingface.co/orbit-ai/Orbit-v2-VL-low)
+- [Orbit-v2-VL-med on Hugging Face](https://huggingface.co/orbit-ai/Orbit-v2-VL-med)
+- [Orbit-v2-VL-high on Hugging Face](https://huggingface.co/orbit-ai/Orbit-v2-VL-high)
 
 ## Community
 
-- **Discussions**: [HuggingFace Community](https://huggingface.co/janhq/Jan-v2-VL-med/discussions)
-- **Support**: Available through Jan App at [jan.ai](https://jan.ai)
+- **Discussions**: [HuggingFace Community](https://huggingface.co/orbit-ai/Orbit-v2-VL-med/discussions)
+- **Support**: Available through Orbit App at [jan.ai](https://jan.ai)

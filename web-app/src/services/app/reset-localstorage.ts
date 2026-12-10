@@ -30,7 +30,7 @@ export function pruneLocalStorageByFlags(flags: WebdataResetFlags): void {
       k.lastUsedAssistant,
       k.defaultAssistantId,
       k.favoriteModels,
-      k.latestJanModel,
+      k.latestOrbitModel,
       k.defaultEmbeddingModel,
       k.modelSupportCache,
       k.janModelPromptDismissed,

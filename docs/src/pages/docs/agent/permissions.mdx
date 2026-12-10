@@ -1,7 +1,7 @@
 ---
 title: Tool Permissions
 description: The approval model, capabilities, and how to widen or narrow what the agent can reach.
-keywords: [Jan, Jan Agent, permissions, approval, sandbox, capabilities, tool policy]
+keywords: [Orbit, Orbit Agent, permissions, approval, sandbox, capabilities, tool policy]
 ---
 
 import { Callout } from 'nextra/components'
@@ -102,7 +102,7 @@ reports each such entry when a run starts; rename an old name to `memory`.
 
 ## The shell sandbox
 
-Jan can run shell commands under OS confinement - bubblewrap on Linux, Seatbelt on macOS,
+Orbit can run shell commands under OS confinement - bubblewrap on Linux, Seatbelt on macOS,
 AppContainer on Windows. Confined, a command can **write** only the project and its scratch
 directory, and reaches the network only if allowed. Reads are looser: the CLI keeps `$HOME` readable
 so `git` and `ssh` credential helpers work (`[tools].allow_home_read`, set it to `false` to close
@@ -112,7 +112,7 @@ The scratch directory is per session, in your OS cache dir: `<cache>/jan/<projec
 (`<cache>` is `~/.cache` on Linux, `~/Library/Caches` on macOS, `%LOCALAPPDATA%` on Windows; desktop
 chats use `<cache>/jan/chat`). The shell, the file tools and an approved escalated command all see it
 at that same path. It is removed when the session ends; one a crash left behind is removed at a later
-start once it has gone a week without a turn and no running Jan session holds it.
+start once it has gone a week without a turn and no running Orbit session holds it.
 
 Confined commands in a project also get a package cache, `<cache>/jan/<project>/pkg`, shared by that
 project's sessions and never by another project. `CARGO_HOME`, `npm_config_cache`, `YARN_CACHE_FOLDER`,
@@ -121,13 +121,13 @@ package-manager caches point inside it, so builds can download dependencies with
 `~/.cargo`, `~/.npm` and so on. Your `~/.cargo/config.toml` is available read-only there;
 `credentials.toml` and `~/.cargo/bin` are not copied in. Unconfined and escalated commands keep your
 normal environment (an escalated command of a read-only subagent still runs confined, with the
-package cache). Jan does not clean this folder; delete it to reclaim the space.
+package cache). Orbit does not clean this folder; delete it to reclaim the space.
 
-While the sandbox is on, Jan's own home, `~/.jan`, is hidden from every tool and from the shell,
+While the sandbox is on, Orbit's own home, `~/.jan`, is hidden from every tool and from the shell,
 even when you run `jan` from your home directory. It holds `config.toml` (provider keys and hooks)
 and each project's `agent.toml`, memory and threads, so no approval can open it: file tools refuse
 the path, `ls`, `find` and `grep` leave it out, and the shell sees an empty directory. The agent
-still reaches memory and skills through its `memory_*` and `skill_*` tools. A git worktree Jan
+still reaches memory and skills through its `memory_*` and `skill_*` tools. A git worktree Orbit
 created under `~/.jan/worktrees/` stays reachable, because it is the project being worked on.
 
 Whether it is on depends on the surface:
@@ -233,7 +233,7 @@ than not at all. Adding `escalate` never gets a command past an approval it woul
 
 On macOS and Linux the `shell` tool runs `bash` (or `sh` where there is none). On Windows it runs
 PowerShell, never a bash: the sandbox is an AppContainer, and Git Bash's MSYS runtime cannot start
-inside one. Jan uses the first of these that it finds:
+inside one. Orbit uses the first of these that it finds:
 
 1. PowerShell 7 (`pwsh`), when it is installed under Program Files. The sandbox can only start
    programs from folders all apps may read, so a `pwsh` from the Microsoft Store, scoop, a zip in
@@ -247,7 +247,7 @@ runs. Hooks and plugin tools use the same shell. To force a specific shell, set
 
 ### The shell environment
 
-The shell does **not** inherit your full environment. Jan starts it from a minimal base -
+The shell does **not** inherit your full environment. Orbit starts it from a minimal base -
 `PATH`, `HOME`, `TMPDIR`, locale, and the Windows system keys - so a secret in your environment
 (`OPENAI_API_KEY`, `SSH_AUTH_SOCK`, and the like) never reaches a command the model runs, whether or
 not the sandbox is on. This is deliberate, but it also means a command that needs a variable you

@@ -1415,7 +1415,7 @@ fn should_try_next_api_key(status: reqwest::StatusCode) -> bool {
 
 /// Names the proxy environment variables in force, without their values (they
 /// routinely carry credentials). A proxy set in the environment is a common
-/// reason a request fails for Jan and for nothing else, and it is invisible in
+/// reason a request fails for Orbit and for nothing else, and it is invisible in
 /// the error itself.
 #[cfg(any(not(feature = "cli"), test))]
 fn proxy_env_hint() -> Option<String> {
@@ -1478,7 +1478,7 @@ pub(crate) fn describe_request_error(err: &reqwest::Error) -> String {
 ///
 /// A thin delegate to [`super::genai_bridge`], which owns the wire format, SSE
 /// handling, provider field-name variance, and the retry policy. Every provider
-/// the agent talks to comes through here -- cloud, a Jan desktop API server, a
+/// the agent talks to comes through here -- cloud, a Orbit desktop API server, a
 /// local llama.cpp router, an MLX session -- so there is exactly one upstream
 /// implementation to reason about.
 ///
@@ -1520,7 +1520,7 @@ pub(crate) async fn stream_openai_chat_completions(
 /// [`resolve_upstream_for_model`]); the base is recovered by stripping that
 /// suffix and the native path appended in its place.
 ///
-/// `extra_headers` are the provider's custom headers plus Jan's own, the
+/// `extra_headers` are the provider's custom headers plus Orbit's own, the
 /// correlation id among them, so this request can be found in the provider's
 /// usage records later (see [`crate::core::agent::correlation`] and
 /// [`crate::core::agent::request_headers`]). This path also owns the HTTP
@@ -1582,7 +1582,7 @@ pub(crate) async fn stream_converted_chat_completions(
         for (name, value) in converter.extra_headers() {
             headers.push((name.to_string(), value.to_string()));
         }
-        // The provider's custom headers and Jan's own: the correlation id, so
+        // The provider's custom headers and Orbit's own: the correlation id, so
         // this request is findable in the provider's usage records, and the
         // session id and User-Agent. Harmless to a provider that does not use
         // them: an unknown request header is ignored.
@@ -2822,7 +2822,7 @@ mod tests {
 
     /// Custom headers reach the native path, but never as a second credential:
     /// a custom `x-api-key` would otherwise ride next to the converter's own
-    /// (reqwest's `header` appends), and Jan's own ids beat a custom spelling.
+    /// (reqwest's `header` appends), and Orbit's own ids beat a custom spelling.
     #[tokio::test]
     async fn the_converted_path_sends_custom_headers_without_a_second_credential() {
         use tokio::io::{AsyncReadExt, AsyncWriteExt};
@@ -2864,7 +2864,7 @@ mod tests {
         let extras = crate::core::agent::request_headers::extras(
             &custom,
             crate::core::agent::request_headers::owned(
-                Some("Jan-Agent/0.0.0 (test; test)"),
+                Some("Orbit-Agent/0.0.0 (test; test)"),
                 Some("jan-s-1"),
             ),
         );
@@ -2954,7 +2954,7 @@ mod tests {
         );
     }
 
-    /// A proxy in the environment breaks Jan and nothing else, and never shows up
+    /// A proxy in the environment breaks Orbit and nothing else, and never shows up
     /// in the error. Names only: the values carry credentials.
     #[test]
     fn proxy_env_hint_names_set_variables_without_their_values() {
@@ -3022,7 +3022,7 @@ mod tests {
         );
     }
 
-    /// A model served both by a Jan desktop API server (reachable over HTTP) and
+    /// A model served both by a Orbit desktop API server (reachable over HTTP) and
     /// by local engine descriptors (no base_url) must always resolve to the
     /// server. `HashMap` order is randomized, so the local entries outnumber the
     /// remote one here: without a deterministic preference this fails most runs.
@@ -3042,9 +3042,9 @@ mod tests {
             );
         }
         configs.insert(
-            "JanServer".to_string(),
+            "OrbitServer".to_string(),
             ProviderConfig {
-                provider: "JanServer".into(),
+                provider: "OrbitServer".into(),
                 base_url: Some("http://127.0.0.1:1337/v1".into()),
                 models: vec!["sentence-transformer-mini".into()],
                 ..Default::default()
@@ -3099,7 +3099,7 @@ mod tests {
     /// The reporting path (price, context window, header label) must name the
     /// provider the request is routed to. A gateway listing a slashed id
     /// verbatim wins over a provider whose key happens to match the prefix, on
-    /// both sides: reading the prefix first would price a Jan Router request
+    /// both sides: reading the prefix first would price a Orbit Router request
     /// against an `anthropic` entry that publishes neither window nor price.
     #[cfg(feature = "cli")]
     #[tokio::test]

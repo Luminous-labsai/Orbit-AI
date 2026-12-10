@@ -10,7 +10,7 @@
 use serde_json::{json, Value};
 
 /// The `memory` tool's description: what it is for and the reconcile rule that
-/// keeps the index small (janhq/jan-internal#497).
+/// keeps the index small (orbit-ai/jan-internal#497).
 const MEMORY_DESCRIPTION: &str = "Your long-term memory: durable facts (decisions, conventions, preferences, gotchas) kept across sessions. It is yours to curate; no op asks the user. Before writing, `search` or `view` for an existing note on the topic and update it (`edit`, or `write` over it) rather than adding another. When a new fact supersedes a note, `delete` the old one. When work a note tracks is finished, archive it by adding front matter `status: done` (it stays readable and searchable but leaves the index). Group related notes in a folder with `move` (`name` to `tui/scroll`); never write an index or overview note, the index is built for you. Keep notes short; never store secrets or session-only state.";
 
 /// The `bash` tool's description before any shell-specific note.
@@ -435,7 +435,7 @@ mod tests {
         assert_eq!(names, expected);
     }
 
-    /// `skill_write` gains an optional `scope` (janhq/jan-internal#394):
+    /// `skill_write` gains an optional `scope` (orbit-ai/jan-internal#394):
     /// additive, so `required` is unchanged and a caller that omits it keeps
     /// writing to the project. The schema must also serialize to the same
     /// bytes every time, since the tool array sits in the cached prefix.

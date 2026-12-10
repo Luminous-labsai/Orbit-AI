@@ -7,7 +7,7 @@ import {
   type JsonValue,
   type SettingValue,
   type ValidatedManifest,
-} from '@janhq/extension-api'
+} from '@orbit-ai/extension-api'
 import type { Endpoint } from '../endpoint.js'
 import type { HandleTable } from '../handles.js'
 import {

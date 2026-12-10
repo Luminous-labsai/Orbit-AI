@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ThreadMessage, type LocalModelProps } from '@janhq/core'
+import { ThreadMessage, type LocalModelProps } from '@orbit-ai/core'
 import { parseContextOverflow } from '@/utils/error'
 import { getLocalPropsExtension } from '@/lib/llamacppRouterProps'
 import { useModelProvider } from './useModelProvider'

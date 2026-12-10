@@ -1,14 +1,14 @@
 ---
-title: "Jan v0.8.2: Faster Startup, AMD ROCm/HIP on Linux & Resumable Downloads"
+title: "Orbit v0.8.2: Faster Startup, AMD ROCm/HIP on Linux & Resumable Downloads"
 version: 0.8.2
-description: "Jan v0.8.2 adds AMD ROCm/HIP backend support on Linux, a branded phased-startup loader with work deferred past first paint, pause/resume model downloads, a safer default context size, and a batch of chat, provider, and toast fixes."
+description: "Orbit v0.8.2 adds AMD ROCm/HIP backend support on Linux, a branded phased-startup loader with work deferred past first paint, pause/resume model downloads, a safer default context size, and a batch of chat, provider, and toast fixes."
 date: 2026-06-01
 ---
 
 import ChangelogHeader from "@/components/Changelog/ChangelogHeader"
 
 <ChangelogHeader
-  title="Jan v0.8.2: Faster Startup, AMD ROCm/HIP on Linux & Resumable Downloads"
+  title="Orbit v0.8.2: Faster Startup, AMD ROCm/HIP on Linux & Resumable Downloads"
   date="2026-06-01"
 />
 
@@ -16,9 +16,9 @@ import ChangelogHeader from "@/components/Changelog/ChangelogHeader"
 
 **AMD ROCm/HIP Backend (Experimental, Linux)**
 
-Jan now detects AMD GPUs and offers a HIP (ROCm) llama.cpp backend on **Linux**. The new `hip` backend is wired through detection, naming, prioritization (ranked above Vulkan when VRAM is sufficient), download/extract, and dependency verification. Both Jan's own asset format and the official llama.cpp ROCm asset names are folded onto a single canonical backend id, so listing, update checks, and migration treat every HIP variant as one.
+Orbit now detects AMD GPUs and offers a HIP (ROCm) llama.cpp backend on **Linux**. The new `hip` backend is wired through detection, naming, prioritization (ranked above Vulkan when VRAM is sufficient), download/extract, and dependency verification. Both Orbit's own asset format and the official llama.cpp ROCm asset names are folded onto a single canonical backend id, so listing, update checks, and migration treat every HIP variant as one.
 
-> **Experimental:** The entire ROCm/HIP backend is experimental in this release. Only **Linux** is shipped and supported — Windows ROCm/HIP is **not shipped**. If you run into problems, please [report them on GitHub](https://github.com/janhq/jan/issues) so we can stabilize AMD GPU support faster.
+> **Experimental:** The entire ROCm/HIP backend is experimental in this release. Only **Linux** is shipped and supported — Windows ROCm/HIP is **not shipped**. If you run into problems, please [report them on GitHub](https://github.com/orbit-ai/jan/issues) so we can stabilize AMD GPU support faster.
 
 **Branded Startup Loader & Faster First Paint**
 
@@ -38,7 +38,7 @@ When no context size is set and auto-fit is off, the llama.cpp router now defaul
 
 **Automatic Update Check Toggle**
 
-Settings gained a toggle for the automatic app update check. When disabled, Jan no longer hits the network for updates behind the scenes; the manual check still works on demand.
+Settings gained a toggle for the automatic app update check. When disabled, Orbit no longer hits the network for updates behind the scenes; the manual check still works on demand.
 
 **Provider & Key Management**
 
@@ -73,6 +73,6 @@ Italian was added to the in-app language switcher, and the Catalan locale code w
 
 ---
 
-Update your Jan or [download the latest](https://jan.ai/).
+Update your Orbit or [download the latest](https://jan.ai/).
 
-For the complete list of changes, see the [GitHub release notes](https://github.com/janhq/jan/releases/tag/v0.8.2)
+For the complete list of changes, see the [GitHub release notes](https://github.com/orbit-ai/jan/releases/tag/v0.8.2)

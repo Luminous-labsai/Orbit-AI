@@ -1,14 +1,14 @@
 import type {
   ExtensionModule,
-  JanManifest,
+  OrbitManifest,
   ValidatedManifest,
-} from '@janhq/extension-api'
+} from '@orbit-ai/extension-api'
 import type { BuiltinExtension } from '../builtins'
 
 /** A minimal valid manifest; `jan` fields can be overridden per test. */
 export function manifest(
   id: string,
-  jan: Partial<JanManifest> = {}
+  jan: Partial<OrbitManifest> = {}
 ): ValidatedManifest {
   return {
     name: `@test/${id}`,

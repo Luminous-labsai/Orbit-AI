@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ────────────────────────────────────────────────────────────
-# build-tui.sh — Build the Jan Agent CLI TUI binary and
+# build-tui.sh — Build the Orbit Agent CLI TUI binary and
 #                install it to ~/.local/bin.
 #
 # Usage:

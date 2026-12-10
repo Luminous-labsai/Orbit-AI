@@ -1,8 +1,8 @@
-# Contributing to Jan
+# Contributing to Orbit
 
-First off, thank you for considering contributing to Jan. It's people like you that make Jan such an amazing project.
+First off, thank you for considering contributing to Orbit. It's people like you that make Orbit such an amazing project.
 
-Jan is an AI assistant that can run 100% offline on your device. Think ChatGPT, but private, local, and under your complete control. If you're thinking about contributing, you're already awesome - let's make AI accessible to everyone, one commit at a time.
+Orbit is an AI assistant that can run 100% offline on your device. Think ChatGPT, but private, local, and under your complete control. If you're thinking about contributing, you're already awesome - let's make AI accessible to everyone, one commit at a time.
 
 ## Quick Links to Component Guides
 
@@ -12,9 +12,9 @@ Jan is an AI assistant that can run 100% offline on your device. Think ChatGPT, 
 - **[Tauri Backend](./src-tauri/CONTRIBUTING.md)** - Rust native integration
 - **[Tauri Plugins](./src-tauri/plugins/CONTRIBUTING.md)** - Hardware and system plugins
 
-## How Jan Actually Works
+## How Orbit Actually Works
 
-Jan is a desktop app that runs local AI models. Here's how the components actually connect:
+Orbit is a desktop app that runs local AI models. Here's how the components actually connect:
 
 ```
 ┌──────────────────────────────────────────────────────────┐
@@ -144,7 +144,7 @@ jan/
 
 **Option 1: The Easy Way (Make)**
 ```bash
-git clone https://github.com/janhq/jan
+git clone https://github.com/orbit-ai/jan
 cd jan
 make dev
 ```
@@ -153,8 +153,8 @@ make dev
 
 ### Reporting Bugs
 
-- **Ensure the bug was not already reported** by searching on GitHub under [Issues](https://github.com/janhq/jan/issues)
-- If you're unable to find an open issue addressing the problem, [open a new one](https://github.com/janhq/jan/issues/new)
+- **Ensure the bug was not already reported** by searching on GitHub under [Issues](https://github.com/orbit-ai/jan/issues)
+- If you're unable to find an open issue addressing the problem, [open a new one](https://github.com/orbit-ai/jan/issues/new)
 - Include your system specs and error logs - it helps a ton
 - Provide clear steps to reproduce the issue so we can quickly identify the root cause
 - Attach screenshots or screen recordings whenever possible - a visual is worth a thousand words when debugging
@@ -259,7 +259,7 @@ git commit -S -m "<your PR title>"
 git diff unsigned-backup HEAD   # must print nothing
 git push --force-with-lease origin HEAD
 ```
-`upstream` is whatever your remote for `janhq/jan` is called and `origin` is your fork (check with `git remote -v`). PRs are squash-merged, so collapsing them into one commit loses nothing. Unlike a rebase, this keeps changes made in merge commits. If `git diff` prints anything, stop and restore with `git reset --hard unsigned-backup`. After the push, every commit on the PR's **Commits** tab shows a **Verified** badge and the bot comment disappears.
+`upstream` is whatever your remote for `orbit-ai/jan` is called and `origin` is your fork (check with `git remote -v`). PRs are squash-merged, so collapsing them into one commit loses nothing. Unlike a rebase, this keeps changes made in merge commits. If `git diff` prints anything, stop and restore with `git reset --hard unsigned-backup`. After the push, every commit on the PR's **Commits** tab shows a **Verified** badge and the bot comment disappears.
 
 ### Pull Request Requirements
 - Include a screenshot or screen recording in your PR description showing the change in action
@@ -284,8 +284,8 @@ Common issues:
 
 - [Documentation](https://jan.ai/docs) - The manual you should read
 - [Discord Community](https://discord.gg/FTk2MvZwJH) - Where the community lives
-- [GitHub Issues](https://github.com/janhq/jan/issues) - Report bugs here
-- [GitHub Discussions](https://github.com/janhq/jan/discussions) - Ask questions
+- [GitHub Issues](https://github.com/orbit-ai/jan/issues) - Report bugs here
+- [GitHub Discussions](https://github.com/orbit-ai/jan/discussions) - Ask questions
 
 ## License
 

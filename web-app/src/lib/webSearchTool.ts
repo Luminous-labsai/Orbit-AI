@@ -1,4 +1,4 @@
-import { webSearch, webFetch } from '@janhq/tauri-plugin-websearch-api'
+import { webSearch, webFetch } from '@orbit-ai/tauri-plugin-websearch-api'
 import { useMCPServers } from '@/hooks/useMCPServers'
 import { useWebSearchConfig } from '@/hooks/useWebSearchConfig'
 import { TRUNCATION_MARKER } from '@/lib/toolPresentation'

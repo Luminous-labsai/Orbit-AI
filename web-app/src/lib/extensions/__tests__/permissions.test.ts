@@ -83,7 +83,7 @@ describe('matchesNetwork', () => {
 })
 
 describe('matchesNetwork and the local API server', () => {
-  it("never reaches Jan's own API server port, whatever the grant", () => {
+  it("never reaches Orbit's own API server port, whatever the grant", () => {
     for (const [grant, host] of [
       ['network:*', '127.0.0.1'],
       ['network:*', 'localhost'],

@@ -10,16 +10,16 @@ export type Post = {
 export const POSTS: Post[] = [
   {
     slug: 'jan-v3-5-4b',
-    title: 'Jan-v3.5-4B',
+    title: 'Orbit-v3.5-4B',
     description:
-      'The first Jan personality — a 4B model fine-tuned for math reasoning with a distinct conversational identity.',
+      'The first Orbit personality — a 4B model fine-tuned for math reasoning with a distinct conversational identity.',
     tags: ['personality', 'reasoning', 'vision'],
     cover: '/assets/images/research/jan-v3-5-4b-banner.png',
     date: '2026-03-20',
   },
   {
     slug: 'jan-code-4b',
-    title: 'Jan-Code-4B',
+    title: 'Orbit-Code-4B',
     description:
       'Lightweight 4B code-tuned model for fast local coding assistance and agentic workflows.',
     tags: ['code', 'vision'],
@@ -28,7 +28,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: 'jan-v3-4b',
-    title: 'Jan-v3-4B',
+    title: 'Orbit-v3-4B',
     description:
       '4B parameter instruct model distilled from a larger teacher, optimized as a fine-tuning base.',
     tags: ['instruct', 'vision'],
@@ -37,7 +37,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: 'jan-v2-vl',
-    title: 'Jan-v2-VL',
+    title: 'Orbit-v2-VL',
     description:
       '8B vision-language model for long-horizon agentic automation in real software environments.',
     tags: ['vision', 'reasoning'],
@@ -46,7 +46,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: 'jan-v1',
-    title: 'Jan-v1',
+    title: 'Orbit-v1',
     description:
       '4B parameter model with strong performance on reasoning benchmarks.',
     tags: ['reasoning'],
@@ -55,7 +55,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: 'jan-nano-128',
-    title: 'Jan Nano 128k',
+    title: 'Orbit Nano 128k',
     description:
       'Compact model with a 128k context window for long-document research and tool use.',
     tags: ['deep research', 'edge'],
@@ -64,7 +64,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: 'jan-nano-32',
-    title: 'Jan Nano 32k',
+    title: 'Orbit Nano 32k',
     description:
       'Compact 32k-context model for fast local research and tool calling.',
     tags: ['deep research', 'edge'],

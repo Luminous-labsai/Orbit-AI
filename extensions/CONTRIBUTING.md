@@ -1,19 +1,19 @@
-# Contributing to Jan Extensions
+# Contributing to Orbit Extensions
 
 [<- Back to Main Contributing Guide](../CONTRIBUTING.md)
 
-Extensions add specific features to Jan as self-contained modules. Every
+Extensions add specific features to Orbit as self-contained modules. Every
 extension exports `activate(ctx)` (and optionally `deactivate()`) and reaches
 the app only through `ctx`. There is no base class to extend.
 
 There are two kinds:
 
 - **Built-ins** (this folder) run in the main window and receive an
-  `InternalExtensionContext` from `@janhq/core`. Next to the stable API they
+  `InternalExtensionContext` from `@orbit-ai/core`. Next to the stable API they
   get `ctx.internal` (service registry, fs, downloads, engines, internal
   tools, secrets), which has no stability guarantee.
 - **Third-party extensions** run in a Web Worker each, receive the stable
-  `ExtensionContext` from `@janhq/extension-api` and can use only what their
+  `ExtensionContext` from `@orbit-ai/extension-api` and can use only what their
   manifest permissions grant. `extensions-samples/hello-provider` is the
   reference; start from it.
 
@@ -34,13 +34,13 @@ The host activates them from `HOST_BUILTINS` in
 ## Adding a built-in
 
 1. `extensions/<name>-extension/package.json`: name it
-   `@janhq/<name>-extension`, depend on `@janhq/core` (`workspace:*`), and add
+   `@orbit-ai/<name>-extension`, depend on `@orbit-ai/core` (`workspace:*`), and add
    a `jan` manifest field:
    ```json
    "jan": {
      "id": "jan.<name>",
      "displayName": "My Feature",
-     "publisher": "Jan",
+     "publisher": "Orbit",
      "apiVersion": "^1.0.0",
      "main": "dist/index.js",
      "permissions": []
@@ -52,7 +52,7 @@ The host activates them from `HOST_BUILTINS` in
    `download-extension` (the smallest).
 3. `src/index.ts`:
    ```ts
-   import { ServiceKeys, type InternalExtensionContext } from '@janhq/core'
+   import { ServiceKeys, type InternalExtensionContext } from '@orbit-ai/core'
 
    export async function activate(ctx: InternalExtensionContext): Promise<void> {
      const service = createMyService(ctx)

@@ -7,7 +7,7 @@ import { Fzf } from 'fzf'
 import { TEMPORARY_CHAT_ID } from '@/constants/chat'
 import { useAgentMode } from '@/hooks/useAgentMode'
 import { getExtensionHost } from '@/lib/extensions/host'
-import { ServiceKeys } from '@janhq/core'
+import { ServiceKeys } from '@orbit-ai/core'
 import { useChatSessions } from '@/stores/chat-session-store'
 import { useAppState } from '@/hooks/useAppState'
 import { cleanupThreadWorkspace } from '@/lib/agentTools'
@@ -17,7 +17,7 @@ import {
   deleteCoworkConversation,
   hasCoworkSession,
 } from '@/lib/coworkDelete'
-import { consentCancelThread } from '@janhq/tauri-plugin-agent-tools-api'
+import { consentCancelThread } from '@orbit-ai/tauri-plugin-agent-tools-api'
 
 type ThreadState = {
   threads: Record<string, Thread>
@@ -97,7 +97,7 @@ const cleanupVectorDB = async (threadId: string) => {
  */
 const cleanupThreadCache = async (threadId: string) => {
   try {
-    const { EngineManager } = await import('@janhq/core')
+    const { EngineManager } = await import('@orbit-ai/core')
     const engine = EngineManager.instance().get('llamacpp') as
       | { forgetThreadCache?: (id: string) => Promise<number> }
       | undefined

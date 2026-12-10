@@ -1,7 +1,7 @@
 {
-  "name": "@janhq/adk",
+  "name": "@orbit-ai/adk",
   "version": "0.1.0",
-  "description": "JavaScript and TypeScript client for the Jan agent runtime: sessions, streamed turns, and host tools over `jan cli agent rpc`",
+  "description": "JavaScript and TypeScript client for the Orbit agent runtime: sessions, streamed turns, and host tools over `jan cli agent rpc`",
   "keywords": [
     "jan",
     "agent",
@@ -10,7 +10,7 @@
   ],
   "homepage": "https://jan.ai",
   "license": "Apache-2.0",
-  "author": "Jan <service@jan.ai>",
+  "author": "Orbit <service@jan.ai>",
   "type": "module",
   "main": "src/index.js",
   "types": "src/index.d.ts",

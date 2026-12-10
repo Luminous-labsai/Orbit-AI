@@ -1,9 +1,9 @@
 ---
 name: jan
-description: Use when onboarding users to Jan Agent or explaining project and global configuration, skills, memory, providers, and MCP servers.
+description: Use when onboarding users to Orbit Agent or explaining project and global configuration, skills, memory, providers, and MCP servers.
 ---
-# Jan Agent
-When enabled, Jan lists this skill's name and purpose. The model loads its body with `skill_read`
+# Orbit Agent
+When enabled, Orbit lists this skill's name and purpose. The model loads its body with `skill_read`
 only when the task needs it.
 
 
@@ -11,9 +11,9 @@ Run `jan` in a folder. That CWD is the project root; `--project DIR` selects ano
 
 ## Project files
 
-Jan reads one non-empty instructions file per folder, from the project root and its ancestors. The
+Orbit reads one non-empty instructions file per folder, from the project root and its ancestors. The
 nearest file wins. `AGENTS.md` is the default and what `/init` writes; a legacy `JAN.md` still loads
-and wins over `AGENTS.md` in the same folder. It is the only file Jan keeps in the project; commit it
+and wins over `AGENTS.md` in the same folder. It is the only file Orbit keeps in the project; commit it
 to share instructions.
 Everything else is per-user state under `~/.jan/`, created on first use.
 
@@ -51,18 +51,18 @@ A simple skill can be `skills/<name>.md`. Skill precedence is project > user (`~
 built-in `jan`. Plugin skills are always named `<plugin>:<name>`. `/skills` lists each skill's scope
 and marks shadowed ones, and `skill_write` with `scope: "user"` writes a user skill. Symlinked
 skill folders are followed. Run `jan cli agent status --project .` to scaffold
-the store. A project that still has a `.jan/` folder from an older Jan is moved into
-`~/.jan/projects/` automatically the next time Jan starts in it.
+the store. A project that still has a `.jan/` folder from an older Orbit is moved into
+`~/.jan/projects/` automatically the next time Orbit starts in it.
 `memory_cross_project = false` in `config.toml` hides other projects' memory from the agent.
 Memory is curated by the agent with one `memory` tool (view/search/write/edit/delete/move; no prompts).
 The in-prompt index is capped at ~1,500 tokens; `status: done` front matter archives a note.
 `/memory tidy` tidies it in a background subagent (at most 30 changes per tidy), and `memory_auto_tidy = false` in `config.toml`
 turns off the automatic tidy that runs once a session when the index is over budget.
 
-Jan Desktop stores its settings and shared MCP configuration under the platform support folder:
+Orbit Desktop stores its settings and shared MCP configuration under the platform support folder:
 
 ```text
-<support-folder>/Jan/
+<support-folder>/Orbit/
 |-- settings.json             # Desktop settings, including an optional data_folder
 `-- data/                     # default JAN_DATA_FOLDER
     |-- mcp_config.json       # shared MCP server definitions
@@ -80,7 +80,7 @@ Linux:   $XDG_DATA_HOME, or ~/.local/share
 Windows: %APPDATA%
 ```
 
-`JAN_DATA_FOLDER` overrides the `data/` location. Otherwise Jan uses
-`settings.json`'s `data_folder`, then `<support-folder>/Jan/data`.
-Add MCP servers in Desktop at `Settings > MCP Servers`; Jan writes
+`JAN_DATA_FOLDER` overrides the `data/` location. Otherwise Orbit uses
+`settings.json`'s `data_folder`, then `<support-folder>/Orbit/data`.
+Add MCP servers in Desktop at `Settings > MCP Servers`; Orbit writes
 `<JAN_DATA_FOLDER>/mcp_config.json`.

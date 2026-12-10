@@ -6,7 +6,7 @@ import {
   ContentType,
   MessageStatus,
   type ThreadMessage,
-} from '@janhq/core'
+} from '@orbit-ai/core'
 import {
   coalesceMessagesForAlternation,
   fillMissingToolInputs,

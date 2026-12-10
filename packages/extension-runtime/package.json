@@ -1,10 +1,10 @@
 {
-  "name": "@janhq/extension-runtime",
+  "name": "@orbit-ai/extension-runtime",
   "version": "0.1.0",
   "private": true,
-  "description": "Worker runtime for Jan extensions: typed RPC between the host window and one Web Worker per extension",
+  "description": "Worker runtime for Orbit extensions: typed RPC between the host window and one Web Worker per extension",
   "license": "Apache-2.0",
-  "author": "Jan <service@jan.ai>",
+  "author": "Orbit <service@jan.ai>",
   "type": "module",
   "sideEffects": false,
   "main": "dist/index.js",
@@ -30,7 +30,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@janhq/extension-api": "workspace:*",
+    "@orbit-ai/extension-api": "workspace:*",
     "acorn": "^8.15.0",
     "ses": "^2.3.0"
   },

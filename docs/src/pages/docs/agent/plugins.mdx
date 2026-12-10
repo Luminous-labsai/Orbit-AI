@@ -1,7 +1,7 @@
 ---
 title: Plugins
 description: Install skills from git repos or a marketplace as plugins.
-keywords: [Jan, Jan Agent, plugins, skills, marketplace, git, install]
+keywords: [Orbit, Orbit Agent, plugins, skills, marketplace, git, install]
 ---
 
 import { Callout } from 'nextra/components'
@@ -42,7 +42,7 @@ A plugin's payload is discovered conventionally, so a repo needs no manifest to 
   and `repo`. The directory name is the plugin's identity; the manifest's `name` is what
   `plugin list` shows when present.
 
-Jan discovers these conventional directories in Claude Code-style plugin repositories,
+Orbit discovers these conventional directories in Claude Code-style plugin repositories,
 including `anthropics/claude-plugins-official`. Installation does not guarantee runtime
 compatibility: external commands, credentials, and provider approval may still be required.
 
@@ -78,10 +78,10 @@ The plugin is cloned (`--depth 1`), validated to contain a plugin manifest, `ski
 Reinstalling an existing plugin is refused (remove it first). Specs with shell metacharacters are
 rejected outright - a plugin name is a name, not a command.
 
-In the TUI, installation continues directly into setup. Jan reads the plugin's
+In the TUI, installation continues directly into setup. Orbit reads the plugin's
 `.mcp.json` or inline `mcpServers` declarations, collects required keys in a masked
 field, and offers **Enable and connect** for each server. Nothing is enabled or
-executed until you confirm. For providers that accept Jan's OAuth client registration,
+executed until you confirm. For providers that accept Orbit's OAuth client registration,
 setup offers browser sign-in and reconnects after successful authorization.
 
 Choose **Not now** or press Esc to keep the plugin installed without completing
@@ -90,7 +90,7 @@ choose one installed plugin. Type or paste to filter by name and description
 (case-insensitive); Backspace edits the search, Up/Down selects, Enter opens setup,
 and Esc cancels. Rows identify the installation directory and also show the manifest
 name when it differs. Opening the picker does not run setup for every plugin or enable
-any servers. No separate terminal command or Jan restart is needed. Plugins without
+any servers. No separate terminal command or Orbit restart is needed. Plugins without
 keys or MCP servers need no connection setup.
 
 Imported MCP servers use names such as `figma:figma` to avoid collisions. Existing
@@ -102,14 +102,14 @@ Shell credential injection is scoped to the project that registered the keys;
 starting a run in another project does not replace that project's shell credentials.
 
 OAuth browser sign-in requires successful client registration. If the provider
-rejects registration, Jan shows the endpoint, HTTP status, and rejection detail
+rejects registration, Orbit shows the endpoint, HTTP status, and rejection detail
 in the TUI instead of opening a consent page with a placeholder client ID.
 [Figma restricts its remote MCP server to approved clients](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/).
-**Remote Figma sign-in is currently blocked for Jan:** registration returns HTTP 403.
+**Remote Figma sign-in is currently blocked for Orbit:** registration returns HTTP 403.
 Installing the Figma plugin does not grant approval, and retrying setup does not remove
-that restriction. Jan does not currently accept pre-registered OAuth client credentials.
+that restriction. Orbit does not currently accept pre-registered OAuth client credentials.
 
-MCP connections already enabled in Jan remain in its user-owned configuration.
+MCP connections already enabled in Orbit remain in its user-owned configuration.
 Skipping setup does not disable them, and removing a plugin does not remove its imported
 MCP entries. Use `/mcp`, select the server, then **Disable** or **Remove server**.
 This also applies to placeholder servers declared by example plugins.
@@ -161,9 +161,9 @@ a plugin can fan work out to specialized agents exactly as it does in Claude Cod
 metadata is handled honestly:
 
 - `model` and `color` are ignored - the agent always runs on the session's model
-- `tools` is mapped onto Jan's tool names (`Read` -> `read`, `Glob` -> `glob`, `Grep` -> `grep`,
+- `tools` is mapped onto Orbit's tool names (`Read` -> `read`, `Glob` -> `glob`, `Grep` -> `grep`,
   `WebSearch` -> `web_search`, `WebFetch` -> `web_fetch`, `TodoWrite` -> `todo`, and so on);
-  names with no Jan equivalent are dropped, and an agent listing only unknown tools inherits the
+  names with no Orbit equivalent are dropped, and an agent listing only unknown tools inherits the
   parent's full tool policy
 - `skill_list` and `skill_read` stay available even when `tools` maps to a narrow set - a plugin
   agent can always load the skills its procedure references, matching Claude Code (see
@@ -257,7 +257,7 @@ marketplace = "https://example.com/jan-plugins/index.json"
 `install <name>` and `search` report the missing config - direct git URLs always work.
 
 <Callout type="info">
-Plugins are shared with Jan Desktop - the same project files, through the same directory. The
+Plugins are shared with Orbit Desktop - the same project files, through the same directory. The
 desktop agent exposes `agent_plugin_list`, `agent_plugin_install`, `agent_plugin_remove`, and
 `agent_plugin_search` for UI integration.
 </Callout>

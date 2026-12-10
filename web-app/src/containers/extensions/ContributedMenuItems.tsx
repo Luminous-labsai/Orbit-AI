@@ -1,4 +1,4 @@
-import type { MenuLocation } from '@janhq/extension-api'
+import type { MenuLocation } from '@orbit-ai/extension-api'
 import { IconDots } from '@tabler/icons-react'
 import {
   DropdownMenu,

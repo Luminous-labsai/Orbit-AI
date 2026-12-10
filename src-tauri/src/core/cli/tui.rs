@@ -5444,7 +5444,7 @@ struct App {
     /// Live panels for background subagents currently streaming, one per run.
     /// Several may be active at once; each renders its own rolling window.
     subagents: Vec<SubagentPanel>,
-    /// Agents Jan ran for itself this session (see `InternalAgent`), oldest
+    /// Agents Orbit ran for itself this session (see `InternalAgent`), oldest
     /// first, for `/agents`.
     internal_agents: Vec<InternalAgent>,
     /// The session's active file monitors, replaced wholesale by each
@@ -5762,7 +5762,7 @@ struct SubagentPanel {
     /// finished summary row's expand. A child's stream never reaches the
     /// parent's transcript, so it is kept here per child.
     transcript: Transcript,
-    /// An agent Jan runs for itself (compaction, memory tidy) rather than one
+    /// An agent Orbit runs for itself (compaction, memory tidy) rather than one
     /// the model dispatched: `/agents` marks it, and its end goes to
     /// `App::internal_agents` instead of a summary row in the transcript.
     internal: bool,
@@ -6126,7 +6126,7 @@ fn internal_agent_stats(panel: &SubagentPanel) -> Vec<Span<'static>> {
     vec![Span::styled(parts.join(" \u{b7} "), Style::new().fg(theme::muted()))]
 }
 
-/// A subagent's name as `/agents` shows it: Jan's own agents carry a dim
+/// A subagent's name as `/agents` shows it: Orbit's own agents carry a dim
 /// `internal` tag, so they read apart from the ones the model dispatched.
 fn agent_name_spans(panel: &SubagentPanel) -> Vec<Span<'static>> {
     let mut out = vec![agent_label(&panel.name)];
@@ -6184,7 +6184,7 @@ fn agent_activity(panel: &mut SubagentPanel) -> Vec<Span<'static>> {
 /// The name compaction is listed under in `/agents`.
 const COMPACTION_AGENT: &str = "compaction";
 
-/// An agent Jan ran for itself (compaction, memory tidy), kept for `/agents`.
+/// An agent Orbit ran for itself (compaction, memory tidy), kept for `/agents`.
 /// The main transcript only notes it in one line, so this is where its model,
 /// tokens, duration and result stay readable. A running memory tidy is still a
 /// live `SubagentPanel` in `App::subagents` and lands here when it ends; a
@@ -6477,8 +6477,8 @@ impl App {
         self.workspace = workspace;
     }
 
-    /// Run the session on `prompt` in place of Jan's system prompt, or back on
-    /// Jan's with `None`. Only a thread an RPC host wrote carries one; the run
+    /// Run the session on `prompt` in place of Orbit's system prompt, or back on
+    /// Orbit's with `None`. Only a thread an RPC host wrote carries one; the run
     /// args are swapped rather than edited because they are shared behind an
     /// `Arc` with any run already spawned from them.
     fn set_host_system_prompt(&mut self, prompt: Option<String>) {
@@ -6912,7 +6912,7 @@ impl App {
             .settle(outcome != SubagentOutcome::Finished);
         panel.active = None;
         panel.in_flight.clear();
-        // Jan's own agent reports in its own one-line note (`memory tidied:`),
+        // Orbit's own agent reports in its own one-line note (`memory tidied:`),
         // so it gets no row here and is kept for `/agents` alone.
         if panel.internal {
             panel.ended = Some(Instant::now());
@@ -7193,7 +7193,7 @@ impl App {
 
     /// Where the child `agent_detail` names is kept. A live child is found by
     /// its `target` (a pending one has only its name); a finished one in its
-    /// summary row's block, which keeps it, or among Jan's own agents.
+    /// summary row's block, which keeps it, or among Orbit's own agents.
     fn detail_at(&self) -> Option<DetailAt> {
         let id = self.agent_detail.as_deref()?;
         if let Some(i) = self.subagents.iter().position(|p| p.target() == id) {
@@ -7238,7 +7238,7 @@ impl App {
     }
 
     /// The child the open `/agents` detail shows, if it can still be steered:
-    /// `None` once it has ended, and for Jan's own agents, which no inbox
+    /// `None` once it has ended, and for Orbit's own agents, which no inbox
     /// reaches.
     fn steerable_detail_child(&self) -> Option<&SubagentPanel> {
         if !self.agent_detail_open() {
@@ -7773,7 +7773,7 @@ impl App {
     /// `/name` token (no whitespace yet), the popup was Esc-dismissed, or
     /// nothing matches.
     ///
-    /// Shown while a run is live as well as idle (janhq/jan-internal#395): Enter
+    /// Shown while a run is live as well as idle (orbit-ai/jan-internal#395): Enter
     /// runs a typed `/command` in any state, so hiding the popup mid-run only
     /// hid what could be run. Esc on the open popup dismisses it; only the next
     /// Esc, with the popup gone, cancels the run. Skills honor the `[skills].enabled`
@@ -9443,7 +9443,7 @@ impl App {
                     let run_id = panel.run_id.clone();
                     self.readdress_pending(&name, &run_id);
                 } else {
-                    // Jan's own agent never touches the conversation, so the
+                    // Orbit's own agent never touches the conversation, so the
                     // prose it starts beside is not committed early for it.
                     if !internal {
                         self.transcript.finalize_tool_group();
@@ -9993,7 +9993,7 @@ impl App {
     /// Recompute and publish the Orca-visible agent status from primary state
     /// (turn status plus pending prompts). The reporter dedupes, so calling
     /// this after every transition is cheap. The prompt preview carries the
-    /// pending permission summary (what Jan is blocked on) or the active
+    /// pending permission summary (what Orbit is blocked on) or the active
     /// subagent task, matching Orca's card fields.
     fn publish_agent_status(&mut self) {
         self.publish_agent_status_with(true);
@@ -18812,7 +18812,7 @@ fn init_command(app: &mut App) {
 
 /// The `/init` addendum for a project whose own file is the legacy `JAN.md`:
 /// keep editing it in place, and leave the rename to the user.
-const INIT_LEGACY_PARAGRAPH: &str = "`JAN.md` is Jan's legacy instructions file; new projects use \
+const INIT_LEGACY_PARAGRAPH: &str = "`JAN.md` is Orbit's legacy instructions file; new projects use \
 `AGENTS.md`, which other coding agents read too. Keep editing `JAN.md` in place -- it wins over an \
 `AGENTS.md` in the same folder -- and do not rename it yourself. In your report, mention that the \
 user can rename it to `AGENTS.md` if they want one file shared by every agent.";
@@ -21424,7 +21424,7 @@ fn reload_skill_entries(skills: &[crate::core::agent::skills::SkillMeta]) -> Vec
         .collect()
 }
 
-/// `/skills`: every skill Jan can see from this project, with its scope and
+/// `/skills`: every skill Orbit can see from this project, with its scope and
 /// invocation sides, and each one hidden by a same-named higher-precedence
 /// skill marked with what shadows it. Precedence: project > user > built-in;
 /// plugin skills are qualified `<plugin>:<name>` and never collide.
@@ -22265,7 +22265,7 @@ fn monitor_picker_items(monitors: &[MonitorSnapshot]) -> Vec<PickerItem> {
 
 /// One row per subagent this session can open, live ones first: a bullet
 /// (green while it runs, dim while it waits and once it has finished), its name, its dim stats and
-/// its status -- for a running child, what it is doing now. Jan's own agents
+/// its status -- for a running child, what it is doing now. Orbit's own agents
 /// (`internal`) follow, marked as internal. A single watermark row stands in
 /// when there are none. The row `value` is the child's `SubagentPanel::target`
 /// (its `run_id`, or its name while pending), which Enter drills into and
@@ -23136,8 +23136,8 @@ fn finish_account_login(app: &mut App, result: Result<String, String>) {
 fn login_success_message(provider: &str) -> String {
     format!("signed in to {provider}. Use /model to select a model.")
 }
-/// Warn after a Claude account sign-in that Jan reaches Anthropic directly
-/// with the user's OAuth token. Since Jan is a third-party client (not the
+/// Warn after a Claude account sign-in that Orbit reaches Anthropic directly
+/// with the user's OAuth token. Since Orbit is a third-party client (not the
 /// official Claude Code CLI), usage proceeds against Anthropic's Claude Code
 /// Terms of Service at the user's own risk; there is no guarantee that
 /// Anthropic permits third-party access to the same quota.
@@ -23145,8 +23145,8 @@ fn warn_on_claude_login(app: &mut App, provider: &str) {
     if provider == "anthropic" {
         app.system(
             Level::Warn,
-            "Claude sign-in: Jan is a third-party client. Using the Claude Code \
-             quota through Jan may not be sanctioned by Anthropic; proceed at \
+            "Claude sign-in: Orbit is a third-party client. Using the Claude Code \
+             quota through Orbit may not be sanctioned by Anthropic; proceed at \
              your own risk and review Anthropic's Terms of Service.",
         );
     }
@@ -23766,7 +23766,7 @@ fn restore_run_mode(app: &mut App, metadata: Option<&serde_json::Value>) {
 }
 
 /// Reload the system prompt an RPC host wrote a thread under, or return to
-/// Jan's for a thread with none, so the resumed conversation keeps the prompt
+/// Orbit's for a thread with none, so the resumed conversation keeps the prompt
 /// its history was produced under.
 fn restore_host_system_prompt(app: &mut App, metadata: Option<&serde_json::Value>) {
     let prompt = metadata
@@ -23779,7 +23779,7 @@ fn restore_host_system_prompt(app: &mut App, metadata: Option<&serde_json::Value
         // does not have; the user should know before the model reaches for them.
         app.note(
             "resumed on the host's system prompt from this thread; the host's tools are \
-             not available here. /new returns to Jan's prompt",
+             not available here. /new returns to Orbit's prompt",
         );
     }
     app.set_host_system_prompt(prompt);
@@ -24014,7 +24014,7 @@ fn worktrees_picker_items(
 ) -> Vec<PickerItem> {
     use crate::core::agent::child_workspace::{human_bytes, CheckoutState};
     if report.dir.is_none() {
-        return vec![watermark_item("no Jan home: there are no subagent worktrees")];
+        return vec![watermark_item("no Orbit home: there are no subagent worktrees")];
     }
     let dim = Style::new().fg(theme::muted());
     let (count, bytes) = report.removable();
@@ -27487,7 +27487,7 @@ fn push_fitting_hint<H: AsRef<str>>(spans: &mut Vec<Span<'static>>, hints: &[H],
 /// for the child. A draft shows as typed; an empty field shows what was sent
 /// and not yet taken, else the main view's working row while the child is
 /// generating, else the composer's placeholder, addressed to the child. A
-/// child that has ended, or one of Jan's own, takes nothing, and says so.
+/// child that has ended, or one of Orbit's own, takes nothing, and says so.
 fn detail_input_line(app: &App, width: u16) -> Vec<Line<'static>> {
     let note = |text: String| vec![Line::styled(text, Style::new().dim().italic())];
     let Some((panel, outcome)) = app.detail_panel() else {
@@ -27498,7 +27498,7 @@ fn detail_input_line(app: &App, width: u16) -> Vec<Line<'static>> {
         return note(format!("{name} has finished and takes no messages - Esc to go back"));
     }
     if panel.internal {
-        return note(format!("{name} is Jan's own agent and takes no messages"));
+        return note(format!("{name} is Orbit's own agent and takes no messages"));
     }
     if !app.input.is_empty() {
         return composer_lines(app);
@@ -41134,7 +41134,7 @@ fn a() {}
             args: json!({ "command": "git push" }),
         });
         let content =
-            "To github.com:janhq/jan.git\n   a1b2c3d..e4f5g6h  main -> main\nremote line\n[exit 0]";
+            "To github.com:orbit-ai/jan.git\n   a1b2c3d..e4f5g6h  main -> main\nremote line\n[exit 0]";
         app.apply(StreamEvent::ToolResult {
             id: "c1".into(),
             content: content.into(),
@@ -49613,7 +49613,7 @@ fn a() {}
     }
 
     /// A thread an RPC host wrote under its own system prompt resumes on that
-    /// prompt, carries it on the next save, and `/new` returns to Jan's.
+    /// prompt, carries it on the next save, and `/new` returns to Orbit's.
     #[test]
     fn a_host_system_prompt_round_trips_through_thread_metadata() {
         let mut app = test_app();
@@ -49626,12 +49626,12 @@ fn a() {}
         assert_eq!(saved[super::super::SYSTEM_PROMPT_KEY], "You drive the arm.");
 
         app.reset_session();
-        assert_eq!(prompt(&app), None, "a fresh session is Jan's again");
+        assert_eq!(prompt(&app), None, "a fresh session is Orbit's again");
         assert!(app.thread_metadata().is_none());
 
         restore_host_system_prompt(&mut app, Some(&meta));
         restore_host_system_prompt(&mut app, Some(&serde_json::json!({})));
-        assert_eq!(prompt(&app), None, "a thread without one resumes on Jan's");
+        assert_eq!(prompt(&app), None, "a thread without one resumes on Orbit's");
     }
 
     /// `/new` starts a session, so it takes a fresh session-start snapshot in
@@ -52494,7 +52494,7 @@ fn a() {}
         assert!(app.slash_matches().is_empty());
     }
 
-    /// janhq/jan-internal#395: Enter runs a `/command` mid-run, so the popup
+    /// orbit-ai/jan-internal#395: Enter runs a `/command` mid-run, so the popup
     /// that discovers and completes one shows mid-run too, and filters live.
     #[test]
     fn slash_shown_while_running() {
@@ -53091,7 +53091,7 @@ fn a() {}
         let _ = std::fs::remove_dir_all(&root);
     }
 
-    /// janhq/jan-internal#394: `/skills` lists every scope, and a user skill
+    /// orbit-ai/jan-internal#394: `/skills` lists every scope, and a user skill
     /// hidden by a same-named project skill is shown as shadowed; the popup
     /// catalog offers user skills and `/reload skills` picks up new ones.
     #[tokio::test]
@@ -53596,7 +53596,7 @@ fn a() {}
                 "commit",
                 "-m",
                 "init",
-                "--author=Jan Test <test@jan.ai>",
+                "--author=Orbit Test <test@jan.ai>",
             ])
             .status()
             .unwrap();

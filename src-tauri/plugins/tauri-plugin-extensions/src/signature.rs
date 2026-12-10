@@ -1,6 +1,6 @@
 //! Detached ed25519 signatures of index documents.
 //!
-//! Jan ships no key: the trust anchor of a source is the public key the
+//! Orbit ships no key: the trust anchor of a source is the public key the
 //! user pinned when adding it. A keyed source publishes `<index url>.sig`
 //! next to its index: the standard base64 (with padding) of the 64-byte
 //! ed25519 signature over the exact index bytes, optionally followed by

@@ -28,7 +28,7 @@ import { toast } from 'sonner'
 import { useTranslation } from '@/i18n/react-i18next-compat'
 import { useCoworkConfig } from '@/hooks/useCoworkConfig'
 import { getSandboxStatus } from '@/lib/agentTools'
-import type { SandboxStatus } from '@janhq/tauri-plugin-agent-tools-api'
+import type { SandboxStatus } from '@orbit-ai/tauri-plugin-agent-tools-api'
 import {
   storePath,
   revealStore,
@@ -234,7 +234,7 @@ function CoworkSettingsContent() {
                       {t('settings:cowork.description')}
                     </p>
                   </div>
-                  {/* The path is a tooltip, not a row: it derives from the Jan
+                  {/* The path is a tooltip, not a row: it derives from the Orbit
                       data folder that Settings > General already owns. */}
                   <Button
                     variant="link"

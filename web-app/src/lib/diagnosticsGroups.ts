@@ -2,7 +2,7 @@ import type {
   DiagnosticsCaseStatus,
   DiagnosticsDeviceKind,
   DiagnosticsFamilyStatus,
-} from '@janhq/tauri-plugin-llamacpp-api'
+} from '@orbit-ai/tauri-plugin-llamacpp-api'
 
 import type { DiagnosticsDeviceRun } from '@/hooks/useLlamacppDiagnostics'
 

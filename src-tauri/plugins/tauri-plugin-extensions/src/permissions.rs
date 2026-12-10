@@ -1,5 +1,5 @@
 //! Permission strings and the network rule, mirroring `permissions.ts` in
-//! `@janhq/extension-api` and `matchesNetwork` in the web-app dispatcher.
+//! `@orbit-ai/extension-api` and `matchesNetwork` in the web-app dispatcher.
 
 use url::Url;
 
@@ -66,7 +66,7 @@ pub fn is_local_host(host: &str) -> bool {
 
 /// `matchesNetwork`: whether `grant` lets an extension reach `url`. https
 /// only, http for localhost/127.0.0.1; no credentials in the URL; nothing
-/// reaches Jan's own local API server port on a local host, whatever the
+/// reaches Orbit's own local API server port on a local host, whatever the
 /// grant, because that server proxies with the user's provider keys.
 pub fn matches_network(grant: &str, url: &Url, local_api_port: Option<u16>) -> bool {
     let Some(host_grant) = network_host_of(grant) else {

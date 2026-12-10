@@ -1,16 +1,16 @@
 ---
-title: Using Jan Agent
+title: Using Orbit Agent
 description: A tour of the console - the screen, approving work, and what to reach for next.
-keywords: [Jan, Jan Agent, TUI, console, terminal UI, using]
+keywords: [Orbit, Orbit Agent, TUI, console, terminal UI, using]
 ---
 
 import { Callout } from 'nextra/components'
 import { DocCard, DocCards } from '@/components/DocCard'
 import { Command, Keyboard, GitBranch, Layers } from 'lucide-react'
 
-# Using Jan Agent
+# Using Orbit Agent
 
-Running `jan` with no subcommand opens the console. This is the main way to use Jan Agent.
+Running `jan` with no subcommand opens the console. This is the main way to use Orbit Agent.
 
 ```bash
 jan                 # the current directory
@@ -59,7 +59,7 @@ answer: `Worked for 12s • 14:02 • ↑ 43K ↓ 1.1K • 45.6/s` - the duratio
 (with the date when it was not today, `Oct 7 14:02`), context sent, tokens produced, and
 throughput when there was output to measure.
 
-Notes from Jan itself carry a glyph in the left column: `•` for information, a yellow `⚠` for a
+Notes from Orbit itself carry a glyph in the left column: `•` for information, a yellow `⚠` for a
 warning, and a red `■` for an error, so a failure stands out even without colour.
 
 Tool rows fold to one line each: a `•` bullet, then the verb and what it acted on (`Ran cargo
@@ -162,9 +162,9 @@ animations = false
 ```
 
 Throbbers then show a static `•`, a running tool's bullet stays dim, and every label keeps its
-resting colour. Jan also turns animations off at launch when the OS asks for reduced motion: on macOS
+resting colour. Orbit also turns animations off at launch when the OS asks for reduced motion: on macOS
 (System Settings > Accessibility > Display > Reduce motion) and on GNOME-family Linux desktops
-(animations off). Windows is not detected yet, so use the key there. Restart Jan after changing
+(animations off). Windows is not detected yet, so use the key there. Restart Orbit after changing
 either.
 
 ### The prompt-cache hit rate
@@ -220,7 +220,7 @@ the same row in `/settings`:
 ask_timeout_secs = 60
 ```
 
-When the value is `N`, an unanswered question auto-resolves after `N` seconds. Jan chooses the
+When the value is `N`, an unanswered question auto-resolves after `N` seconds. Orbit chooses the
 recommended option when the question has one, otherwise the first option. The auto choice is always
 one of the listed options, not the UI-only custom answer. `0` or an unset key means wait forever,
 which is the default.
@@ -249,8 +249,8 @@ You see a diff for a file change, or the exact command for a shell call. Full de
 ## Getting your attention
 
 When a permission prompt or a question is waiting on you, the console rings the terminal bell and
-sets the window title to `Jan - action required`. While a turn runs the title shows a spinner, and
-it reads `Jan ready` once the session is idle. The bell rings once each time the console starts
+sets the window title to `Orbit - action required`. While a turn runs the title shows a spinner, and
+it reads `Orbit ready` once the session is idle. The bell rings once each time the console starts
 waiting on you, even when the terminal is in a background tab. Another prompt that queues behind one
 already on screen does not ring again; a question asked after the previous one is answered does.
 

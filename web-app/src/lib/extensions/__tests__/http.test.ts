@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { HttpRequestInit, PermissionString } from '@janhq/extension-api'
+import type { HttpRequestInit, PermissionString } from '@orbit-ai/extension-api'
 import { ContributionStore } from '../contributions'
 import { PermissionDispatcher } from '../dispatcher'
 import { MAX_CONCURRENT_FETCHES, createHostApi } from '../host-api'

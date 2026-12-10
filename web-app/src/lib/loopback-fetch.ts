@@ -1,5 +1,5 @@
 import { fetch as httpFetch } from '@tauri-apps/plugin-http'
-import type { LoopbackFetch } from '@janhq/core'
+import type { LoopbackFetch } from '@orbit-ai/core'
 
 /**
  * Requests to the local engine and MLX servers, sent so that no proxy can

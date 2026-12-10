@@ -1,7 +1,7 @@
 ---
 title: Sessions
 description: Saved conversations, resuming, rewinding, and queueing messages while the agent works.
-keywords: [Jan, Jan Agent, sessions, threads, resume, fork, worktree, rewind, checkpoints, queue]
+keywords: [Orbit, Orbit Agent, sessions, threads, resume, fork, worktree, rewind, checkpoints, queue]
 ---
 
 import { Callout } from 'nextra/components'
@@ -37,7 +37,7 @@ jan cli agent run --resume=3f7a91c2 "carry on"
 ```
 
 <Callout type="info">
-Sessions share Jan Desktop's thread store, so a conversation started in the terminal can appear in
+Sessions share Orbit Desktop's thread store, so a conversation started in the terminal can appear in
 the app.
 </Callout>
 
@@ -186,5 +186,5 @@ Under the project's store, `~/.jan/projects/<slug>/` (see
 | `memory/` | Durable facts, see [Memory](/docs/agent/memory) |
 | `skills/` | Reusable procedures, see [Skills](/docs/agent/skills) |
 
-None of it lives in your repository, so there is nothing to gitignore. The only file Jan keeps in
+None of it lives in your repository, so there is nothing to gitignore. The only file Orbit keeps in
 the project is `AGENTS.md` (or a legacy `JAN.md`).

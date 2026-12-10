@@ -1,4 +1,4 @@
-import { Emitter, toDisposable, type Disposable, type Event } from '@janhq/extension-api'
+import { Emitter, toDisposable, type Disposable, type Event } from '@orbit-ai/extension-api'
 import type { AssistantInterface } from '../../types'
 import type { DownloadItem } from '../download'
 import type { SessionInfo, UnloadResult } from '../extensions/engines/AIEngine'

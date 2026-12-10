@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { ContentType, MessageStatus } from '@janhq/core'
-import type { ThreadMessage } from '@janhq/core'
+import { ContentType, MessageStatus } from '@orbit-ai/core'
+import type { ThreadMessage } from '@orbit-ai/core'
 import type { CoworkSession } from '@/hooks/useCoworkSessions'
 import { convertThreadMessageToUIMessage } from '@/lib/messages'
 import { STOPPED_TOOL_ERROR } from '@/lib/stopped-tool-calls'

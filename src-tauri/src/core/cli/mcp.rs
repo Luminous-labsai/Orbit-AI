@@ -6,7 +6,7 @@
 //! provides a focused connector: it reads the same `<jan_data>/mcp_config.json`,
 //! reuses the shared `extract_command_args`/`extract_active_status` parsers, and
 //! connects http/sse/stdio transports directly into a `SharedMcpServers` map that
-//! the agent loop already consumes. No bundled-runtime rewriting, no Jan Browser
+//! the agent loop already consumes. No bundled-runtime rewriting, no Orbit Browser
 //! MCP bridge, no auto-reconnect monitor -- the CLI relies on the user's PATH.
 
 use std::future::Future;
@@ -33,9 +33,9 @@ use crate::core::state::{RunningServiceEnum, SharedMcpServers};
 
 use super::providers::ProviderOverrides;
 
-/// The Jan Browser MCP needs the desktop bridge/lockfile machinery, so it is
+/// The Orbit Browser MCP needs the desktop bridge/lockfile machinery, so it is
 /// never offered or connected from the CLI.
-const BROWSER_MCP_NAME: &str = "Jan Browser MCP";
+const BROWSER_MCP_NAME: &str = "Orbit Browser MCP";
 
 /// A configured server as read from `mcp_config.json`.
 pub struct McpServerEntry {
@@ -46,13 +46,13 @@ pub struct McpServerEntry {
 
 /// Resolve the config path under a data folder. `data_folder` is threaded
 /// through the internal helpers so tests can point at a tempdir without a global
-/// override; the public API uses the real Jan data folder via
+/// override; the public API uses the real Orbit data folder via
 /// `resolve_jan_data_folder()`.
 fn config_path(data_folder: &std::path::Path) -> PathBuf {
     data_folder.join("mcp_config.json")
 }
 
-/// The real Jan data folder (the env override in `resolve_jan_data_folder`
+/// The real Orbit data folder (the env override in `resolve_jan_data_folder`
 /// applies, so a `JAN_DATA_FOLDER` redirect still works end to end).
 fn default_data_folder() -> PathBuf {
     resolve_jan_data_folder()
@@ -426,7 +426,7 @@ async fn connect_in(
 ) -> Result<(), ConnectError> {
     if name == BROWSER_MCP_NAME {
         return Err(ConnectError::Failed(
-            "Jan Browser MCP is desktop-only".to_string(),
+            "Orbit Browser MCP is desktop-only".to_string(),
         ));
     }
     let params = extract_command_args(config)
@@ -528,7 +528,7 @@ fn stdio_command(params: &McpServerConfig, scrub: &[String]) -> Command {
         cmd.creation_flags(0x08000000); // CREATE_NO_WINDOW
     }
     // Its own session: pgid == pid for `kill_process_tree`, and no controlling
-    // terminal, so a server cannot take the TUI's terminal away from Jan.
+    // terminal, so a server cannot take the TUI's terminal away from Orbit.
     #[cfg(unix)]
     tauri_plugin_agent_tools::tools::proc::detach_from_terminal(&mut cmd);
     cmd.kill_on_drop(true);
@@ -546,7 +546,7 @@ fn stdio_command(params: &McpServerConfig, scrub: &[String]) -> Command {
     cmd
 }
 
-/// The OTLP exporter's header variables. While Jan's own telemetry is on they
+/// The OTLP exporter's header variables. While Orbit's own telemetry is on they
 /// hold its collector credentials (a launcher puts its API key there).
 const OTLP_HEADER_VARS: &[&str] = &[
     "OTEL_EXPORTER_OTLP_HEADERS",
@@ -556,7 +556,7 @@ const OTLP_HEADER_VARS: &[&str] = &[
 ];
 
 /// The variables a stdio MCP server must not inherit from this session: the
-/// credentials Jan was given to reach its own model gateway and collector.
+/// credentials Orbit was given to reach its own model gateway and collector.
 fn inherited_credentials() -> Vec<String> {
     credential_vars(
         ProviderOverrides::session().explicit_provider_name(),
@@ -565,10 +565,10 @@ fn inherited_credentials() -> Vec<String> {
 }
 
 /// Deliberately narrow. `JAN_API_KEY`, the explicit `--provider`'s own
-/// `<PROVIDER>_API_KEY` and `JAN_CUSTOM_HEADERS` only ever address Jan's
+/// `<PROVIDER>_API_KEY` and `JAN_CUSTOM_HEADERS` only ever address Orbit's
 /// gateway. A Desktop-selected provider's variable (`OPENAI_API_KEY`, ...) is
 /// left alone, because servers commonly read those for themselves, and so are
-/// the OTLP header variables while Jan exports nothing: they are then the
+/// the OTLP header variables while Orbit exports nothing: they are then the
 /// user's, for a server that exports to its own collector.
 fn credential_vars(explicit_provider: Option<&str>, telemetry_on: bool) -> Vec<String> {
     let mut names = vec![
@@ -663,7 +663,7 @@ where
 fn client_info() -> ClientInfo {
     ClientInfo::new(
         ClientCapabilities::default(),
-        Implementation::new("Jan CLI Client", "0.0.1"),
+        Implementation::new("Orbit CLI Client", "0.0.1"),
     )
 }
 
@@ -1256,10 +1256,10 @@ mod tests {
 
     #[test]
     fn gateway_credentials_are_scrubbed_and_a_desktop_providers_key_is_not() {
-        // No explicit provider, no telemetry: only Jan's own gateway variables.
+        // No explicit provider, no telemetry: only Orbit's own gateway variables.
         assert_eq!(credential_vars(None, false), ["JAN_API_KEY", "JAN_CUSTOM_HEADERS"]);
 
-        // A launcher's session: the named provider's key and, while Jan
+        // A launcher's session: the named provider's key and, while Orbit
         // exports, its collector headers too.
         let launched = credential_vars(Some("tokamak"), true);
         for name in [

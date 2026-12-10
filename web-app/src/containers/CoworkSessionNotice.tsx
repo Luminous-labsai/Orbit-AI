@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AlertTriangle, Info, X } from 'lucide-react'
 import { toast } from 'sonner'
-import { sessionWorkspacePath } from '@janhq/tauri-plugin-agent-tools-api'
+import { sessionWorkspacePath } from '@orbit-ai/tauri-plugin-agent-tools-api'
 import { Button } from '@/components/ui/button'
 import { useTranslation } from '@/i18n/react-i18next-compat'
 import type { CoworkSession } from '@/hooks/useCoworkSessions'
@@ -29,7 +29,7 @@ const readDismissed = async (): Promise<string[]> => {
 
 const revealSessionFolder = async (id: string) => {
   const hub = getServiceHub()
-  const dataFolder = await hub.app().getJanDataFolder()
+  const dataFolder = await hub.app().getOrbitDataFolder()
   if (!dataFolder) throw new Error('no data folder')
   const folder = await sessionWorkspacePath(dataFolder, id)
   await hub.opener().revealItemInDir(folder)

@@ -1,4 +1,4 @@
-// Run one Jan Agent task from Node.js and stream the answer.
+// Run one Orbit Agent task from Node.js and stream the answer.
 //
 // Starts `jan cli agent run` with `--output-format stream-json`, prints the
 // answer as it streams, and reads the terminal `result` record. No dependencies.
@@ -14,7 +14,7 @@ import { join } from 'node:path'
 import { createInterface } from 'node:readline'
 
 const jan = process.env.JAN_BIN ?? 'jan'
-const task = process.argv[2] ?? 'Reply with one short sentence: what is Jan Agent?'
+const task = process.argv[2] ?? 'Reply with one short sentence: what is Orbit Agent?'
 
 // A fresh, empty project: the agent's own file and shell tools are confined to
 // it, so an example cannot touch the directory you ran it from.

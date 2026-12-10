@@ -323,7 +323,7 @@ const WallOfLove = ({ transparent }: Props) => {
                             width="100%"
                             height="260"
                             src={`https://www.youtube.com/embed/${item.id}`}
-                            title="Install Jan to Run LLM Offline and Local First"
+                            title="Install Orbit to Run LLM Offline and Local First"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                             allowFullScreen
                             className="rounded-xl"
@@ -351,7 +351,7 @@ const WallOfLove = ({ transparent }: Props) => {
                             width="100%"
                             height="260"
                             src={`https://www.youtube.com/embed/${item.id}`}
-                            title="Install Jan to Run LLM Offline and Local First"
+                            title="Install Orbit to Run LLM Offline and Local First"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                             allowFullScreen
                             className="rounded-xl"
@@ -379,7 +379,7 @@ const WallOfLove = ({ transparent }: Props) => {
                             width="100%"
                             height="260"
                             src={`https://www.youtube.com/embed/${item.id}`}
-                            title="Install Jan to Run LLM Offline and Local First"
+                            title="Install Orbit to Run LLM Offline and Local First"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                             allowFullScreen
                             className="rounded-xl"
@@ -407,7 +407,7 @@ const WallOfLove = ({ transparent }: Props) => {
                             width="100%"
                             height="260"
                             src={`https://www.youtube.com/embed/${item.id}`}
-                            title="Install Jan to Run LLM Offline and Local First"
+                            title="Install Orbit to Run LLM Offline and Local First"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                             allowFullScreen
                             className="rounded-xl"
@@ -439,7 +439,7 @@ const WallOfLove = ({ transparent }: Props) => {
                             width="100%"
                             height="260"
                             src={`https://www.youtube.com/embed/${item.id}`}
-                            title="Install Jan to Run LLM Offline and Local First"
+                            title="Install Orbit to Run LLM Offline and Local First"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                             allowFullScreen
                             className="rounded-xl"
@@ -467,7 +467,7 @@ const WallOfLove = ({ transparent }: Props) => {
                             width="100%"
                             height="260"
                             src={`https://www.youtube.com/embed/${item.id}`}
-                            title="Install Jan to Run LLM Offline and Local First"
+                            title="Install Orbit to Run LLM Offline and Local First"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                             allowFullScreen
                             className="rounded-xl"
@@ -495,7 +495,7 @@ const WallOfLove = ({ transparent }: Props) => {
                             width="100%"
                             height="260"
                             src={`https://www.youtube.com/embed/${item.id}`}
-                            title="Install Jan to Run LLM Offline and Local First"
+                            title="Install Orbit to Run LLM Offline and Local First"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                             allowFullScreen
                             className="rounded-xl"
@@ -523,7 +523,7 @@ const WallOfLove = ({ transparent }: Props) => {
                             width="100%"
                             height="260"
                             src={`https://www.youtube.com/embed/${item.id}`}
-                            title="Install Jan to Run LLM Offline and Local First"
+                            title="Install Orbit to Run LLM Offline and Local First"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                             allowFullScreen
                             className="rounded-xl"

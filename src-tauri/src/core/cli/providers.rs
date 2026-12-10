@@ -1,6 +1,6 @@
 //! Cloud provider credential loader for the CLI.
 //!
-//! Jan Agent runs standalone, without Jan Desktop, so provider config is
+//! Orbit Agent runs standalone, without Orbit Desktop, so provider config is
 //! resolved from two `.jan` scopes rather than desktop's `settings.json`:
 //!
 //! 1. Global `~/.jan/config.toml` (user-wide, [`crate::core::agent::global_config`]) - the base.
@@ -256,7 +256,7 @@ pub enum BaseUrlSource {
     Project,
     /// `~/.jan/config.toml`.
     Config,
-    /// Inherited from Jan Desktop's `settings.json`.
+    /// Inherited from Orbit Desktop's `settings.json`.
     Desktop,
 }
 
@@ -687,7 +687,7 @@ fn unrefreshable_reason(project_root: Option<&std::path::Path>, provider: &str) 
     }
     match load_global_config() {
         Ok(global) if !global.contains_key(provider) => {
-            "inherited from Jan Desktop, so there is no ~/.jan/config.toml entry to refresh"
+            "inherited from Orbit Desktop, so there is no ~/.jan/config.toml entry to refresh"
                 .to_string()
         }
         _ => "could not be listed".to_string(),

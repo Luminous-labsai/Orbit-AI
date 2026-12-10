@@ -16,7 +16,7 @@ import type { DeviceVerdict, DiagnosticsGroup } from '@/lib/diagnosticsGroups'
  * Deliberately the same shape and the same four colours as
  * `ModelInfoHoverCard`'s fit tiers -- a dot, a pill, an icon and a
  * plain-language label -- so a green dot means the same thing wherever a user
- * meets one in Jan. Amber is the interesting one here: an op the device does
+ * meets one in Orbit. Amber is the interesting one here: an op the device does
  * not implement is not a fault, it is slower, and painting it red would send
  * people chasing a non-problem.
  */

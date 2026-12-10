@@ -1,8 +1,8 @@
 import { useCallback } from 'react'
-import type { JanManifest } from '@janhq/extension-api'
+import type { OrbitManifest } from '@orbit-ai/extension-api'
 import { useGeneralSetting } from '@/hooks/useGeneralSetting'
 
-export type L10nTables = JanManifest['l10n']
+export type L10nTables = OrbitManifest['l10n']
 
 /** Anything that carries an extension's `l10n` tables, a manifest included. */
 export interface Localizable {

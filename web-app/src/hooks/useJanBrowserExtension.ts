@@ -2,20 +2,20 @@ import { useState, useCallback, useRef } from 'react'
 import { useServiceHub } from '@/hooks/useServiceHub'
 import { useMCPServers } from '@/hooks/useMCPServers'
 import { toast } from 'sonner'
-import type { JanBrowserExtensionDialogState } from '@/containers/dialogs/JanBrowserExtensionDialog'
+import type { OrbitBrowserExtensionDialogState } from '@/containers/dialogs/OrbitBrowserExtensionDialog'
 
-const JAN_BROWSER_MCP_NAME = 'Jan Browser MCP'
+const JAN_BROWSER_MCP_NAME = 'Orbit Browser MCP'
 
 // Timeout and polling configuration
 const PING_TIMEOUT_MS = 6000 // Backend ping takes up to 3s
 const POLL_INTERVAL_MS = 500
 const SERVER_START_DELAY_MS = 1000
 
-export function useJanBrowserExtension() {
+export function useOrbitBrowserExtension() {
   const serviceHub = useServiceHub()
   const { mcpServers, editServer, syncServers } = useMCPServers()
 
-  const [dialogState, setDialogState] = useState<JanBrowserExtensionDialogState>('closed')
+  const [dialogState, setDialogState] = useState<OrbitBrowserExtensionDialogState>('closed')
   const [dialogOpen, setDialogOpen] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [isCancelling, setIsCancelling] = useState(false)
@@ -33,7 +33,7 @@ export function useJanBrowserExtension() {
    */
   const checkExtensionConnection = useCallback(async (): Promise<boolean> => {
     try {
-      return await serviceHub.mcp().checkJanBrowserExtensionConnected()
+      return await serviceHub.mcp().checkOrbitBrowserExtensionConnected()
     } catch (error) {
       console.error('Error checking extension connection:', error)
       return false
@@ -67,7 +67,7 @@ export function useJanBrowserExtension() {
   const handleConnectionSuccess = useCallback(() => {
     setDialogOpen(false)
     setDialogState('closed')
-    toast.success('Jan Browser MCP enabled')
+    toast.success('Orbit Browser MCP enabled')
   }, [])
 
   /**
@@ -93,7 +93,7 @@ export function useJanBrowserExtension() {
       ])
         .then(() => {})
         .catch((error) => {
-          console.error('Error deactivating Jan Browser MCP on cancel:', error)
+          console.error('Error deactivating Orbit Browser MCP on cancel:', error)
         })
         .finally(() => {
           cancelDeactivationPromiseRef.current = null
@@ -105,7 +105,7 @@ export function useJanBrowserExtension() {
   }, [janBrowserConfig, serviceHub, editServer, syncServers])
 
   /**
-   * Deactivate the Jan Browser MCP because the selected model lacks required capabilities.
+   * Deactivate the Orbit Browser MCP because the selected model lacks required capabilities.
    * Shows a descriptive toast instead of the generic "disabled" message.
    */
   const disableDueToIncompatibleModel = useCallback(async () => {
@@ -123,7 +123,7 @@ export function useJanBrowserExtension() {
       setIsLoading(true)
 
       await serviceHub.mcp().deactivateMCPServer(JAN_BROWSER_MCP_NAME)
-      toast.warning('Jan Browser MCP disabled — model doesn\'t support vision.')
+      toast.warning('Orbit Browser MCP disabled — model doesn\'t support vision.')
 
       editServer(JAN_BROWSER_MCP_NAME, {
         ...janBrowserConfig,
@@ -131,7 +131,7 @@ export function useJanBrowserExtension() {
       })
       await syncServers()
     } catch (error) {
-      console.error('Error auto-disabling Jan Browser MCP:', error)
+      console.error('Error auto-disabling Orbit Browser MCP:', error)
     } finally {
       setIsLoading(false)
       operationInProgressRef.current = false
@@ -139,7 +139,7 @@ export function useJanBrowserExtension() {
   }, [janBrowserConfig, isActive, serviceHub, editServer, syncServers])
 
   /**
-   * Toggle the Jan Browser MCP (called when clicking the browser icon)
+   * Toggle the Orbit Browser MCP (called when clicking the browser icon)
    */
   const toggleBrowser = useCallback(async () => {
     // Atomic check - refs update synchronously, prevents race conditions
@@ -148,7 +148,7 @@ export function useJanBrowserExtension() {
 
     try {
       if (!janBrowserConfig) {
-        toast.error('Jan Browser MCP not found', {
+        toast.error('Orbit Browser MCP not found', {
           description: 'Please check your MCP server configuration',
         })
         return
@@ -199,7 +199,7 @@ export function useJanBrowserExtension() {
       } else {
         // Deactivate the server
         await serviceHub.mcp().deactivateMCPServer(JAN_BROWSER_MCP_NAME)
-        toast.success('Jan Browser MCP disabled')
+        toast.success('Orbit Browser MCP disabled')
 
         editServer(JAN_BROWSER_MCP_NAME, {
           ...janBrowserConfig,
@@ -210,7 +210,7 @@ export function useJanBrowserExtension() {
     } catch (error) {
       // Don't show error if cancelled
       if (cancelledRef.current) return
-      console.error('Error toggling Jan Browser MCP:', error)
+      console.error('Error toggling Orbit Browser MCP:', error)
       setDialogOpen(false)
       setDialogState('closed')
     } finally {

@@ -1,4 +1,4 @@
-# Runs the desktop e2e suite against a real Jan build on all four supported
+# Runs the desktop e2e suite against a real Orbit build on all four supported
 # platforms. e2e-check.yml is the per-PR gate and only type-checks the harness;
 # this is the one that launches the app and drives it.
 #
@@ -146,7 +146,7 @@ jobs:
         run: yarn install
 
       # Produces the debug binary the harness expects at
-      # src-tauri/target/debug/Jan-Desktop[.exe].
+      # src-tauri/target/debug/Orbit-Desktop[.exe].
       - name: Build the app with --features e2e
         run: yarn build:e2e:app
 

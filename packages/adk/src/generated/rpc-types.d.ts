@@ -79,7 +79,7 @@ export type CompactionReason = "preflight" | "context_overflow" | "session_budge
 
 /** What a finished compaction did, carried on [`StreamEvent::Compaction`] so a consumer can show the summarizer as an agent of its own: what it read, which model wrote the summary, what it cost and what it wrote. */
 export interface CompactionReport {
-  /** The model that wrote the summary: the `smol` model when it answered, else the run's own. `None` when no model answered and the history was folded into Jan's fallback note instead. */
+  /** The model that wrote the summary: the `smol` model when it answered, else the run's own. `None` when no model answered and the history was folded into Orbit's fallback note instead. */
   "model"?: string | null
   /** Estimated tokens of the span that was folded, before it was clamped for the summarizer: how much conversation the summary stands in for. */
   "input_tokens": number
@@ -120,7 +120,7 @@ export interface PendingSubagent {
   "phase": number
 }
 
-/** Who gates host tool calls. `jan` prompts through `permission_request` the way any opaque tool is prompted; `host` means the host's own callback is the gate, so Jan never asks about a host tool. */
+/** Who gates host tool calls. `jan` prompts through `permission_request` the way any opaque tool is prompted; `host` means the host's own callback is the gate, so Orbit never asks about a host tool. */
 export type PermissionOwner = "jan" | "host"
 
 /** One image in an outbound request, as [`StreamEvent::RequestProvenance`] reports it: identity, not content. */
@@ -196,7 +196,7 @@ export interface SessionStartParams {
   "builtins"?: boolean
   /** Whether the session may delegate to subagents; defaults to `builtins`. With `builtins: false` it adds only `dispatch_subagent`, `list_subagents`, `message_subagent` and `stop_subagent`, and every child is held to the session's host tools. `false` withholds subagent tools even from a session with built-ins. */
   "subagents"?: boolean | null
-  /** The session's whole system prompt, sent byte for byte in place of the one Jan composes: no Jan identity, guides, environment, date, git state or recalled project memory. Its answers are still indexed for later sessions unless it is `ephemeral`. Jan may still append runtime notices to the conversation. Children keep their own prompts. */
+  /** The session's whole system prompt, sent byte for byte in place of the one Orbit composes: no Orbit identity, guides, environment, date, git state or recalled project memory. Its answers are still indexed for later sessions unless it is `ephemeral`. Orbit may still append runtime notices to the conversation. Children keep their own prompts. */
   "systemPrompt"?: string | null
   "permissions"?: PermissionOwner
 }
@@ -327,7 +327,7 @@ export interface SubagentStartEvent {
   "task"?: string | null
   /** Where the child works: its own worktree and branch, or the checkout it was given, marked when read-only. */
   "workspace"?: string | null
-  /** An agent Jan runs for itself (memory tidy) rather than one the model dispatched. A consumer lists it with the other subagents, marked as Jan's own, and keeps its run out of the conversation. */
+  /** An agent Orbit runs for itself (memory tidy) rather than one the model dispatched. A consumer lists it with the other subagents, marked as Orbit's own, and keeps its run out of the conversation. */
   "internal"?: boolean
   "type": "subagent_start"
 }
@@ -497,7 +497,7 @@ export interface ToolDetailsEvent {
   "type": "tool_details"
 }
 
-/** What the run is about to send a provider, emitted immediately before each request goes out -- the hook an experiment harness needs to hold two runs comparable (pi's `onPayload` is the shape Robot Studio already records). Every outbound request gets one, including the side calls a turn makes (compaction, a session title) and every child run's own requests; the hashes describe the body Jan built for the adapter, so two runs can be compared field by field. Nothing here is model input or output: it never joins the transcript, and a consumer may render it, store it or ignore it. */
+/** What the run is about to send a provider, emitted immediately before each request goes out -- the hook an experiment harness needs to hold two runs comparable (pi's `onPayload` is the shape Robot Studio already records). Every outbound request gets one, including the side calls a turn makes (compaction, a session title) and every child run's own requests; the hashes describe the body Orbit built for the adapter, so two runs can be compared field by field. Nothing here is model input or output: it never joins the transcript, and a consumer may render it, store it or ignore it. */
 export interface RequestProvenanceEvent {
   /** Which run made the request: `None` for the main run, the child's run id for a subagent. */
   "run_id"?: string | null
@@ -509,7 +509,7 @@ export interface RequestProvenanceEvent {
   "model": string
   /** The wire API the request is built for (`anthropic`, `google`, `openai-responses`), absent for chat/completions. */
   "api_type"?: string | null
-  /** SHA-256 of the request body as Jan built it, as canonical JSON: every object's keys sorted, recursively, so re-encoding the same members in another order gives the same digest. It is the value that makes two runs comparable even when a field this record does not itemize has changed. The body hashed is the one Jan built, before the provider adapter appends its transport fields (`stream`, `stream_options`), so it is not byte-for-byte what the provider received: a harness recomputes it by sorting keys and dropping those two fields. */
+  /** SHA-256 of the request body as Orbit built it, as canonical JSON: every object's keys sorted, recursively, so re-encoding the same members in another order gives the same digest. It is the value that makes two runs comparable even when a field this record does not itemize has changed. The body hashed is the one Orbit built, before the provider adapter appends its transport fields (`stream`, `stream_options`), so it is not byte-for-byte what the provider received: a harness recomputes it by sorting keys and dropping those two fields. */
   "request_sha256": string
   /** The canonical body's serialized length. Key order does not change it, so it describes the built body either way. */
   "body_bytes": number

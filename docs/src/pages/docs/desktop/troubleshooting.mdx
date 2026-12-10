@@ -1,9 +1,9 @@
 ---
 title: Troubleshooting
-description: Explore solutions for common issues and optimize Jan's performance with this comprehensive troubleshooting guide.
+description: Explore solutions for common issues and optimize Orbit's performance with this comprehensive troubleshooting guide.
 keywords:
   [
-    Jan,
+    Orbit,
     Customizable Intelligence, LLM,
     local AI,
     privacy focus,
@@ -30,9 +30,9 @@ import { Callout, Steps } from 'nextra/components'
 
 ## How to Get Error Logs
 
-Error logs are essential for troubleshooting issues and getting help from Jan team. To get error logs from Jan, follow the steps below:
+Error logs are essential for troubleshooting issues and getting help from Orbit team. To get error logs from Orbit, follow the steps below:
 
-#### Through Jan Interface
+#### Through Orbit Interface
 
 1. Open **System Monitor** in the footer
 2. Choose **App Log**
@@ -44,114 +44,114 @@ Error logs are essential for troubleshooting issues and getting help from Jan te
 #### Through Terminal
 **Application Logs (macOS)**
 ```bash
-tail -n 50 ~/Library/Application\ Support/Jan/data/logs/app.log
+tail -n 50 ~/Library/Application\ Support/Orbit/data/logs/app.log
 ```
 
 App, server, and engine messages are all written to the same `logs/app.log` file (look for the `[APP]` / `[SERVER]` / `[SPECS]` tags). Local model output from llama.cpp appears prefixed with `[llamacpp-router]` and `[llamacpp-router stdout]` — these lines are the best source when a model fails to load or crashes.
 
-The `logs/app.log` file lives inside your Jan data folder:
+The `logs/app.log` file lives inside your Orbit data folder:
 
-- **macOS:** `~/Library/Application Support/Jan/data/logs/app.log`
-- **Windows:** `%APPDATA%\Jan\data\logs\app.log`
-- **Linux:** `~/.local/share/Jan/data/logs/app.log`
+- **macOS:** `~/Library/Application Support/Orbit/data/logs/app.log`
+- **Windows:** `%APPDATA%\Orbit\data\logs\app.log`
+- **Linux:** `~/.local/share/Orbit/data/logs/app.log`
 
 <Callout type="warning">
 Ensure to redact any private or sensitive information when sharing logs or error details. We retain your logs for only 24 hours.
 </Callout>
 
-## Jan Won't Start or Crashes on Launch
+## Orbit Won't Start or Crashes on Launch
 
-If Jan fails to open, closes immediately, or hangs on a blank window:
+If Orbit fails to open, closes immediately, or hangs on a blank window:
 
 **1. Corrupt settings/store file**
 
-A damaged `store.json` in the data folder can prevent Jan from starting. Fully quit Jan, then rename or delete `store.json` (Jan regenerates it on next launch):
+A damaged `store.json` in the data folder can prevent Orbit from starting. Fully quit Orbit, then rename or delete `store.json` (Orbit regenerates it on next launch):
 
-- **macOS:** `~/Library/Application Support/Jan/data/store.json`
-- **Windows:** `%APPDATA%\Jan\data\store.json`
-- **Linux:** `~/.local/share/Jan/data/store.json`
+- **macOS:** `~/Library/Application Support/Orbit/data/store.json`
+- **Windows:** `%APPDATA%\Orbit\data\store.json`
+- **Linux:** `~/.local/share/Orbit/data/store.json`
 
 This resets app preferences but keeps your models and chat history. If it still won't start, try a [clean reinstall](#broken-build).
 
-**2. Another Jan instance is already running**
+**2. Another Orbit instance is already running**
 
-Jan is single-instance — launching it again just focuses the existing window. If you see no window at all, check for a stale process (system tray icon, or `ps aux | grep -i jan` / Task Manager) and quit it before relaunching.
+Orbit is single-instance — launching it again just focuses the existing window. If you see no window at all, check for a stale process (system tray icon, or `ps aux | grep -i jan` / Task Manager) and quit it before relaunching.
 
 **3. Port 1337 already in use**
 
-Jan's Local API Server binds to `127.0.0.1:1337` and does **not** fall back to another port automatically. If that port is taken (often by a previous Jan process that didn't exit cleanly), the server fails to bind. See [Port Conflicts](#failed-to-fetch-or-somethings-amiss-errors) below to find and free the port, or change it in **Settings** > **Local API Server**.
+Orbit's Local API Server binds to `127.0.0.1:1337` and does **not** fall back to another port automatically. If that port is taken (often by a previous Orbit process that didn't exit cleanly), the server fails to bind. See [Port Conflicts](#failed-to-fetch-or-somethings-amiss-errors) below to find and free the port, or change it in **Settings** > **Local API Server**.
 
 
 ## Broken Build
 
-To resolve the issue where Jan is stuck in a broken build after installation:
+To resolve the issue where Orbit is stuck in a broken build after installation:
 
 <Tabs items={['Mac', 'Windows', 'Linux']}>
   <Tabs.Tab>
-      1. **Uninstall** Jan
+      1. **Uninstall** Orbit
 
       2. **Delete** Application Data, Cache, and User Data:
 
       ```zsh
-      rm -rf ~/Library/Application\ Support/Jan
+      rm -rf ~/Library/Application\ Support/Orbit
       ```
 
-      3. **Download** the [latest version of Jan](/download)
+      3. **Download** the [latest version of Orbit](/download)
   </Tabs.Tab>
 
   <Tabs.Tab>
-      1. **Uninstall** Jan, using the [Windows Control Panel](https://support.microsoft.com/en-us/windows/uninstall-or-remove-apps-and-programs-in-windows-4b55f974-2cc6-2d2b-d092-5905080eaf98)
+      1. **Uninstall** Orbit, using the [Windows Control Panel](https://support.microsoft.com/en-us/windows/uninstall-or-remove-apps-and-programs-in-windows-4b55f974-2cc6-2d2b-d092-5905080eaf98)
 
       2. **Delete** Application Data, Cache, and User Data:
 
       ```cmd
       cd C:\Users\%USERNAME%\AppData\Roaming
-      rmdir /S Jan
+      rmdir /S Orbit
       ```
 
-      3. **Download** the [latest version of Jan](/download)
+      3. **Download** the [latest version of Orbit](/download)
   </Tabs.Tab>
 
   <Tabs.Tab>
-      1. **Uninstall** Jan
+      1. **Uninstall** Orbit
 
-      Choose the appropriate method based on how you installed Jan:
+      Choose the appropriate method based on how you installed Orbit:
 
       **For Debian/Ubuntu:**
       ```
-      sudo apt-get remove Jan
+      sudo apt-get remove Orbit
       ```
-      **For Others:** Delete the Jan `.AppImage` file from your system
+      **For Others:** Delete the Orbit `.AppImage` file from your system
 
       2. Delete Application Data, Cache, and User Data:
 
       ```bash
       # Default data folder (XDG_DATA_HOME)
-      ~/.local/share/Jan
+      ~/.local/share/Orbit
       # Per-user app config (data folder location, etc.)
-      ~/.config/Jan
+      ~/.config/Orbit
       ```
 
-      3. **Download** the [latest version of Jan](/download)
+      3. **Download** the [latest version of Orbit](/download)
   </Tabs.Tab>
 
 </Tabs>
 
-Following these steps, you can cleanly uninstall and reinstall Jan, ensuring a smooth and error-free experience with the latest version.
+Following these steps, you can cleanly uninstall and reinstall Orbit, ensuring a smooth and error-free experience with the latest version.
 
 <Callout type="info">
-  Before reinstalling Jan, ensure it's completely removed from all shared spaces if installed on multiple user accounts on your device.
+  Before reinstalling Orbit, ensure it's completely removed from all shared spaces if installed on multiple user accounts on your device.
 </Callout>
 
 ## Cannot Relocate Data Folder on Windows
 
-If you are unable to change the data folder location through Jan's interface on Windows, you can manually update it by editing the settings file:
+If you are unable to change the data folder location through Orbit's interface on Windows, you can manually update it by editing the settings file:
 
-1. Fully **quit Jan** (right-click the system tray icon → Quit)
+1. Fully **quit Orbit** (right-click the system tray icon → Quit)
 
 2. Open File Explorer and navigate to:
    ```
-   C:\Users\[username]\AppData\Roaming\Jan\
+   C:\Users\[username]\AppData\Roaming\Orbit\
    ```
 
 3. Open `settings.json` with a text editor (e.g. Notepad)
@@ -159,22 +159,22 @@ If you are unable to change the data folder location through Jan's interface on 
 4. Find the `"data_folder"` field and update its value to your desired path, for example:
    ```json
    {
-     "data_folder": "D:\\Jan"
+     "data_folder": "D:\\Orbit"
    }
    ```
 
 5. Optionally, **copy your data** from the old folder to the new folder to preserve your models, chat history, and settings
 
-6. **Save** the file and **restart Jan**
+6. **Save** the file and **restart Orbit**
 
-Jan will now use the new data folder location.
+Orbit will now use the new data folder location.
 
 <Callout type="info">
-  Use double backslashes (`\\`) for path separators in the JSON file, e.g. `"D:\\Jan\\data"`.
+  Use double backslashes (`\\`) for path separators in the JSON file, e.g. `"D:\\Orbit\\data"`.
 </Callout>
 
 ## Troubleshooting NVIDIA GPU
-To resolve issues when Jan does not utilize the NVIDIA GPU on Windows and Linux systems.
+To resolve issues when Orbit does not utilize the NVIDIA GPU on Windows and Linux systems.
 
 <Steps>
 
@@ -226,28 +226,28 @@ Ensure your (V)RAM is accessible; some users with virtual RAM may require additi
 
 ### Step 2: Turn on GPU acceleration
 
-Jan manages GPU usage automatically:
+Orbit manages GPU usage automatically:
 - Switches to GPU mode when supported
 - Automatically selects GPU with highest VRAM
 
 To verify GPU acceleration is turned on:
 1. Open **Settings** > **Hardware**
 2. Verify that **GPU Acceleration** is turned on
-3. Verify your selected GPU(s) are visible in **System Monitor** from Jan's footer
+3. Verify your selected GPU(s) are visible in **System Monitor** from Orbit's footer
 
 <br/>
 ![Hardware](./_assets/hardware-settings.png)
 <br/>
 
 
-### Step 3: Restart Jan
+### Step 3: Restart Orbit
 
-Restart Jan to make sure it works.
+Restart Orbit to make sure it works.
 
 </Steps>
 
 ### Tested Configurations
-These configurations have been verified to work with Jan's GPU acceleration. You can use them as reference points for your setup.
+These configurations have been verified to work with Orbit's GPU acceleration. You can use them as reference points for your setup.
 
 **Bare Metal Installations**
 
@@ -287,7 +287,7 @@ Ubuntu on Proxmox VM
 
 ## AMD and Apple GPUs
 
-Jan isn't limited to NVIDIA. The llama.cpp engine is built into Jan with the GPU backends for your
+Orbit isn't limited to NVIDIA. The llama.cpp engine is built into Orbit with the GPU backends for your
 platform (CUDA and Vulkan on Windows and Linux, Metal on Apple Silicon), so there is no backend to
 download or pick. Choose which GPUs it uses in **Settings** > **Hardware** > **GPUs**.
 
@@ -307,12 +307,12 @@ download or pick. Choose which GPUs it uses in **Settings** > **Hardware** > **G
   custom providers still work.
 
 **GPU not detected after sleep (Linux):**
-- After suspend/resume the driver state can go stale and Jan may report "No GPU detected." Restart
-  Jan to re-probe the hardware.
+- After suspend/resume the driver state can go stale and Orbit may report "No GPU detected." Restart
+  Orbit to re-probe the hardware.
 
 ## Model Won't Load or Crashes (llama.cpp)
 
-When a local model fails to load or crashes mid-generation, Jan surfaces the error in the chat (as a
+When a local model fails to load or crashes mid-generation, Orbit surfaces the error in the chat (as a
 model error banner) and writes the underlying cause to [the logs](#how-to-get-error-logs). The most
 common causes:
 
@@ -331,7 +331,7 @@ common causes:
 **Model architecture not supported**
 - *Symptom:* "This model's architecture is not supported by the current engine."
 - *Cause:* The bundled llama.cpp is older than the model, or the file isn't a supported text model.
-- *Fix:* Update Jan (the engine updates with the app), use a different model, or
+- *Fix:* Update Orbit (the engine updates with the app), use a different model, or
   [run a newer `llama-server` yourself](/docs/desktop/remote-models/custom-endpoint#use-a-different-llamacpp-version).
 
 **Model load timed out**
@@ -353,7 +353,7 @@ These strings appear in `logs/app.log` (on lines containing `jan-llama-worker:`)
 
 | Log message | Likely cause | Resolution |
 | --- | --- | --- |
-| `unknown model architecture: '<arch>'` | Engine too old, or not a supported text model | Update Jan; confirm the model is supported |
+| `unknown model architecture: '<arch>'` | Engine too old, or not a supported text model | Update Orbit; confirm the model is supported |
 | `error loading model` / `failed to load model` | Corrupt or truncated GGUF, or partial download | Re-download the model |
 | `missing tensor` / `wrong number of tensors` | Incomplete or mismatched GGUF | Re-download from a known-good source, or try another quantization |
 | `failed to allocate ... buffer` / `out of memory` / `cudaMalloc` | Not enough RAM/VRAM for the model or KV cache | Smaller model, lower context, fewer GPU layers |
@@ -403,7 +403,7 @@ When you start a chat with a model and encounter a **Failed to Fetch** or **Some
 
 **3. Port Conflicts**
 
-If you check your [app logs](/docs/desktop/troubleshooting#how-to-get-error-logs) & see "Address already in use" or a bind failure on `127.0.0.1:1337` (Jan's default Local API Server port), check port availability:
+If you check your [app logs](/docs/desktop/troubleshooting#how-to-get-error-logs) & see "Address already in use" or a bind failure on `127.0.0.1:1337` (Orbit's default Local API Server port), check port availability:
 ```
 # Mac
 netstat -an | grep 1337
@@ -421,13 +421,13 @@ If port `1337` is occupied, change it under **Settings** > **Local API Server** 
   `Netstat` displays the contents of various network-related data structures for active connections.
 </Callout>
 
-Default Jan ports:
-- Jan Local API Server: `1337`
-- Jan Documentation: `3001`
+Default Orbit ports:
+- Orbit Local API Server: `1337`
+- Orbit Documentation: `3001`
 
 **4. Factory Reset**
 
-A factory reset can resolve persistent issues by returning Jan to its original state. This will remove all custom settings, downloaded models, and chat history.
+A factory reset can resolve persistent issues by returning Orbit to its original state. This will remove all custom settings, downloaded models, and chat history.
 1. Go to **Settings** > **General**
 2. At **Reset To Factory Settings**, click **Reset**
 
@@ -436,11 +436,11 @@ This will delete all chat history, models, and settings.
 </Callout>
 
 **5. Try a clean installation**
-- Uninstall Jan & clean Jan data folders ([Mac](/docs/desktop/install/mac#uninstall-jan), [Windows](/docs/desktop/install/windows#uninstall-jan), [Linux](/docs/desktop/install/linux#uninstall-jan))
+- Uninstall Orbit & clean Orbit data folders ([Mac](/docs/desktop/install/mac#uninstall-jan), [Windows](/docs/desktop/install/windows#uninstall-jan), [Linux](/docs/desktop/install/linux#uninstall-jan))
 - Install the latest [stable release](/download)
 
 <Callout type="warning">
-This will delete all your Jan data.
+This will delete all your Orbit data.
 </Callout>
 
 ## OpenAI Unexpected Token Issue
@@ -474,7 +474,7 @@ The "Unexpected token" error usually relates to OpenAI API authentication or reg
 - Reduce GPU layers if using GPU acceleration
 - Verify adequate power supply (desktop systems)
 
-## Jan CLI
+## Orbit CLI
 
 ### `jan` is not recognized after updating the desktop app
 
@@ -486,7 +486,7 @@ On Windows, the update leaves an old entry in your user `Path` that points at a 
 2. Under **User variables**, select **Path** and click **Edit**
 3. Select this entry and click **Delete**:
    ```
-   C:\Users\<username>\AppData\Local\Programs\Jan\resources\bin
+   C:\Users\<username>\AppData\Local\Programs\Orbit\resources\bin
    ```
 4. Click **OK** to save, then open a new terminal window.
 

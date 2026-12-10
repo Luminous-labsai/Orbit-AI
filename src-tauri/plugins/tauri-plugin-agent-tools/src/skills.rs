@@ -246,7 +246,7 @@ fn describe(parsed: &ParsedSkill) -> String {
         .unwrap_or_else(|| first_line(&parsed.body))
 }
 
-/// The built-in Jan skill's identity and embedded body: always resolvable
+/// The built-in Orbit skill's identity and embedded body: always resolvable
 /// (catalog entry + `skill_read`/`/skill:jan` body) even with zero project
 /// skills installed, but never force-loaded -- it costs a description line
 /// in the catalog like any other skill, and the model/human still has to
@@ -256,7 +256,7 @@ fn describe(parsed: &ParsedSkill) -> String {
 pub const DEFAULT_JAN_SKILL_NAME: &str = "jan";
 pub const DEFAULT_JAN_SKILL: &str = include_str!("default_jan_skill.md");
 
-/// Whether a name refers to the built-in Jan skill (aliased `jan`), which is
+/// Whether a name refers to the built-in Orbit skill (aliased `jan`), which is
 /// always available even with no project skills installed.
 fn is_default_jan_skill(name: &str) -> bool {
     safe_stem(name).ok().as_deref() == Some(DEFAULT_JAN_SKILL_NAME)
@@ -266,7 +266,7 @@ fn default_jan_skill_meta() -> SkillMeta {
     SkillMeta {
         name: DEFAULT_JAN_SKILL_NAME.to_string(),
         description: describe(&parsed),
-        // The built-in Jan skill is available on both invocation sides: dev's
+        // The built-in Orbit skill is available on both invocation sides: dev's
         // baseline ships it as the model-facing onboarding skill (listed in
         // `skill_list`, body loaded via `skill_read`), and the user may also
         // invoke it directly.

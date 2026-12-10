@@ -95,7 +95,7 @@ pub(crate) struct OrchestrationArgs {
     pub host_tools: crate::core::agent::host_tools::HostToolSet,
     #[cfg(feature = "cli")]
     pub host_tool_requests: crate::core::agent::host_tools::HostToolRegistry,
-    /// The host's own callback is the permission gate for its tools: Jan never
+    /// The host's own callback is the permission gate for its tools: Orbit never
     /// emits a `permission_request` for a host tool, whatever its capability.
     /// Built-ins are unaffected. Inherited by children with the tool set.
     #[cfg(feature = "cli")]
@@ -120,7 +120,7 @@ pub(crate) struct OrchestrationArgs {
     /// A host's whole system prompt (RPC `session/start` `systemPrompt`), sent
     /// verbatim in place of the composed one: no identity, guides, environment,
     /// date, git state, plan/todo guidance or project memory. A host that owns
-    /// the prompt owns all of it; Jan's guides would describe tools a host-only
+    /// the prompt owns all of it; Orbit's guides would describe tools a host-only
     /// session does not have. Never inherited by a child, which runs on its
     /// definition's prompt.
     pub host_system_prompt: Option<String>,
@@ -228,7 +228,7 @@ pub(crate) struct OrchestrationArgs {
     /// turn composes the same bytes. `None` for a one-off run with no session to
     /// freeze across, which snapshots at the start of that run instead.
     pub session_start: Option<crate::core::agent::context::SessionStart>,
-    /// The cap on this run's memory mutations. Set only for Jan's memory tidy
+    /// The cap on this run's memory mutations. Set only for Orbit's memory tidy
     /// subagent (`subagent::spawn_memory_tidy`), which shares it with the TUI
     /// so a hit cap is reported; `None` everywhere else.
     pub memory_change_budget: Option<Arc<tauri_plugin_agent_tools::memory::ChangeBudget>>,
@@ -819,7 +819,7 @@ struct CompositeToolInvoker {
     sandbox: bool,
     /// How a `shell` call asking to escalate is answered; see [`Escalation`].
     escalation: Escalation,
-    /// The Jan home, refused to the general tools and masked from the shell
+    /// The Orbit home, refused to the general tools and masked from the shell
     /// while sandboxed (`project::hidden_root`). Kept beside `sandbox` and set
     /// with it, so the two cannot disagree.
     hidden_root: Option<std::path::PathBuf>,
@@ -984,7 +984,7 @@ fn resolve_allow_network(configured: Option<bool>) -> bool {
 ///
 /// The CLI needs it for `git`/`ssh` credential helpers, so its shell binds
 /// `$HOME` read-only. The desktop keeps the full isolation and masks the home
-/// (the Jan data folder lives inside `$HOME`, so exposing it read-only would
+/// (the Orbit data folder lives inside `$HOME`, so exposing it read-only would
 /// leak `settings.json` API keys, thread workspaces, and the memory store).
 #[cfg(feature = "cli")]
 const DEFAULT_ALLOW_HOME_READ: bool = true;
@@ -1483,7 +1483,7 @@ impl CompositeToolInvoker {
     /// opt-in on a command the run would have run confined without asking,
     /// lets it through: auto-approval or a session grant alone never does, and
     /// "allow always" is not offered. The gate has already refused the hard
-    /// denies (the Jan home, a denied shell) before this is reached.
+    /// denies (the Orbit home, a denied shell) before this is reached.
     async fn escalate(
         &self,
         name: &str,
@@ -2215,14 +2215,14 @@ impl CompositeToolInvoker {
 /// from the same constants the messages are built from.
 pub(crate) const DENIED_BY_USER: &str = "denied by user";
 pub(crate) const DENIED_BY_POLICY: &str = "denied by project policy";
-pub(crate) const HIDDEN_PATH_REFUSED: &str = "refused: the Jan home";
+pub(crate) const HIDDEN_PATH_REFUSED: &str = "refused: the Orbit home";
 pub(crate) const TOO_COMPLEX_REFUSED: &str =
     "refused: the command or path is too large or deeply nested";
 pub(crate) const PLAN_MODE_UNAVAILABLE: &str = "unavailable in plan_mode_read_only";
 pub(crate) const HOOK_DENIED: &str = "denied: ";
 
 /// Message for a tool blocked by a deny list. Names the setting rather than
-/// the file: the file sits in the hidden Jan home, which no tool can open.
+/// the file: the file sits in the hidden Orbit home, which no tool can open.
 /// A tool the harness took from this run (a subagent's memory) is reported as
 /// missing instead, since no deny list the user can read mentions it.
 fn denied_by_policy_msg(name: &str, withheld: bool) -> String {
@@ -2326,13 +2326,13 @@ impl CompositeToolInvoker {
                      and the shell cwd {held} is in it or above it, where an escalated command \
                      would start outside the sandbox that masks it. The command was not run. The \
                      shell is back in the project root {}: re-run it from there, or `cd` \
-                     somewhere outside the Jan home first",
+                     somewhere outside the Orbit home first",
                     self.project_root.display()
                 )
             }
             DenyReason::TooComplex => format!(
                 "ERROR: tool '{name}' was {TOO_COMPLEX_REFUSED} to check that it stays out of \
-                 the Jan home (~/.jan). It was not run. Split it into smaller calls or \
+                 the Orbit home (~/.jan). It was not run. Split it into smaller calls or \
                  shorten the path, or write a long script to a file and run that"
             ),
         }
@@ -3808,7 +3808,7 @@ fn scratch_root_for(
 /// A sandboxed run whose cache cannot be prepared (an unreadable
 /// `~/.cargo/config.toml`, a cache folder another user owns) runs without one,
 /// with a warning: the cache only spares downloads, and the run's scratch still
-/// masks the Jan cache root, so losing it must not cost the user the run. A
+/// masks the Orbit cache root, so losing it must not cost the user the run. A
 /// read-only child with the sandbox off has no scratch, and the package cache
 /// is the only thing masking that root from its readable `$HOME`, so there the
 /// error stands rather than exposing every project's scratch.
@@ -3852,7 +3852,7 @@ async fn todo_prompt_addendum(
 /// under a host prompt: a TUI `/resume` of a host-prompted thread can run in
 /// Plan mode, and without the warning the model only learns of it from
 /// refusals. It sits in the tail, so the host's cached prefix is unaffected.
-/// Todo guidance is Jan's own prose and is withheld like every other block.
+/// Todo guidance is Orbit's own prose and is withheld like every other block.
 async fn turn_addendum(
     run_mode: crate::core::agent::plan::RunMode,
     jan_owns_prompt: bool,
@@ -4011,7 +4011,7 @@ async fn orchestrate_inner(
     let run_start = host_system_prompt
         .is_none()
         .then(|| run_session_start(session_start.as_ref(), project_root.as_deref()));
-    // A host prompt replaces the composition outright: nothing Jan writes is
+    // A host prompt replaces the composition outright: nothing Orbit writes is
     // placed around it, above the cache line or below the history.
     let stable_system = match host_system_prompt.as_deref() {
         Some(prompt) => Some(ComposedPrompt {
@@ -4036,7 +4036,7 @@ async fn orchestrate_inner(
     // Normal parent runs recall project memory for the current query before it
     // is indexed. Child runs keep their isolated history and skip memory. A
     // host-prompted run still indexes its answers but is never sent recall:
-    // that is a block Jan would write into a prompt the host owns.
+    // that is a block Orbit would write into a prompt the host owns.
     let use_memory = *project_memory && system_prompt_override.is_none();
     if use_memory && jan_owns_prompt {
         if let Some(root) = project_root {
@@ -4394,7 +4394,7 @@ async fn orchestrate_inner(
         // empty directory behind.
         //
         // Claimed for as long as this turn runs, and freshened each turn, so
-        // another Jan process's startup sweep (whose keep list cannot name
+        // another Orbit process's startup sweep (whose keep list cannot name
         // this session) leaves it alone; see `claim_scratch_dir`.
         let scratch_root = scratch_root_for(session_id.as_deref(), root);
         let _scratch_claim = if settings.sandbox {
@@ -5850,7 +5850,7 @@ async fn run_turn_cycle(
         // server-side: the tokamak-1-preview facade rewrites role:tool -> user
         // for the specific model that needs it (scoped, content preserved), so
         // the agent can speak standard OpenAI tool protocol on the wire again.
-        // See janhq/jan-internal#238.
+        // See orbit-ai/jan-internal#238.
         let assistant_turn = if let Some(choice_message) = extract_choice_message(&completion) {
             let assistant_content = choice_message
                 .get("content")
@@ -6619,7 +6619,7 @@ mod tests {
 
     /// The invoker sends the custom headers of the provider that serves the
     /// request's model -- looked up the way the upstream was resolved, so a
-    /// `provider/model` id finds its provider -- plus Jan's session headers, and
+    /// `provider/model` id finds its provider -- plus Orbit's session headers, and
     /// never a second `Authorization`. This is also the desktop's path: the
     /// headers it registers for a provider now reach the wire.
     #[tokio::test]
@@ -6868,7 +6868,7 @@ mod tests {
 
     /// A sandboxed run whose cache cannot be prepared runs without one; a
     /// read-only child with the sandbox off, which only the package cache
-    /// masks the Jan cache root for, still refuses. Here the package folder's
+    /// masks the Orbit cache root for, still refuses. Here the package folder's
     /// name is taken by a file.
     #[tokio::test]
     async fn an_unpreparable_pkg_cache_leaves_the_run_without_one() {
@@ -10443,7 +10443,7 @@ mod tests {
         }
     }
 
-    /// janhq/jan-internal#394: the CLI's `skill_list`/`skill_read` resolve
+    /// orbit-ai/jan-internal#394: the CLI's `skill_list`/`skill_read` resolve
     /// through the same layering as the prompt catalog, so a plugin skill the
     /// prompt advertises is readable (it used to read only `<store>/skills`),
     /// on both the concurrent read path and the serial one.
@@ -11117,7 +11117,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&root);
     }
 
-    /// With the host owning the gate its callback is the only prompt: Jan
+    /// With the host owning the gate its callback is the only prompt: Orbit
     /// raises no `permission_request` for any host tool class, even with
     /// `auto_approve` off.
     #[cfg(feature = "cli")]
@@ -11779,7 +11779,7 @@ mod tests {
     }
 
     /// The desktop keeps the full isolation: the sandbox masks `$HOME` rather
-    /// than binding it read-only, so the Jan data folder (which lives inside
+    /// than binding it read-only, so the Orbit data folder (which lives inside
     /// `$HOME`) stays unreadable.
     #[test]
     #[cfg(not(feature = "cli"))]
@@ -13053,7 +13053,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&root);
     }
 
-    /// An escalated call from a held directory above the Jan home is refused
+    /// An escalated call from a held directory above the Orbit home is refused
     /// for where it would start, though the command names nothing hidden.
     /// The refusal names that directory and how to get out of it, and resets
     /// the shell, rather than the generic hidden-home message that would
@@ -13649,7 +13649,7 @@ mod tests {
     }
 
     /// The names a dispatched child is advertised, given the allowlist it was
-    /// dispatched with and whether it is Jan's tidy subagent.
+    /// dispatched with and whether it is Orbit's tidy subagent.
     fn child_tools(allowed: Option<&[&str]>, memory_access: bool) -> Vec<String> {
         let root = std::env::temp_dir().join(format!(
             "jan-child-tools-{}-{}",
@@ -13687,7 +13687,7 @@ mod tests {
     }
 
     /// Subagents have no memory: a dispatched child is never offered the tool,
-    /// even when its `allowed_tools` names it. Jan's tidy subagent is the one
+    /// even when its `allowed_tools` names it. Orbit's tidy subagent is the one
     /// child that keeps it.
     #[test]
     fn a_dispatched_child_is_never_offered_memory_but_the_tidy_child_is() {
@@ -13987,7 +13987,7 @@ mod tests {
         assert_eq!(out[0].content, "ERROR: tool 'memory' is not available to this run");
     }
 
-    /// A refusal for the Jan home names only the memory/skill tools this run
+    /// A refusal for the Orbit home names only the memory/skill tools this run
     /// can call: the main agent gets `memory`, a subagent does not, and a run
     /// narrowed to `read` is pointed at nothing.
     #[tokio::test]
@@ -15078,7 +15078,7 @@ mod tests {
             .into_iter()
             .flatten()
             .filter_map(Result::ok)
-            // Jan's records and trash are not checkouts.
+            // Orbit's records and trash are not checkouts.
             .filter(|e| {
                 let name = e.file_name();
                 name != "cargo-target" && !name.to_string_lossy().starts_with('.')

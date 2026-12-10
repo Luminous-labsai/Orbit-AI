@@ -12,7 +12,7 @@ import { useThreads } from '@/hooks/useThreads'
 import { useCoworkSessions } from '@/hooks/useCoworkSessions'
 import { useLocalApiServer } from '@/hooks/useLocalApiServer'
 import { useAppState } from '@/hooks/useAppState'
-import { AppEvent, events, HUGGINGFACE_TOKEN_SECRET_KEY } from '@janhq/core'
+import { AppEvent, events, HUGGINGFACE_TOKEN_SECRET_KEY } from '@orbit-ai/core'
 import { SystemEvent } from '@/types/events'
 import { isDev } from '@/lib/utils'
 import { sweepThreadWorkspaces } from '@/lib/agentTools'
@@ -147,7 +147,7 @@ const syncRemoteProviders = () => {
   registeredProviderNames = currentActive
 }
 
-// MLX honors only these samplers; map Jan's setting keys to MLX request-body
+// MLX honors only these samplers; map Orbit's setting keys to MLX request-body
 // keys (note repeat_penalty → repetition_penalty). llamacpp uses the router
 // preset and remote providers are intentionally excluded.
 const MLX_SAMPLING_KEY_MAP: Record<string, string> = {

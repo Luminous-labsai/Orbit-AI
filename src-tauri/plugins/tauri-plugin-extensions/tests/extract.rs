@@ -337,7 +337,7 @@ fn refuses_an_existing_destination() {
 fn extracts_the_package_layout_without_exec_bits() {
     let mut t = Tarball::with_package_json();
     t.raw(b"package/dist/", EntryType::Directory, b"");
-    t.file_mode("package/dist/index.js", b"var JanExtension = {}", 0o755);
+    t.file_mode("package/dist/index.js", b"var OrbitExtension = {}", 0o755);
     t.file("package/deep/a/b/c.txt", b"c");
     let dir = tempfile::tempdir().unwrap();
     let dest = dir.path().join("out");
@@ -353,7 +353,7 @@ fn extracts_the_package_layout_without_exec_bits() {
     );
     assert_eq!(
         std::fs::read_to_string(dest.join("dist/index.js")).unwrap(),
-        "var JanExtension = {}"
+        "var OrbitExtension = {}"
     );
     assert_eq!(std::fs::read(dest.join("deep/a/b/c.txt")).unwrap(), b"c");
 

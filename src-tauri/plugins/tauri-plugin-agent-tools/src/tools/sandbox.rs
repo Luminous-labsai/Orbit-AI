@@ -192,11 +192,11 @@ pub fn in_read_only_root(project_root: &Path, scratch: Option<&Path>, raw: &str)
     }
 }
 
-/// True iff `raw` resolves inside `hidden` (the Jan home, `~/.jan`), which holds
+/// True iff `raw` resolves inside `hidden` (the Orbit home, `~/.jan`), which holds
 /// `config.toml` with provider keys and hooks plus every project's store. The
 /// memory/skill tools reach the store by name and never come through here.
 ///
-/// One exception: a project that itself lives under `hidden` (a Jan worktree in
+/// One exception: a project that itself lives under `hidden` (a Orbit worktree in
 /// `~/.jan/worktrees/`) is the agent's working tree, so paths inside it stay
 /// reachable. The home itself as the project grants nothing.
 pub fn in_hidden_root(project_root: &Path, hidden: &Path, raw: &str) -> bool {
@@ -295,7 +295,7 @@ impl Base {
     }
 }
 
-/// Attached roots a path in the Jan home may still be named in (see
+/// Attached roots a path in the Orbit home may still be named in (see
 /// [`shell_reads_attached_from`]), canonicalized once. A root that cannot
 /// be canonicalized grants nothing.
 #[derive(Default)]
@@ -345,7 +345,7 @@ impl Carve {
 /// A token spelling the shell's start directory some other way (see
 /// [`start_dir_relative`]) is followed by the path it names from there, which
 /// the caller resolves against the start dir like any relative token: read
-/// as written, the host would resolve it against Jan's own process. The word
+/// as written, the host would resolve it against Orbit's own process. The word
 /// as written stays a token too: it may also be an ordinary relative path
 /// (a `proc/` directory in the project), and an extra token only adds a
 /// refusal.
@@ -501,9 +501,9 @@ fn spot(parts: &[String]) -> Spot {
 /// `/dev/stdin`), the last two failing closed for an fd that names something
 /// else.
 ///
-/// The host would resolve each against Jan's own process, not the shell, so
+/// The host would resolve each against Orbit's own process, not the shell, so
 /// `/proc/self/cwd/../.jan` from a shell held in `~/proj` would pass as a path
-/// under Jan's cwd. Leading components are normalized lexically first, so
+/// under Orbit's cwd. Leading components are normalized lexically first, so
 /// `/proc/self/../self/cwd` and `/proc/self/root/proc/self/cwd` (which
 /// re-enters `/proc` from the root) are caught too; what follows the match is
 /// kept as written, so a `..` there climbs from the start dir, as it does in
@@ -625,7 +625,7 @@ fn unescape(word: &str) -> String {
 }
 
 /// True iff the confined shell may name `raw` (relative to `base`, where a
-/// `cd` left it) even though it is in the Jan home: it sits in an attached
+/// `cd` left it) even though it is in the Orbit home: it sits in an attached
 /// read root the sandbox mounts read-only, which a root also marked writable
 /// is not. From the project root itself a relative path belongs to the
 /// project, never a root. The gate's carve-out ([`HiddenRoot::carving`]) and
@@ -657,7 +657,7 @@ fn expand_home(token: &str, home: &str) -> String {
 
 /// `hidden` spelled under `base`, the way a directory walk rooted at `base`
 /// names its entries, or `None` when the walk cannot reach it. Lets `ls`,
-/// `find` and `grep` skip the Jan home with a prefix test per entry instead of
+/// `find` and `grep` skip the Orbit home with a prefix test per entry instead of
 /// canonicalizing every file they visit.
 pub fn hidden_under(base: &Path, hidden: &Path) -> Option<PathBuf> {
     let base_canon = base.canonicalize().ok()?;
@@ -1506,7 +1506,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&ws);
     }
 
-    /// The home-as-project case from the #9065 review: the Jan home sits inside
+    /// The home-as-project case from the #9065 review: the Orbit home sits inside
     /// the project, and everything under it is hidden, not just config.toml.
     #[test]
     fn the_jan_home_is_hidden_when_the_project_contains_it() {
@@ -1526,7 +1526,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&home);
     }
 
-    /// A Jan worktree is the agent's own working tree even though it lives
+    /// A Orbit worktree is the agent's own working tree even though it lives
     /// under `~/.jan`; the rest of the home stays hidden from it.
     #[test]
     fn a_worktree_inside_the_jan_home_keeps_its_own_tree() {

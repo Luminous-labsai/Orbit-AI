@@ -1,18 +1,18 @@
 {
-  "name": "@janhq/assistant-extension",
+  "name": "@orbit-ai/assistant-extension",
   "version": "1.0.2",
   "description": "Powers the default AI assistant that works with all your installed models.",
   "main": "dist/index.js",
   "jan": {
     "id": "jan.assistant",
-    "displayName": "Jan Assistant",
+    "displayName": "Orbit Assistant",
     "description": "Powers the default AI assistant that works with all your installed models.",
-    "publisher": "Jan",
+    "publisher": "Orbit",
     "apiVersion": "^1.0.0",
     "main": "dist/index.js",
     "permissions": []
   },
-  "author": "Jan <service@jan.ai>",
+  "author": "Orbit <service@jan.ai>",
   "license": "Apache-2.0",
   "scripts": {
     "build": "rolldown -c rolldown.config.mjs",
@@ -28,7 +28,7 @@
     "vitest": "3.2.7"
   },
   "dependencies": {
-    "@janhq/core": "workspace:*"
+    "@orbit-ai/core": "workspace:*"
   },
   "files": [
     "dist/*",

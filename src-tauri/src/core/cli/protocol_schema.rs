@@ -71,7 +71,7 @@ enum OutputRecord<'a> {
 #[allow(dead_code)]
 #[derive(schemars::JsonSchema)]
 #[schemars(
-    title = "Jan agent protocol v1",
+    title = "Orbit agent protocol v1",
     description = "Every record a `jan cli agent run` writes to stdout, and every line a client may write to stdin. The `x-protocol-version` keyword names the contract version this document describes."
 )]
 struct Protocol<'a> {

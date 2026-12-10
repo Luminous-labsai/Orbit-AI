@@ -6,7 +6,7 @@
 //!
 //! - reads: everything except `$HOME`, with the thread workspace carved back in
 //!   (it lives under `$HOME`, so the carve-out is what keeps the sandbox usable
-//!   while `settings.json`, provider keys, and the rest of the Jan data folder
+//!   while `settings.json`, provider keys, and the rest of the Orbit data folder
 //!   stay unreadable). The CLI can opt into `home_readonly`, which instead
 //!   mounts `$HOME` read-only so `git`/`ssh` credential helpers work. Reads
 //!   outside `$HOME` stay open because a process cannot start without its
@@ -66,7 +66,7 @@ impl Backend {
 pub struct Policy {
     /// The thread workspace: the only path that stays both readable and writable.
     pub workspace: PathBuf,
-    /// The agent's data-folder root. On the desktop this is the Jan data folder
+    /// The agent's data-folder root. On the desktop this is the Orbit data folder
     /// (holding the permanent store, `settings.json`, and model files); it is
     /// masked from the sandbox like `$HOME`, because a relocated `JAN_DATA_FOLDER`
     /// outside `$HOME` would otherwise leave all of it readable by the shell. The
@@ -101,9 +101,9 @@ pub struct Policy {
     /// allowed) read-write in the same position as `read_roots`; an entry
     /// present in both lists is bound once, writable.
     pub write_roots: Vec<PathBuf>,
-    /// The Jan home (`~/.jan`), hidden from the shell wherever it sits: under a
+    /// The Orbit home (`~/.jan`), hidden from the shell wherever it sits: under a
     /// read-only `$HOME`, inside the workspace (running in `$HOME`), or around
-    /// it (a Jan worktree in `~/.jan/worktrees/`). See [`Policy::with_hide_root`].
+    /// it (a Orbit worktree in `~/.jan/worktrees/`). See [`Policy::with_hide_root`].
     pub hide_root: Option<PathBuf>,
     /// Bind the workspace read-only: a read-only subagent works in the user's
     /// checkout and must not change it, `.git` included. The scratch and any
@@ -142,7 +142,7 @@ impl Policy {
             .chain(self.pkg_cache.as_ref().map(|p| p.root.as_path()))
     }
 
-    /// The Jan cache root (`<cache>/jan`) holding every project's package
+    /// The Orbit cache root (`<cache>/jan`) holding every project's package
     /// cache and scratch, hidden whenever this run has a folder in it (a
     /// package cache, or a scratch under the real cache root): with `$HOME`
     /// readable (the CLI), with an attached root containing `~/.cache` (the
@@ -340,7 +340,7 @@ pub fn wrap(cfg: &ShellConfig, policy: &Policy) -> Option<ShellConfig> {
 
 /// True when `path`, as a shell confined by `policy` names it, is not the
 /// host's directory of that name: it sits on a mount only the sandbox has
-/// (bubblewrap's private `/tmp`, the tmpfs masks over `$HOME` and the Jan
+/// (bubblewrap's private `/tmp`, the tmpfs masks over `$HOME` and the Orbit
 /// home, its own `/proc` and `/dev`). An unconfined command naming the same
 /// path would reach another directory, or none.
 ///
@@ -673,8 +673,8 @@ pub fn bwrap_args(policy: &Policy, cfg: &ShellConfig) -> Vec<String> {
     if let Some(mask) = &policy.mask_root {
         push(&mut args, &["--tmpfs", &mask.to_string_lossy()]);
     }
-    // The Jan home, masked with the others: before the binds below, so a
-    // workspace living under it (a Jan worktree) is punched back through.
+    // The Orbit home, masked with the others: before the binds below, so a
+    // workspace living under it (a Orbit worktree) is punched back through.
     if let Some(hide) = &policy.hide_root {
         push(&mut args, &["--tmpfs", &hide.to_string_lossy()]);
     }
@@ -713,7 +713,7 @@ pub fn bwrap_args(policy: &Policy, cfg: &ShellConfig) -> Vec<String> {
         push(&mut args, &["--bind", &root, &root]);
     }
     // The scratch at its real path, so the name the shell uses also exists
-    // outside the sandbox. After the `$HOME`/data-folder/Jan-home tmpfs
+    // outside the sandbox. After the `$HOME`/data-folder/Orbit-home tmpfs
     // masks, because it lives under the OS cache dir (`~/.cache` sits under
     // `$HOME`) and a later mask would hide it again; after a `/tmp` tmpfs too,
     // for the temp-dir fallback. Before the workspace bind, like the roots.
@@ -724,7 +724,7 @@ pub fn bwrap_args(policy: &Policy, cfg: &ShellConfig) -> Vec<String> {
     }
     let bind = if policy.workspace_readonly { "--ro-bind" } else { "--bind" };
     push(&mut args, &[bind, &ws, &ws]);
-    // A workspace containing the Jan cache root (running in `$HOME`) has just
+    // A workspace containing the Orbit cache root (running in `$HOME`) has just
     // shown every project's cache again: mask it once more, then bind this
     // run's own folders back, which also restores their write access under a
     // read-only workspace.
@@ -803,7 +803,7 @@ fn seatbelt_program() -> &'static str {
     }
 }
 
-/// Seatbelt rules hiding the Jan home; where they go in the profile decides
+/// Seatbelt rules hiding the Orbit home; where they go in the profile decides
 /// whether they win over the workspace allow (see [`seatbelt_policy`]).
 const HIDE_RULES: &str = "(deny file-read* (subpath (param \"HIDE_ROOT\")))\n\
                           (deny file-write* (subpath (param \"HIDE_ROOT\")))\n";
@@ -826,7 +826,7 @@ struct SeatbeltPaths {
     /// `config` name and the folder's own path (so it cannot be renamed away
     /// and recreated), each in every form it has.
     cargo_config: Vec<PathBuf>,
-    /// The Jan cache root ([`Policy::cache_mask`]), in every form it has.
+    /// The Orbit cache root ([`Policy::cache_mask`]), in every form it has.
     cache_mask: Vec<PathBuf>,
     /// The folders between the cache root and this run's own scratch and
     /// package cache, the root included, in every form. The root's read deny
@@ -952,7 +952,7 @@ fn seatbelt_profile(policy: &Policy, paths: &SeatbeltPaths) -> String {
         ));
     }
     // Later rules win. Denied here, before the allows below, when the
-    // workspace lives under the Jan home (a worktree) so it is read back; when
+    // workspace lives under the Orbit home (a worktree) so it is read back; when
     // the home lies inside an allowed root instead, the deny goes last.
     let hide_last = policy
         .hide_root
@@ -1002,7 +1002,7 @@ fn seatbelt_profile(policy: &Policy, paths: &SeatbeltPaths) -> String {
              (allow file-write* (subpath (param \"WRITE_ROOT_{i}\")))\n"
         ));
     }
-    // A workspace or attached root containing the Jan cache root (running in
+    // A workspace or attached root containing the Orbit cache root (running in
     // `$HOME`) has just allowed every project's cache again: deny it once
     // more, then allow this run's own folders back, as bubblewrap does.
     if policy.cache_under_a_bind().is_some() {
@@ -1196,7 +1196,7 @@ pub fn denial_hint(policy: &Policy) -> String {
     };
     // An attached folder the file tools can read but the shell cannot is a real
     // asymmetry on Windows, where granting it would mean permanently rewriting
-    // the DACL of a directory Jan does not own and never revokes. Saying so
+    // the DACL of a directory Orbit does not own and never revokes. Saying so
     // beats letting the model read the folder with `read` and conclude `bash` is
     // broken when the same path is missing there.
     let attached = if policy.read_roots.is_empty() {
@@ -1648,7 +1648,7 @@ mod tests {
         args.join(" ")
     }
 
-    /// Running in `$HOME`: the Jan home is inside the workspace, so the
+    /// Running in `$HOME`: the Orbit home is inside the workspace, so the
     /// workspace bind would shadow the first mask; a second one must follow.
     #[test]
     fn bwrap_hides_the_jan_home_after_a_workspace_that_contains_it() {
@@ -1663,7 +1663,7 @@ mod tests {
         assert!(bind < last, "the mask must follow the workspace bind: {text}");
     }
 
-    /// A Jan worktree lives under the home: the mask goes before the workspace
+    /// A Orbit worktree lives under the home: the mask goes before the workspace
     /// bind only, or it would hide the tree the agent is working in.
     #[test]
     fn bwrap_hides_the_jan_home_before_a_workspace_inside_it() {
@@ -1869,9 +1869,9 @@ mod tests {
     #[test]
     fn escape_anchors_never_cover_writable_or_bound_paths() {
         let home = Path::new("/home/u");
-        let ws = Path::new("/home/u/.local/share/Jan/data/ws/t1");
+        let ws = Path::new("/home/u/.local/share/Orbit/data/ws/t1");
         let desktop =
-            Policy::new(ws, false).with_mask_root(Path::new("/home/u/.local/share/Jan/data"));
+            Policy::new(ws, false).with_mask_root(Path::new("/home/u/.local/share/Orbit/data"));
         assert!(
             escape_anchors(&desktop, Some(home)).is_empty(),
             "the mask covers the workspace"
@@ -2049,8 +2049,8 @@ mod tests {
     }
 
     /// The scratch lives under `~/.cache`, so its bind must come after every
-    /// tmpfs mask that could cover it (`$HOME`, the data folder, the Jan
-    /// home) and before the workspace bind; the Jan home re-mask after the
+    /// tmpfs mask that could cover it (`$HOME`, the data folder, the Orbit
+    /// home) and before the workspace bind; the Orbit home re-mask after the
     /// workspace still comes last.
     #[test]
     fn bwrap_binds_the_scratch_after_the_masks_and_before_the_workspace() {
@@ -2136,7 +2136,7 @@ mod tests {
     }
 
     /// With no package cache (desktop chat, the MCP server), a scratch under
-    /// the Jan cache root still masks the root: an attached folder holding
+    /// the Orbit cache root still masks the root: an attached folder holding
     /// `~/.cache`, or an `XDG_CACHE_HOME` outside `$HOME`, would otherwise
     /// show every other session's scratch. A scratch elsewhere masks nothing.
     #[test]
@@ -2201,7 +2201,7 @@ mod tests {
         }
     }
 
-    /// A workspace containing the Jan cache root (running in `$HOME`) would
+    /// A workspace containing the Orbit cache root (running in `$HOME`) would
     /// show every project's cache again, so the cache root is masked again
     /// after the workspace bind and this run's scratch and package cache are
     /// bound back on top, with cargo's config pinned after that.
@@ -2414,7 +2414,7 @@ mod tests {
         let deny = p.find("(param \"DENY_WRITE_0\")").expect(&p);
         assert!(deny < p.find("(allow file-write* (subpath (param \"SCRATCH\")))").unwrap(), "{p}");
         assert!(deny < p.find("(allow file-write* (subpath (param \"WRITE_ROOT_0\")))").unwrap());
-        // A parent session in a Jan worktree reads its children's worktrees
+        // A parent session in a Orbit worktree reads its children's worktrees
         // beside it: that read root's denial must not cover its own checkout.
         let parent = Policy::new(Path::new("/Users/u/.jan/worktrees/r/feat"), false)
             .with_read_roots(vec![PathBuf::from("/Users/u/.jan/worktrees/r")]);
@@ -2894,7 +2894,7 @@ mod enforcement_tests {
         assert!(!ok, "the write into the home must fail: {out}");
     }
 
-    /// A folder for a fake Jan cache root outside `/tmp`, which every backend
+    /// A folder for a fake Orbit cache root outside `/tmp`, which every backend
     /// hides or replaces on its own: a cache root there would be unreachable
     /// whether or not the cache mask exists, and prove nothing about it. Under
     /// the crate's `target/`, which `$HOME` read-only exposes like the real

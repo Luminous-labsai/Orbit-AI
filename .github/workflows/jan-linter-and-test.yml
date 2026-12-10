@@ -198,7 +198,7 @@ jobs:
       - name: Test the mlx extension
         run: |
           make install-and-build
-          yarn vitest run --project @janhq/mlx-extension
+          yarn vitest run --project @orbit-ai/mlx-extension
 
   # The Rust suites do depend on the platform (the shell sandbox, paths, the
   # Windows resource compiler), so they keep all three.

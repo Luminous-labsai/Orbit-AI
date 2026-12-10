@@ -59,9 +59,9 @@ pub struct SessionStartParams {
     #[serde(default)]
     pub subagents: Option<bool>,
     /// The session's whole system prompt, sent byte for byte in place of the
-    /// one Jan composes: no Jan identity, guides, environment, date, git state
+    /// one Orbit composes: no Orbit identity, guides, environment, date, git state
     /// or recalled project memory. Its answers are still indexed for later
-    /// sessions unless it is `ephemeral`. Jan may still append runtime notices
+    /// sessions unless it is `ephemeral`. Orbit may still append runtime notices
     /// to the conversation.
     /// Children keep their own prompts.
     #[serde(default)]
@@ -76,12 +76,12 @@ fn builtins_default() -> bool {
 
 /// Who gates host tool calls. `jan` prompts through `permission_request` the
 /// way any opaque tool is prompted; `host` means the host's own callback is
-/// the gate, so Jan never asks about a host tool.
+/// the gate, so Orbit never asks about a host tool.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "lowercase")]
 pub enum PermissionOwner {
     #[default]
-    Jan,
+    Orbit,
     Host,
 }
 

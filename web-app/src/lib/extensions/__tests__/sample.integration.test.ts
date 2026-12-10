@@ -7,11 +7,11 @@
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { validateManifest, type ValidatedManifest } from '@janhq/extension-api'
+import { validateManifest, type ValidatedManifest } from '@orbit-ai/extension-api'
 import {
   runInSandbox,
   type SandboxWorker,
-} from '@janhq/extension-runtime/testing'
+} from '@orbit-ai/extension-runtime/testing'
 import { ExtensionHost } from '../host'
 import { extensionProviderName, listExtensionProviders } from '../providers'
 import { listExtensionTools, toolWireName } from '../tools'

@@ -3,7 +3,7 @@ import {
   type JsonObject,
   type JsonValue,
   type StorageApi,
-} from '@janhq/extension-api'
+} from '@orbit-ai/extension-api'
 import type { AppSettingsBackend } from './settings-store'
 
 /** Per-extension cap on the serialized storage object. */

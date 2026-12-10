@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { act, render, screen } from '@testing-library/react'
-import type { SettingContribution } from '@janhq/extension-api'
+import type { SettingContribution } from '@orbit-ai/extension-api'
 import type { ExtensionHost } from '@/lib/extensions/host'
 import { useGeneralSetting } from '@/hooks/useGeneralSetting'
 import { useContributions } from '@/lib/extensions/contributions'

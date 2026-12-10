@@ -104,7 +104,7 @@ export enum DownloadRoute {
 }
 export enum FileManagerRoute {
   copyFile = 'copyFile',
-  getJanDataFolderPath = 'getJanDataFolderPath',
+  getOrbitDataFolderPath = 'getOrbitDataFolderPath',
   getResourcePath = 'getResourcePath',
   getUserHomePath = 'getUserHomePath',
   fileStat = 'fileStat',

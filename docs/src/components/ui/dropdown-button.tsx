@@ -42,7 +42,7 @@ const downloadOptionsTemplate: DownloadOption[] = [
     name: 'Download for Linux (Flatpak)',
     icon: <FaLinux className="size-5" />,
     size: '',
-    href: 'https://flathub.org/apps/ai.jan.Jan',
+    href: 'https://flathub.org/apps/ai.jan.Orbit',
   },
   {
     id: 'linux-appimage',
@@ -61,14 +61,14 @@ const downloadOptionsTemplate: DownloadOption[] = [
 ]
 
 const fileFormatMap: { [key: string]: string } = {
-  'mac': 'Jan_{tag}_universal.dmg',
-  'windows': 'Jan_{tag}_x64-setup.exe',
-  'windows-arm64': 'Jan_{tag}_arm64-setup.exe',
-  'linux-appimage': 'Jan_{tag}_amd64.AppImage',
-  'linux-deb': 'Jan_{tag}_amd64.deb',
+  'mac': 'Orbit_{tag}_universal.dmg',
+  'windows': 'Orbit_{tag}_x64-setup.exe',
+  'windows-arm64': 'Orbit_{tag}_arm64-setup.exe',
+  'linux-appimage': 'Orbit_{tag}_amd64.AppImage',
+  'linux-deb': 'Orbit_{tag}_amd64.deb',
 }
 
-const FLATHUB_URL = 'https://flathub.org/apps/ai.jan.Jan'
+const FLATHUB_URL = 'https://flathub.org/apps/ai.jan.Orbit'
 
 interface DropdownButtonProps {
   size?: 'default' | 'sm' | 'lg' | 'xl' | 'icon' | 'xxl'
@@ -142,7 +142,7 @@ export function DropdownButton({
 
           return {
             ...option,
-            href: `https://github.com/janhq/jan/releases/download/${lastRelease.tag_name}/${fileName}`,
+            href: `https://github.com/orbit-ai/jan/releases/download/${lastRelease.tag_name}/${fileName}`,
             size: asset ? formatFileSize(asset.size) : 'N/A',
           }
         })
@@ -179,7 +179,7 @@ export function DropdownButton({
     let cancelled = false
     const fetchFlatpakSize = async () => {
       try {
-        const res = await fetch('https://flathub.org/api/v2/summary/ai.jan.Jan')
+        const res = await fetch('https://flathub.org/api/v2/summary/ai.jan.Orbit')
         const data = await res.json()
         const downloadSize =
           data?.branches?.stable?.download_size ?? data?.download_size
