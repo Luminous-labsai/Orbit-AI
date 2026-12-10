@@ -1,0 +1,8 @@
+{
+  "name": "@orbit-ai/tauri-plugin-llamacpp-api",
+  "version": "0.0.0",
+  "private": true,
+  "main": "dist-js/index.js",
+  "module": "dist-js/index.js",
+  "types": "dist-js/index.d.ts"
+}

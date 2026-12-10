@@ -122,8 +122,6 @@ function RootLayout() {
       {/* <TanStackRouterDevtools position="bottom-right" /> */}
       <AttachmentIngestionDialog />
       <ErrorDialog />
-      <LlamacppBusyOnExitDialog />
-      <LlamacppOomListener />
       <MissingDependenciesDialog />
       <OutOfContextPromiseModal />
     </Fragment>

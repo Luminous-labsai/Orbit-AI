@@ -1628,96 +1628,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@orbit-ai/adk@workspace:packages/adk":
-  version: 0.0.0-use.local
-  resolution: "@orbit-ai/adk@workspace:packages/adk"
-  dependencies:
-    "@types/node": "npm:^22.10.0"
-    typescript: "npm:^5.6.2"
-  languageName: unknown
-  linkType: soft
-
-"@orbit-ai/assistant-extension@workspace:extensions/assistant-extension":
-  version: 0.0.0-use.local
-  resolution: "@orbit-ai/assistant-extension@workspace:extensions/assistant-extension"
-  dependencies:
-    "@orbit-ai/core": "workspace:*"
-    cpx: "npm:1.5.0"
-    jsdom: "npm:^26.1.0"
-    rimraf: "npm:6.0.1"
-    rolldown: "npm:1.0.0-beta.1"
-    run-script-os: "npm:1.1.6"
-    typescript: "npm:5.9.2"
-    vitest: "npm:3.2.7"
-  languageName: unknown
-  linkType: soft
-
-"@orbit-ai/core@workspace:*, @orbit-ai/core@workspace:core":
-  version: 0.0.0-use.local
-  resolution: "@orbit-ai/core@workspace:core"
-  dependencies:
-    "@orbit-ai/extension-api": "workspace:*"
-    "@types/node": "npm:^22.10.0"
-    "@types/react": "npm:19.1.2"
-    "@vitest/coverage-v8": "npm:^3.2.7"
-    "@vitest/ui": "npm:^3.2.7"
-    eslint: "npm:8.57.0"
-    happy-dom: "npm:^21.0.4"
-    react: "npm:19.0.0"
-    rimraf: "npm:^6.0.1"
-    rolldown: "npm:1.0.0-beta.1"
-    rxjs: "npm:^7.8.1"
-    tslib: "npm:^2.6.2"
-    typescript: "npm:^5.8.3"
-    ulidx: "npm:^2.3.0"
-    vitest: "npm:^3.2.7"
-  peerDependencies:
-    react: 19.0.0
-  languageName: unknown
-  linkType: soft
-
-"@orbit-ai/download-extension@workspace:extensions/download-extension":
-  version: 0.0.0-use.local
-  resolution: "@orbit-ai/download-extension@workspace:extensions/download-extension"
-  dependencies:
-    "@orbit-ai/core": "workspace:*"
-    cpx: "npm:1.5.0"
-    jsdom: "npm:^26.1.0"
-    rimraf: "npm:6.0.1"
-    rolldown: "npm:1.0.0-beta.1"
-    run-script-os: "npm:1.1.6"
-    typescript: "npm:5.8.3"
-    vitest: "npm:3.2.7"
-  languageName: unknown
-  linkType: soft
-
-"@orbit-ai/extension-api@workspace:*, @orbit-ai/extension-api@workspace:packages/extension-api":
-  version: 0.0.0-use.local
-  resolution: "@orbit-ai/extension-api@workspace:packages/extension-api"
-  dependencies:
-    "@types/node": "npm:^22.10.0"
-    typescript: "npm:5.9.2"
-    vitest: "npm:3.2.4"
-  languageName: unknown
-  linkType: soft
-
-"@orbit-ai/extension-runtime@workspace:*, @orbit-ai/extension-runtime@workspace:packages/extension-runtime":
-  version: 0.0.0-use.local
-  resolution: "@orbit-ai/extension-runtime@workspace:packages/extension-runtime"
-  dependencies:
-    "@orbit-ai/extension-api": "workspace:*"
-    "@types/node": "npm:^22.10.0"
-    acorn: "npm:^8.15.0"
-    rolldown: "npm:1.0.0-beta.1"
-    ses: "npm:^2.3.0"
-    typescript: "npm:5.9.2"
-    vitest: "npm:3.2.4"
-  languageName: unknown
-  linkType: soft
-
-"@orbit-ai/interfaces@npm:0.0.2":
+"@janhq/interfaces@npm:0.0.2":
   version: 0.0.2
-  resolution: "@orbit-ai/interfaces@npm:0.0.2"
+  resolution: "@janhq/interfaces@npm:0.0.2"
   dependencies:
     "@radix-ui/react-avatar": "npm:^1.1.11"
     "@radix-ui/react-collapsible": "npm:^1.1.12"
@@ -1742,7 +1655,7 @@ __metadata:
     nanoid: "npm:^5.1.6"
     shiki: "npm:^3.19.0"
     sonner: "npm:^2.0.7"
-    streamdown: "npm:@orbit-ai/streamdown@^1.1.6"
+    streamdown: "npm:@janhq/streamdown@^1.1.6"
     tailwind-merge: "npm:^3.4.0"
     use-stick-to-bottom: "npm:^1.1.1"
     vaul: "npm:^1.1.2"
@@ -1753,308 +1666,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@orbit-ai/llamacpp-extension@workspace:extensions/llamacpp-extension":
-  version: 0.0.0-use.local
-  resolution: "@orbit-ai/llamacpp-extension@workspace:extensions/llamacpp-extension"
-  dependencies:
-    "@orbit-ai/core": "workspace:*"
-    "@orbit-ai/tauri-plugin-hardware-api": "link:../../src-tauri/plugins/tauri-plugin-hardware"
-    "@orbit-ai/tauri-plugin-llamacpp-api": "link:../../src-tauri/plugins/tauri-plugin-llamacpp"
-    "@tauri-apps/api": "npm:2.8.0"
-    "@vitest/ui": "npm:3.2.7"
-    cpx: "npm:1.5.0"
-    jsdom: "npm:26.1.0"
-    rimraf: "npm:3.0.2"
-    rolldown: "npm:1.0.0-beta.1"
-    typescript: "npm:5.9.2"
-    ulidx: "npm:2.4.1"
-    vitest: "npm:3.2.7"
-  languageName: unknown
-  linkType: soft
-
-"@orbit-ai/mlx-extension@workspace:extensions/mlx-extension":
-  version: 0.0.0-use.local
-  resolution: "@orbit-ai/mlx-extension@workspace:extensions/mlx-extension"
-  dependencies:
-    "@orbit-ai/core": "workspace:*"
-    "@orbit-ai/tauri-plugin-llamacpp-api": "link:../../src-tauri/plugins/tauri-plugin-llamacpp"
-    "@orbit-ai/tauri-plugin-mlx-api": "link:../../src-tauri/plugins/tauri-plugin-mlx"
-    cpx: "npm:1.5.0"
-    jsdom: "npm:^26.1.0"
-    rimraf: "npm:3.0.2"
-    rolldown: "npm:1.0.0-beta.1"
-    typescript: "npm:5.9.2"
-    vitest: "npm:3.2.7"
-  languageName: unknown
-  linkType: soft
-
-"@orbit-ai/rag-extension@workspace:extensions/rag-extension":
-  version: 0.0.0-use.local
-  resolution: "@orbit-ai/rag-extension@workspace:extensions/rag-extension"
-  dependencies:
-    "@orbit-ai/core": "workspace:*"
-    "@orbit-ai/tauri-plugin-rag-api": "link:../../src-tauri/plugins/tauri-plugin-rag"
-    "@orbit-ai/tauri-plugin-vector-db-api": "link:../../src-tauri/plugins/tauri-plugin-vector-db"
-    cpx: "npm:1.5.0"
-    jsdom: "npm:^26.1.0"
-    rimraf: "npm:6.0.1"
-    rolldown: "npm:1.0.0-beta.1"
-    typescript: "npm:5.9.2"
-    vitest: "npm:3.2.7"
-  languageName: unknown
-  linkType: soft
-
-"@orbit-ai/remend@npm:@orbit-ai/remend@^1.1.0, @orbit-ai/remend@npm:^1.0.1":
+"@janhq/remend@npm:@janhq/remend@^1.1.0, @janhq/remend@npm:^1.0.1":
   version: 1.1.0
-  resolution: "@orbit-ai/remend@npm:1.1.0"
+  resolution: "@janhq/remend@npm:1.1.0"
   checksum: 10c0/6e56c2bd6ac9aca2dfa586903693d109cf842bfc90772503aa38b7eb6b8c6f7d1636dc047e04abbe91a177f5fafaeccf2b66c2853391bcaf327e0a7cb69e02ec
   languageName: node
   linkType: hard
-
-"@orbit-ai/sample-hello-provider@workspace:extensions-samples/hello-provider":
-  version: 0.0.0-use.local
-  resolution: "@orbit-ai/sample-hello-provider@workspace:extensions-samples/hello-provider"
-  dependencies:
-    "@orbit-ai/extension-api": "workspace:*"
-    "@orbit-ai/extension-runtime": "workspace:*"
-    "@types/node": "npm:^22.10.0"
-    rolldown: "npm:1.0.0-beta.1"
-    typescript: "npm:5.9.2"
-    vitest: "npm:3.2.4"
-  languageName: unknown
-  linkType: soft
-
-"@orbit-ai/tauri-plugin-agent-tools-api@link:../src-tauri/plugins/tauri-plugin-agent-tools::locator=%40janhq%2Fweb-app%40workspace%3Aweb-app":
-  version: 0.0.0-use.local
-  resolution: "@orbit-ai/tauri-plugin-agent-tools-api@link:../src-tauri/plugins/tauri-plugin-agent-tools::locator=%40janhq%2Fweb-app%40workspace%3Aweb-app"
-  languageName: node
-  linkType: soft
-
-"@orbit-ai/tauri-plugin-extensions-api@link:../src-tauri/plugins/tauri-plugin-extensions::locator=%40janhq%2Fweb-app%40workspace%3Aweb-app":
-  version: 0.0.0-use.local
-  resolution: "@orbit-ai/tauri-plugin-extensions-api@link:../src-tauri/plugins/tauri-plugin-extensions::locator=%40janhq%2Fweb-app%40workspace%3Aweb-app"
-  languageName: node
-  linkType: soft
-
-"@orbit-ai/tauri-plugin-hardware-api@link:../../src-tauri/plugins/tauri-plugin-hardware::locator=%40janhq%2Fllamacpp-extension%40workspace%3Aextensions%2Fllamacpp-extension":
-  version: 0.0.0-use.local
-  resolution: "@orbit-ai/tauri-plugin-hardware-api@link:../../src-tauri/plugins/tauri-plugin-hardware::locator=%40janhq%2Fllamacpp-extension%40workspace%3Aextensions%2Fllamacpp-extension"
-  languageName: node
-  linkType: soft
-
-"@orbit-ai/tauri-plugin-hardware-api@link:../src-tauri/plugins/tauri-plugin-hardware::locator=%40janhq%2Fweb-app%40workspace%3Aweb-app":
-  version: 0.0.0-use.local
-  resolution: "@orbit-ai/tauri-plugin-hardware-api@link:../src-tauri/plugins/tauri-plugin-hardware::locator=%40janhq%2Fweb-app%40workspace%3Aweb-app"
-  languageName: node
-  linkType: soft
-
-"@orbit-ai/tauri-plugin-llamacpp-api@link:../../src-tauri/plugins/tauri-plugin-llamacpp::locator=%40janhq%2Fllamacpp-extension%40workspace%3Aextensions%2Fllamacpp-extension":
-  version: 0.0.0-use.local
-  resolution: "@orbit-ai/tauri-plugin-llamacpp-api@link:../../src-tauri/plugins/tauri-plugin-llamacpp::locator=%40janhq%2Fllamacpp-extension%40workspace%3Aextensions%2Fllamacpp-extension"
-  languageName: node
-  linkType: soft
-
-"@orbit-ai/tauri-plugin-llamacpp-api@link:../../src-tauri/plugins/tauri-plugin-llamacpp::locator=%40janhq%2Fmlx-extension%40workspace%3Aextensions%2Fmlx-extension":
-  version: 0.0.0-use.local
-  resolution: "@orbit-ai/tauri-plugin-llamacpp-api@link:../../src-tauri/plugins/tauri-plugin-llamacpp::locator=%40janhq%2Fmlx-extension%40workspace%3Aextensions%2Fmlx-extension"
-  languageName: node
-  linkType: soft
-
-"@orbit-ai/tauri-plugin-llamacpp-api@link:../src-tauri/plugins/tauri-plugin-llamacpp::locator=%40janhq%2Fweb-app%40workspace%3Aweb-app":
-  version: 0.0.0-use.local
-  resolution: "@orbit-ai/tauri-plugin-llamacpp-api@link:../src-tauri/plugins/tauri-plugin-llamacpp::locator=%40janhq%2Fweb-app%40workspace%3Aweb-app"
-  languageName: node
-  linkType: soft
-
-"@orbit-ai/tauri-plugin-mlx-api@link:../../src-tauri/plugins/tauri-plugin-mlx::locator=%40janhq%2Fmlx-extension%40workspace%3Aextensions%2Fmlx-extension":
-  version: 0.0.0-use.local
-  resolution: "@orbit-ai/tauri-plugin-mlx-api@link:../../src-tauri/plugins/tauri-plugin-mlx::locator=%40janhq%2Fmlx-extension%40workspace%3Aextensions%2Fmlx-extension"
-  languageName: node
-  linkType: soft
-
-"@orbit-ai/tauri-plugin-rag-api@link:../../src-tauri/plugins/tauri-plugin-rag::locator=%40janhq%2Frag-extension%40workspace%3Aextensions%2Frag-extension":
-  version: 0.0.0-use.local
-  resolution: "@orbit-ai/tauri-plugin-rag-api@link:../../src-tauri/plugins/tauri-plugin-rag::locator=%40janhq%2Frag-extension%40workspace%3Aextensions%2Frag-extension"
-  languageName: node
-  linkType: soft
-
-"@orbit-ai/tauri-plugin-rag-api@link:../../src-tauri/plugins/tauri-plugin-rag::locator=%40janhq%2Fvector-db-extension%40workspace%3Aextensions%2Fvector-db-extension":
-  version: 0.0.0-use.local
-  resolution: "@orbit-ai/tauri-plugin-rag-api@link:../../src-tauri/plugins/tauri-plugin-rag::locator=%40janhq%2Fvector-db-extension%40workspace%3Aextensions%2Fvector-db-extension"
-  languageName: node
-  linkType: soft
-
-"@orbit-ai/tauri-plugin-vector-db-api@link:../../src-tauri/plugins/tauri-plugin-vector-db::locator=%40janhq%2Frag-extension%40workspace%3Aextensions%2Frag-extension":
-  version: 0.0.0-use.local
-  resolution: "@orbit-ai/tauri-plugin-vector-db-api@link:../../src-tauri/plugins/tauri-plugin-vector-db::locator=%40janhq%2Frag-extension%40workspace%3Aextensions%2Frag-extension"
-  languageName: node
-  linkType: soft
-
-"@orbit-ai/tauri-plugin-vector-db-api@link:../../src-tauri/plugins/tauri-plugin-vector-db::locator=%40janhq%2Fvector-db-extension%40workspace%3Aextensions%2Fvector-db-extension":
-  version: 0.0.0-use.local
-  resolution: "@orbit-ai/tauri-plugin-vector-db-api@link:../../src-tauri/plugins/tauri-plugin-vector-db::locator=%40janhq%2Fvector-db-extension%40workspace%3Aextensions%2Fvector-db-extension"
-  languageName: node
-  linkType: soft
-
-"@orbit-ai/tauri-plugin-websearch-api@link:../src-tauri/plugins/tauri-plugin-websearch::locator=%40janhq%2Fweb-app%40workspace%3Aweb-app":
-  version: 0.0.0-use.local
-  resolution: "@orbit-ai/tauri-plugin-websearch-api@link:../src-tauri/plugins/tauri-plugin-websearch::locator=%40janhq%2Fweb-app%40workspace%3Aweb-app"
-  languageName: node
-  linkType: soft
-
-"@orbit-ai/vector-db-extension@workspace:extensions/vector-db-extension":
-  version: 0.0.0-use.local
-  resolution: "@orbit-ai/vector-db-extension@workspace:extensions/vector-db-extension"
-  dependencies:
-    "@orbit-ai/core": "workspace:*"
-    "@orbit-ai/tauri-plugin-rag-api": "link:../../src-tauri/plugins/tauri-plugin-rag"
-    "@orbit-ai/tauri-plugin-vector-db-api": "link:../../src-tauri/plugins/tauri-plugin-vector-db"
-    cpx: "npm:1.5.0"
-    jsdom: "npm:^26.1.0"
-    rimraf: "npm:6.0.1"
-    rolldown: "npm:1.0.0-beta.1"
-    typescript: "npm:5.9.2"
-    vitest: "npm:3.2.7"
-  languageName: unknown
-  linkType: soft
-
-"@orbit-ai/web-app@workspace:web-app":
-  version: 0.0.0-use.local
-  resolution: "@orbit-ai/web-app@workspace:web-app"
-  dependencies:
-    "@ai-sdk/anthropic": "npm:^3.0.0"
-    "@ai-sdk/google": "npm:^3.0.0"
-    "@ai-sdk/mistral": "npm:^3.0.0"
-    "@ai-sdk/openai": "npm:^3.0.0"
-    "@ai-sdk/openai-compatible": "npm:^2.0.0"
-    "@ai-sdk/react": "npm:^3.0.0"
-    "@ai-sdk/xai": "npm:^3.0.0"
-    "@dnd-kit/core": "npm:6.3.1"
-    "@dnd-kit/modifiers": "npm:9.0.0"
-    "@dnd-kit/sortable": "npm:10.0.0"
-    "@eslint/js": "npm:8.57.0"
-    "@orbit-ai/core": "workspace:*"
-    "@orbit-ai/extension-api": "workspace:*"
-    "@orbit-ai/extension-runtime": "workspace:*"
-    "@orbit-ai/interfaces": "npm:0.0.2"
-    "@orbit-ai/tauri-plugin-agent-tools-api": "link:../src-tauri/plugins/tauri-plugin-agent-tools"
-    "@orbit-ai/tauri-plugin-extensions-api": "link:../src-tauri/plugins/tauri-plugin-extensions"
-    "@orbit-ai/tauri-plugin-hardware-api": "link:../src-tauri/plugins/tauri-plugin-hardware"
-    "@orbit-ai/tauri-plugin-llamacpp-api": "link:../src-tauri/plugins/tauri-plugin-llamacpp"
-    "@orbit-ai/tauri-plugin-websearch-api": "link:../src-tauri/plugins/tauri-plugin-websearch"
-    "@radix-ui/react-accordion": "npm:1.2.11"
-    "@radix-ui/react-avatar": "npm:1.1.10"
-    "@radix-ui/react-collapsible": "npm:^1.1.12"
-    "@radix-ui/react-dialog": "npm:^1.1.15"
-    "@radix-ui/react-dropdown-menu": "npm:^2.1.16"
-    "@radix-ui/react-hover-card": "npm:^1.1.15"
-    "@radix-ui/react-popover": "npm:1.1.14"
-    "@radix-ui/react-progress": "npm:1.1.4"
-    "@radix-ui/react-radio-group": "npm:^1.3.8"
-    "@radix-ui/react-separator": "npm:^1.1.8"
-    "@radix-ui/react-slider": "npm:^1.3.6"
-    "@radix-ui/react-slot": "npm:^1.2.4"
-    "@radix-ui/react-switch": "npm:1.2.2"
-    "@radix-ui/react-tooltip": "npm:^1.2.8"
-    "@streamdown/cjk": "npm:^1.0.1"
-    "@streamdown/code": "npm:^1.0.1"
-    "@streamdown/math": "npm:^1.0.1"
-    "@streamdown/mermaid": "npm:^1.0.1"
-    "@tabler/icons-react": "npm:3.34.0"
-    "@tailwindcss/vite": "npm:4.1.4"
-    "@tanstack/react-router": "npm:^1.121.34"
-    "@tanstack/react-router-devtools": "npm:1.121.34"
-    "@tanstack/react-virtual": "npm:3.13.12"
-    "@tanstack/router-plugin": "npm:1.121.34"
-    "@tauri-apps/api": "npm:2.8.0"
-    "@tauri-apps/plugin-deep-link": "npm:2.4.3"
-    "@tauri-apps/plugin-http": "npm:2.5.9"
-    "@tauri-apps/plugin-log": "npm:^2.6.0"
-    "@tauri-apps/plugin-notification": "npm:2.8.1"
-    "@tauri-apps/plugin-opener": "npm:2.5.2"
-    "@tauri-apps/plugin-os": "npm:2.2.1"
-    "@tauri-apps/plugin-store": "npm:^2.4.2"
-    "@tauri-apps/plugin-updater": "npm:2.8.1"
-    "@testing-library/dom": "npm:10.4.1"
-    "@testing-library/jest-dom": "npm:6.8.0"
-    "@testing-library/react": "npm:16.3.0"
-    "@testing-library/user-event": "npm:14.6.1"
-    "@types/culori": "npm:2.1.1"
-    "@types/hast": "npm:^3.0.4"
-    "@types/istanbul-lib-report": "npm:3.0.3"
-    "@types/istanbul-reports": "npm:3.0.4"
-    "@types/lodash.clonedeep": "npm:4.5.9"
-    "@types/lodash.debounce": "npm:4.0.9"
-    "@types/matter-js": "npm:^0"
-    "@types/mdast": "npm:^4.0.4"
-    "@types/node": "npm:22.14.1"
-    "@types/react": "npm:19.1.2"
-    "@types/react-dom": "npm:19.1.2"
-    "@types/unist": "npm:^3.0.3"
-    "@uiw/react-textarea-code-editor": "npm:3.1.1"
-    "@vitejs/plugin-react": "npm:4.4.1"
-    "@vitest/coverage-v8": "npm:3.2.7"
-    ai: "npm:^6.0.0"
-    class-variance-authority: "npm:^0.7.1"
-    clsx: "npm:2.1.1"
-    culori: "npm:4.0.1"
-    emoji-picker-react: "npm:4.12.2"
-    eslint: "npm:9.25.1"
-    eslint-plugin-react-hooks: "npm:5.2.0"
-    eslint-plugin-react-refresh: "npm:0.4.20"
-    framer-motion: "npm:12.23.12"
-    fuse.js: "npm:7.1.0"
-    fzf: "npm:0.5.2"
-    globals: "npm:16.0.0"
-    i18next: "npm:25.0.2"
-    istanbul-api: "npm:3.0.0"
-    istanbul-lib-coverage: "npm:2.0.5"
-    istanbul-lib-report: "npm:2.0.8"
-    istanbul-reports: "npm:3.1.7"
-    jsdom: "npm:26.1.0"
-    katex: "npm:0.16.22"
-    lodash.clonedeep: "npm:4.5.0"
-    lodash.debounce: "npm:4.0.8"
-    lucide-react: "npm:^0.563.0"
-    matter-js: "npm:^0.20.0"
-    motion: "npm:^12.35.0"
-    next-themes: "npm:0.4.6"
-    posthog-js: "npm:1.255.1"
-    radix-ui: "npm:^1.4.3"
-    react: "npm:19.0.0"
-    react-colorful: "npm:5.6.1"
-    react-dom: "npm:19.0.0"
-    react-i18next: "npm:15.5.1"
-    react-markdown: "npm:10.1.0"
-    react-resizable-panels: "npm:3.0.5"
-    react-textarea-autosize: "npm:8.5.9"
-    rehype-katex: "npm:7.0.1"
-    rehype-raw: "npm:7.0.0"
-    remark-breaks: "npm:4.0.0"
-    remark-emoji: "npm:5.0.1"
-    remark-gfm: "npm:4.0.1"
-    remark-math: "npm:6.0.0"
-    serve: "npm:14.2.5"
-    shiki: "npm:^3.19.0"
-    sonner: "npm:2.0.5"
-    streamdown: "npm:@orbit-ai/streamdown@^2.1.1"
-    tailwind-merge: "npm:3.3.1"
-    tailwindcss: "npm:4.1.17"
-    tw-animate-css: "npm:1.2.8"
-    typescript: "npm:5.9.2"
-    typescript-eslint: "npm:8.31.0"
-    ulidx: "npm:2.4.1"
-    unified: "npm:11.0.5"
-    unist-util-visit: "npm:^5.0.0"
-    use-stick-to-bottom: "npm:^1.0.48"
-    vaul: "npm:^1.1.2"
-    vite: "npm:6.4.5"
-    vite-plugin-node-polyfills: "npm:0.23.0"
-    vitest: "npm:3.2.7"
-    zod: "npm:^4.1.13"
-    zustand: "npm:5.0.3"
-  languageName: unknown
-  linkType: soft
 
 "@jridgewell/gen-mapping@npm:^0.3.12":
   version: 0.3.13
@@ -2245,6 +1862,315 @@ __metadata:
   checksum: 10c0/c608485fc8b5a91e1f7e05e843b45b509307456b31cd2ad365933d90813e40ebfedf179f1451c762037e82d7c76aa8500e95d2da3609f640a1206cde5322cd14
   languageName: node
   linkType: hard
+
+"@orbit-ai/adk@workspace:packages/adk":
+  version: 0.0.0-use.local
+  resolution: "@orbit-ai/adk@workspace:packages/adk"
+  dependencies:
+    "@types/node": "npm:^22.10.0"
+    typescript: "npm:^5.6.2"
+  languageName: unknown
+  linkType: soft
+
+"@orbit-ai/assistant-extension@workspace:extensions/assistant-extension":
+  version: 0.0.0-use.local
+  resolution: "@orbit-ai/assistant-extension@workspace:extensions/assistant-extension"
+  dependencies:
+    "@orbit-ai/core": "workspace:*"
+    cpx: "npm:1.5.0"
+    jsdom: "npm:^26.1.0"
+    rimraf: "npm:6.0.1"
+    rolldown: "npm:1.0.0-beta.1"
+    run-script-os: "npm:1.1.6"
+    typescript: "npm:5.9.2"
+    vitest: "npm:3.2.7"
+  languageName: unknown
+  linkType: soft
+
+"@orbit-ai/core@workspace:*, @orbit-ai/core@workspace:core":
+  version: 0.0.0-use.local
+  resolution: "@orbit-ai/core@workspace:core"
+  dependencies:
+    "@orbit-ai/extension-api": "workspace:*"
+    "@types/node": "npm:^22.10.0"
+    "@types/react": "npm:19.1.2"
+    "@vitest/coverage-v8": "npm:^3.2.7"
+    "@vitest/ui": "npm:^3.2.7"
+    eslint: "npm:8.57.0"
+    happy-dom: "npm:^21.0.4"
+    react: "npm:19.0.0"
+    rimraf: "npm:^6.0.1"
+    rolldown: "npm:1.0.0-beta.1"
+    rxjs: "npm:^7.8.1"
+    tslib: "npm:^2.6.2"
+    typescript: "npm:^5.8.3"
+    ulidx: "npm:^2.3.0"
+    vitest: "npm:^3.2.7"
+  peerDependencies:
+    react: 19.0.0
+  languageName: unknown
+  linkType: soft
+
+"@orbit-ai/extension-api@workspace:*, @orbit-ai/extension-api@workspace:packages/extension-api":
+  version: 0.0.0-use.local
+  resolution: "@orbit-ai/extension-api@workspace:packages/extension-api"
+  dependencies:
+    "@types/node": "npm:^22.10.0"
+    typescript: "npm:5.9.2"
+    vitest: "npm:3.2.4"
+  languageName: unknown
+  linkType: soft
+
+"@orbit-ai/extension-runtime@workspace:*, @orbit-ai/extension-runtime@workspace:packages/extension-runtime":
+  version: 0.0.0-use.local
+  resolution: "@orbit-ai/extension-runtime@workspace:packages/extension-runtime"
+  dependencies:
+    "@orbit-ai/extension-api": "workspace:*"
+    "@types/node": "npm:^22.10.0"
+    acorn: "npm:^8.15.0"
+    rolldown: "npm:1.0.0-beta.1"
+    ses: "npm:^2.3.0"
+    typescript: "npm:5.9.2"
+    vitest: "npm:3.2.4"
+  languageName: unknown
+  linkType: soft
+
+"@orbit-ai/rag-extension@workspace:extensions/rag-extension":
+  version: 0.0.0-use.local
+  resolution: "@orbit-ai/rag-extension@workspace:extensions/rag-extension"
+  dependencies:
+    "@orbit-ai/core": "workspace:*"
+    "@orbit-ai/tauri-plugin-rag-api": "link:../../src-tauri/plugins/tauri-plugin-rag"
+    "@orbit-ai/tauri-plugin-vector-db-api": "link:../../src-tauri/plugins/tauri-plugin-vector-db"
+    cpx: "npm:1.5.0"
+    jsdom: "npm:^26.1.0"
+    rimraf: "npm:6.0.1"
+    rolldown: "npm:1.0.0-beta.1"
+    typescript: "npm:5.9.2"
+    vitest: "npm:3.2.7"
+  languageName: unknown
+  linkType: soft
+
+"@orbit-ai/sample-hello-provider@workspace:extensions-samples/hello-provider":
+  version: 0.0.0-use.local
+  resolution: "@orbit-ai/sample-hello-provider@workspace:extensions-samples/hello-provider"
+  dependencies:
+    "@orbit-ai/extension-api": "workspace:*"
+    "@orbit-ai/extension-runtime": "workspace:*"
+    "@types/node": "npm:^22.10.0"
+    rolldown: "npm:1.0.0-beta.1"
+    typescript: "npm:5.9.2"
+    vitest: "npm:3.2.4"
+  languageName: unknown
+  linkType: soft
+
+"@orbit-ai/tauri-plugin-agent-tools-api@link:../src-tauri/plugins/tauri-plugin-agent-tools::locator=%40orbit-ai%2Fweb-app%40workspace%3Aweb-app":
+  version: 0.0.0-use.local
+  resolution: "@orbit-ai/tauri-plugin-agent-tools-api@link:../src-tauri/plugins/tauri-plugin-agent-tools::locator=%40orbit-ai%2Fweb-app%40workspace%3Aweb-app"
+  languageName: node
+  linkType: soft
+
+"@orbit-ai/tauri-plugin-extensions-api@link:../src-tauri/plugins/tauri-plugin-extensions::locator=%40orbit-ai%2Fweb-app%40workspace%3Aweb-app":
+  version: 0.0.0-use.local
+  resolution: "@orbit-ai/tauri-plugin-extensions-api@link:../src-tauri/plugins/tauri-plugin-extensions::locator=%40orbit-ai%2Fweb-app%40workspace%3Aweb-app"
+  languageName: node
+  linkType: soft
+
+"@orbit-ai/tauri-plugin-hardware-api@link:../src-tauri/plugins/tauri-plugin-hardware::locator=%40orbit-ai%2Fweb-app%40workspace%3Aweb-app":
+  version: 0.0.0-use.local
+  resolution: "@orbit-ai/tauri-plugin-hardware-api@link:../src-tauri/plugins/tauri-plugin-hardware::locator=%40orbit-ai%2Fweb-app%40workspace%3Aweb-app"
+  languageName: node
+  linkType: soft
+
+"@orbit-ai/tauri-plugin-llamacpp-api@portal:../src-tauri/plugins/tauri-plugin-llamacpp::locator=%40orbit-ai%2Fweb-app%40workspace%3Aweb-app":
+  version: 0.0.0-use.local
+  resolution: "@orbit-ai/tauri-plugin-llamacpp-api@portal:../src-tauri/plugins/tauri-plugin-llamacpp::locator=%40orbit-ai%2Fweb-app%40workspace%3Aweb-app"
+  languageName: node
+  linkType: soft
+
+"@orbit-ai/tauri-plugin-rag-api@link:../../src-tauri/plugins/tauri-plugin-rag::locator=%40orbit-ai%2Frag-extension%40workspace%3Aextensions%2Frag-extension":
+  version: 0.0.0-use.local
+  resolution: "@orbit-ai/tauri-plugin-rag-api@link:../../src-tauri/plugins/tauri-plugin-rag::locator=%40orbit-ai%2Frag-extension%40workspace%3Aextensions%2Frag-extension"
+  languageName: node
+  linkType: soft
+
+"@orbit-ai/tauri-plugin-rag-api@link:../../src-tauri/plugins/tauri-plugin-rag::locator=%40orbit-ai%2Fvector-db-extension%40workspace%3Aextensions%2Fvector-db-extension":
+  version: 0.0.0-use.local
+  resolution: "@orbit-ai/tauri-plugin-rag-api@link:../../src-tauri/plugins/tauri-plugin-rag::locator=%40orbit-ai%2Fvector-db-extension%40workspace%3Aextensions%2Fvector-db-extension"
+  languageName: node
+  linkType: soft
+
+"@orbit-ai/tauri-plugin-vector-db-api@link:../../src-tauri/plugins/tauri-plugin-vector-db::locator=%40orbit-ai%2Frag-extension%40workspace%3Aextensions%2Frag-extension":
+  version: 0.0.0-use.local
+  resolution: "@orbit-ai/tauri-plugin-vector-db-api@link:../../src-tauri/plugins/tauri-plugin-vector-db::locator=%40orbit-ai%2Frag-extension%40workspace%3Aextensions%2Frag-extension"
+  languageName: node
+  linkType: soft
+
+"@orbit-ai/tauri-plugin-vector-db-api@link:../../src-tauri/plugins/tauri-plugin-vector-db::locator=%40orbit-ai%2Fvector-db-extension%40workspace%3Aextensions%2Fvector-db-extension":
+  version: 0.0.0-use.local
+  resolution: "@orbit-ai/tauri-plugin-vector-db-api@link:../../src-tauri/plugins/tauri-plugin-vector-db::locator=%40orbit-ai%2Fvector-db-extension%40workspace%3Aextensions%2Fvector-db-extension"
+  languageName: node
+  linkType: soft
+
+"@orbit-ai/tauri-plugin-websearch-api@link:../src-tauri/plugins/tauri-plugin-websearch::locator=%40orbit-ai%2Fweb-app%40workspace%3Aweb-app":
+  version: 0.0.0-use.local
+  resolution: "@orbit-ai/tauri-plugin-websearch-api@link:../src-tauri/plugins/tauri-plugin-websearch::locator=%40orbit-ai%2Fweb-app%40workspace%3Aweb-app"
+  languageName: node
+  linkType: soft
+
+"@orbit-ai/vector-db-extension@workspace:extensions/vector-db-extension":
+  version: 0.0.0-use.local
+  resolution: "@orbit-ai/vector-db-extension@workspace:extensions/vector-db-extension"
+  dependencies:
+    "@orbit-ai/core": "workspace:*"
+    "@orbit-ai/tauri-plugin-rag-api": "link:../../src-tauri/plugins/tauri-plugin-rag"
+    "@orbit-ai/tauri-plugin-vector-db-api": "link:../../src-tauri/plugins/tauri-plugin-vector-db"
+    cpx: "npm:1.5.0"
+    jsdom: "npm:^26.1.0"
+    rimraf: "npm:6.0.1"
+    rolldown: "npm:1.0.0-beta.1"
+    typescript: "npm:5.9.2"
+    vitest: "npm:3.2.7"
+  languageName: unknown
+  linkType: soft
+
+"@orbit-ai/web-app@workspace:web-app":
+  version: 0.0.0-use.local
+  resolution: "@orbit-ai/web-app@workspace:web-app"
+  dependencies:
+    "@ai-sdk/anthropic": "npm:^3.0.0"
+    "@ai-sdk/google": "npm:^3.0.0"
+    "@ai-sdk/mistral": "npm:^3.0.0"
+    "@ai-sdk/openai": "npm:^3.0.0"
+    "@ai-sdk/openai-compatible": "npm:^2.0.0"
+    "@ai-sdk/react": "npm:^3.0.0"
+    "@ai-sdk/xai": "npm:^3.0.0"
+    "@dnd-kit/core": "npm:6.3.1"
+    "@dnd-kit/modifiers": "npm:9.0.0"
+    "@dnd-kit/sortable": "npm:10.0.0"
+    "@eslint/js": "npm:8.57.0"
+    "@janhq/interfaces": "npm:0.0.2"
+    "@orbit-ai/core": "workspace:*"
+    "@orbit-ai/extension-api": "workspace:*"
+    "@orbit-ai/extension-runtime": "workspace:*"
+    "@orbit-ai/tauri-plugin-agent-tools-api": "link:../src-tauri/plugins/tauri-plugin-agent-tools"
+    "@orbit-ai/tauri-plugin-extensions-api": "link:../src-tauri/plugins/tauri-plugin-extensions"
+    "@orbit-ai/tauri-plugin-hardware-api": "link:../src-tauri/plugins/tauri-plugin-hardware"
+    "@orbit-ai/tauri-plugin-llamacpp-api": "portal:../src-tauri/plugins/tauri-plugin-llamacpp"
+    "@orbit-ai/tauri-plugin-websearch-api": "link:../src-tauri/plugins/tauri-plugin-websearch"
+    "@radix-ui/react-accordion": "npm:1.2.11"
+    "@radix-ui/react-avatar": "npm:1.1.10"
+    "@radix-ui/react-collapsible": "npm:^1.1.12"
+    "@radix-ui/react-dialog": "npm:^1.1.15"
+    "@radix-ui/react-dropdown-menu": "npm:^2.1.16"
+    "@radix-ui/react-hover-card": "npm:^1.1.15"
+    "@radix-ui/react-popover": "npm:1.1.14"
+    "@radix-ui/react-progress": "npm:1.1.4"
+    "@radix-ui/react-radio-group": "npm:^1.3.8"
+    "@radix-ui/react-separator": "npm:^1.1.8"
+    "@radix-ui/react-slider": "npm:^1.3.6"
+    "@radix-ui/react-slot": "npm:^1.2.4"
+    "@radix-ui/react-switch": "npm:1.2.2"
+    "@radix-ui/react-tooltip": "npm:^1.2.8"
+    "@streamdown/cjk": "npm:^1.0.1"
+    "@streamdown/code": "npm:^1.0.1"
+    "@streamdown/math": "npm:^1.0.1"
+    "@streamdown/mermaid": "npm:^1.0.1"
+    "@tabler/icons-react": "npm:3.34.0"
+    "@tailwindcss/vite": "npm:4.1.4"
+    "@tanstack/react-router": "npm:^1.121.34"
+    "@tanstack/react-router-devtools": "npm:1.121.34"
+    "@tanstack/react-virtual": "npm:3.13.12"
+    "@tanstack/router-plugin": "npm:1.121.34"
+    "@tauri-apps/api": "npm:2.8.0"
+    "@tauri-apps/plugin-deep-link": "npm:2.4.3"
+    "@tauri-apps/plugin-http": "npm:2.5.9"
+    "@tauri-apps/plugin-log": "npm:^2.6.0"
+    "@tauri-apps/plugin-notification": "npm:2.8.1"
+    "@tauri-apps/plugin-opener": "npm:2.5.2"
+    "@tauri-apps/plugin-os": "npm:2.2.1"
+    "@tauri-apps/plugin-store": "npm:^2.4.2"
+    "@tauri-apps/plugin-updater": "npm:2.8.1"
+    "@testing-library/dom": "npm:10.4.1"
+    "@testing-library/jest-dom": "npm:6.8.0"
+    "@testing-library/react": "npm:16.3.0"
+    "@testing-library/user-event": "npm:14.6.1"
+    "@types/culori": "npm:2.1.1"
+    "@types/hast": "npm:^3.0.4"
+    "@types/istanbul-lib-report": "npm:3.0.3"
+    "@types/istanbul-reports": "npm:3.0.4"
+    "@types/lodash.clonedeep": "npm:4.5.9"
+    "@types/lodash.debounce": "npm:4.0.9"
+    "@types/matter-js": "npm:^0"
+    "@types/mdast": "npm:^4.0.4"
+    "@types/node": "npm:22.14.1"
+    "@types/react": "npm:19.1.2"
+    "@types/react-dom": "npm:19.1.2"
+    "@types/unist": "npm:^3.0.3"
+    "@uiw/react-textarea-code-editor": "npm:3.1.1"
+    "@vitejs/plugin-react": "npm:4.4.1"
+    "@vitest/coverage-v8": "npm:3.2.7"
+    ai: "npm:^6.0.0"
+    class-variance-authority: "npm:^0.7.1"
+    clsx: "npm:2.1.1"
+    culori: "npm:4.0.1"
+    emoji-picker-react: "npm:4.12.2"
+    eslint: "npm:9.25.1"
+    eslint-plugin-react-hooks: "npm:5.2.0"
+    eslint-plugin-react-refresh: "npm:0.4.20"
+    framer-motion: "npm:12.23.12"
+    fuse.js: "npm:7.1.0"
+    fzf: "npm:0.5.2"
+    globals: "npm:16.0.0"
+    i18next: "npm:25.0.2"
+    istanbul-api: "npm:3.0.0"
+    istanbul-lib-coverage: "npm:2.0.5"
+    istanbul-lib-report: "npm:2.0.8"
+    istanbul-reports: "npm:3.1.7"
+    jsdom: "npm:26.1.0"
+    katex: "npm:0.16.22"
+    lodash.clonedeep: "npm:4.5.0"
+    lodash.debounce: "npm:4.0.8"
+    lucide-react: "npm:^0.563.0"
+    matter-js: "npm:^0.20.0"
+    motion: "npm:^12.35.0"
+    next-themes: "npm:0.4.6"
+    posthog-js: "npm:1.255.1"
+    radix-ui: "npm:^1.4.3"
+    react: "npm:19.0.0"
+    react-colorful: "npm:5.6.1"
+    react-dom: "npm:19.0.0"
+    react-i18next: "npm:15.5.1"
+    react-markdown: "npm:10.1.0"
+    react-resizable-panels: "npm:3.0.5"
+    react-textarea-autosize: "npm:8.5.9"
+    rehype-katex: "npm:7.0.1"
+    rehype-raw: "npm:7.0.0"
+    remark-breaks: "npm:4.0.0"
+    remark-emoji: "npm:5.0.1"
+    remark-gfm: "npm:4.0.1"
+    remark-math: "npm:6.0.0"
+    serve: "npm:14.2.5"
+    shiki: "npm:^3.19.0"
+    sonner: "npm:2.0.5"
+    streamdown: "npm:@janhq/streamdown@^2.1.1"
+    tailwind-merge: "npm:3.3.1"
+    tailwindcss: "npm:4.1.17"
+    tw-animate-css: "npm:1.2.8"
+    typescript: "npm:5.9.2"
+    typescript-eslint: "npm:8.31.0"
+    ulidx: "npm:2.4.1"
+    unified: "npm:11.0.5"
+    unist-util-visit: "npm:^5.0.0"
+    use-stick-to-bottom: "npm:^1.0.48"
+    vaul: "npm:^1.1.2"
+    vite: "npm:6.4.5"
+    vite-plugin-node-polyfills: "npm:0.23.0"
+    vitest: "npm:3.2.7"
+    zod: "npm:^4.1.13"
+    zustand: "npm:5.0.3"
+  languageName: unknown
+  linkType: soft
 
 "@pkgjs/parseargs@npm:^0.11.0":
   version: 0.11.0
@@ -5960,7 +5886,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vitest/ui@npm:3.2.7, @vitest/ui@npm:^3.2.7":
+"@vitest/ui@npm:^3.2.7":
   version: 3.2.7
   resolution: "@vitest/ui@npm:3.2.7"
   dependencies:
@@ -10624,24 +10550,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jan-app@workspace:.":
-  version: 0.0.0-use.local
-  resolution: "jan-app@workspace:."
-  dependencies:
-    "@tauri-apps/cli": "npm:^2.7.0"
-    "@vitest/coverage-v8": "npm:^3.2.7"
-    cpx: "npm:^1.5.0"
-    cross-env: "npm:^7.0.3"
-    husky: "npm:^9.1.5"
-    jsdom: "npm:^26.1.0"
-    rimraf: "npm:^3.0.2"
-    run-script-os: "npm:^1.1.6"
-    tar: "npm:^7.5.22"
-    unzipper: "npm:^0.12.3"
-    vitest: "npm:^3.2.7"
-  languageName: unknown
-  linkType: soft
-
 "jiti@npm:^2.4.2":
   version: 2.4.2
   resolution: "jiti@npm:2.4.2"
@@ -12617,6 +12525,24 @@ __metadata:
   languageName: node
   linkType: hard
 
+"orbit-ai@workspace:.":
+  version: 0.0.0-use.local
+  resolution: "orbit-ai@workspace:."
+  dependencies:
+    "@tauri-apps/cli": "npm:^2.7.0"
+    "@vitest/coverage-v8": "npm:^3.2.7"
+    cpx: "npm:^1.5.0"
+    cross-env: "npm:^7.0.3"
+    husky: "npm:^9.1.5"
+    jsdom: "npm:^26.1.0"
+    rimraf: "npm:^3.0.2"
+    run-script-os: "npm:^1.1.6"
+    tar: "npm:^7.5.22"
+    unzipper: "npm:^0.12.3"
+    vitest: "npm:^3.2.7"
+  languageName: unknown
+  linkType: soft
+
 "os-browserify@npm:^0.3.0":
   version: 0.3.0
   resolution: "os-browserify@npm:0.3.0"
@@ -13835,17 +13761,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rimraf@npm:3.0.2, rimraf@npm:^3.0.2":
-  version: 3.0.2
-  resolution: "rimraf@npm:3.0.2"
-  dependencies:
-    glob: "npm:^7.1.3"
-  bin:
-    rimraf: bin.js
-  checksum: 10c0/9cb7757acb489bd83757ba1a274ab545eafd75598a9d817e0c3f8b164238dd90eba50d6b848bd4dcc5f3040912e882dc7ba71653e35af660d77b25c381d402e8
-  languageName: node
-  linkType: hard
-
 "rimraf@npm:6.0.1, rimraf@npm:^6.0.1":
   version: 6.0.1
   resolution: "rimraf@npm:6.0.1"
@@ -13866,6 +13781,17 @@ __metadata:
   bin:
     rimraf: ./bin.js
   checksum: 10c0/4eef73d406c6940927479a3a9dee551e14a54faf54b31ef861250ac815172bade86cc6f7d64a4dc5e98b65e4b18a2e1c9ff3b68d296be0c748413f092bb0dd40
+  languageName: node
+  linkType: hard
+
+"rimraf@npm:^3.0.2":
+  version: 3.0.2
+  resolution: "rimraf@npm:3.0.2"
+  dependencies:
+    glob: "npm:^7.1.3"
+  bin:
+    rimraf: bin.js
+  checksum: 10c0/9cb7757acb489bd83757ba1a274ab545eafd75598a9d817e0c3f8b164238dd90eba50d6b848bd4dcc5f3040912e882dc7ba71653e35af660d77b25c381d402e8
   languageName: node
   linkType: hard
 
@@ -14654,11 +14580,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"streamdown@npm:@orbit-ai/streamdown@^1.1.6":
+"streamdown@npm:@janhq/streamdown@^1.1.6":
   version: 1.1.6
-  resolution: "@orbit-ai/streamdown@npm:1.1.6"
+  resolution: "@janhq/streamdown@npm:1.1.6"
   dependencies:
-    "@orbit-ai/remend": "npm:^1.0.1"
+    "@janhq/remend": "npm:^1.0.1"
     clsx: "npm:^2.1.1"
     hast: "npm:^1.0.0"
     hast-util-to-jsx-runtime: "npm:^2.3.6"
@@ -14686,11 +14612,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"streamdown@npm:@orbit-ai/streamdown@^2.1.1":
+"streamdown@npm:@janhq/streamdown@^2.1.1":
   version: 2.1.1
-  resolution: "@orbit-ai/streamdown@npm:2.1.1"
+  resolution: "@janhq/streamdown@npm:2.1.1"
   dependencies:
-    "@orbit-ai/remend": "npm:@orbit-ai/remend@^1.1.0"
+    "@janhq/remend": "npm:@janhq/remend@^1.1.0"
     clsx: "npm:^2.1.1"
     hast-util-to-jsx-runtime: "npm:^2.3.6"
     html-url-attributes: "npm:^3.0.1"
@@ -15309,16 +15235,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typescript@npm:5.8.3, typescript@npm:^5.8.3":
-  version: 5.8.3
-  resolution: "typescript@npm:5.8.3"
-  bin:
-    tsc: bin/tsc
-    tsserver: bin/tsserver
-  checksum: 10c0/5f8bb01196e542e64d44db3d16ee0e4063ce4f3e3966df6005f2588e86d91c03e1fb131c2581baf0fb65ee79669eea6e161cd448178986587e9f6844446dbb48
-  languageName: node
-  linkType: hard
-
 "typescript@npm:5.9.2":
   version: 5.9.2
   resolution: "typescript@npm:5.9.2"
@@ -15339,13 +15255,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typescript@patch:typescript@npm%3A5.8.3#optional!builtin<compat/typescript>, typescript@patch:typescript@npm%3A^5.8.3#optional!builtin<compat/typescript>":
+"typescript@npm:^5.8.3":
   version: 5.8.3
-  resolution: "typescript@patch:typescript@npm%3A5.8.3#optional!builtin<compat/typescript>::version=5.8.3&hash=5786d5"
+  resolution: "typescript@npm:5.8.3"
   bin:
     tsc: bin/tsc
     tsserver: bin/tsserver
-  checksum: 10c0/39117e346ff8ebd87ae1510b3a77d5d92dae5a89bde588c747d25da5c146603a99c8ee588c7ef80faaf123d89ed46f6dbd918d534d641083177d5fac38b8a1cb
+  checksum: 10c0/5f8bb01196e542e64d44db3d16ee0e4063ce4f3e3966df6005f2588e86d91c03e1fb131c2581baf0fb65ee79669eea6e161cd448178986587e9f6844446dbb48
   languageName: node
   linkType: hard
 
@@ -15366,6 +15282,16 @@ __metadata:
     tsc: bin/tsc
     tsserver: bin/tsserver
   checksum: 10c0/ad09fdf7a756814dce65bc60c1657b40d44451346858eea230e10f2e95a289d9183b6e32e5c11e95acc0ccc214b4f36289dcad4bf1886b0adb84d711d336a430
+  languageName: node
+  linkType: hard
+
+"typescript@patch:typescript@npm%3A^5.8.3#optional!builtin<compat/typescript>":
+  version: 5.8.3
+  resolution: "typescript@patch:typescript@npm%3A5.8.3#optional!builtin<compat/typescript>::version=5.8.3&hash=5786d5"
+  bin:
+    tsc: bin/tsc
+    tsserver: bin/tsserver
+  checksum: 10c0/39117e346ff8ebd87ae1510b3a77d5d92dae5a89bde588c747d25da5c146603a99c8ee588c7ef80faaf123d89ed46f6dbd918d534d641083177d5fac38b8a1cb
   languageName: node
   linkType: hard
 

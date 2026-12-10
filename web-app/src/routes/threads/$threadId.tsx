@@ -1,38 +1,4 @@
-import { notifyRun } from '@/lib/runNotifications'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { CSSProperties } from 'react'
-import {
-  createFileRoute,
-  redirect,
-  useParams,
-  useRouter,
-  useSearch,
-} from '@tanstack/react-router'
-
-import HeaderPage from '@/containers/HeaderPage'
-import { ConversationHeaderTitle } from '@/containers/ConversationHeaderTitle'
-import { ConversationColumn } from '@/components/ai-elements/conversation-column'
-import { useThreads } from '@/hooks/useThreads'
-import ChatInput from '@/containers/ChatInput'
-import { useShallow } from 'zustand/react/shallow'
-import { MessageItem } from '@/containers/MessageItem'
-
-import { useMessages } from '@/hooks/useMessages'
-import { useMessageErrors } from '@/stores/message-errors'
-import { buildLoadDiagnosticsReport } from '@/lib/loadDiagnosticsReport'
-import { getServiceHub, useServiceHub } from '@/hooks/useServiceHub'
-import { useCoworkSessions } from '@/hooks/useCoworkSessions'
-import GlobalError from '@/containers/GlobalError'
-import { shouldRedirectThreadToCowork } from '@/lib/threadRouteGuard'
-import {
-  ThreadClassificationUnavailableError,
-  resolveThreadForRoute,
-} from '@/lib/threadRouteClassification'
-import { useTools } from '@/hooks/useTools'
-import { useAppState } from '@/hooks/useAppState'
-import { SESSION_STORAGE_PREFIX, TEMPORARY_CHAT_ID } from '@/constants/chat'
-import { useChat } from '@/hooks/use-chat'
-import { useModelProvider } from '@/hooks/useModelProvider'
+import { createFileRoute } from '@tanstack/react-router'
 import { useInterfaceSettings } from '@/hooks/useInterfaceSettings'
 import {
   deriveToolOutputCap,
