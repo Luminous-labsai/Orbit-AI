@@ -142,7 +142,7 @@ export function DropdownButton({
 
           return {
             ...option,
-            href: `https://github.com/orbit-ai/jan/releases/download/${lastRelease.tag_name}/${fileName}`,
+            href: `https://github.com/Luminous-labsai/Orbit-AI/releases/download/${lastRelease.tag_name}/${fileName}`,
             size: asset ? formatFileSize(asset.size) : 'N/A',
           }
         })

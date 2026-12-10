@@ -99,26 +99,9 @@ modules:
       # TODO(v0.8.5): fill in sha256 once the tag and its dependency tarballs
       # (manual-release-dependency-tarballs.yml) are published.
       - type: archive
-        url: https://github.com/orbit-ai/jan/archive/refs/tags/v0.8.5.tar.gz
+        url: https://github.com/Luminous-labsai/Orbit-AI/archive/refs/tags/v0.8.5.tar.gz
         sha256: TODO
-      # Vendors src-tauri/Cargo.lock and the llamacpp plugin's own lockfile;
-      # its .cargo/config.toml covers every crate built under src-tauri
-      - type: archive
-        url: https://github.com/orbit-ai/jan/releases/download/v0.8.5/jan-cargo-vendor-v0.8.5.tar.gz
-        sha256: TODO
-        dest: src-tauri
-        strip-components: 0
-      - type: archive
-        url: https://github.com/orbit-ai/jan/releases/download/v0.8.5/jan-yarn-cache-v0.8.5.tar.gz
-        sha256: TODO
-        strip-components: 0
-      # llama.cpp at the pin in src-tauri/plugins/tauri-plugin-llamacpp/build.rs
-      # (PINNED_TAG / PINNED_COMMIT), where build.rs looks for it by default;
-      # this replaces the network clone in fetch-engine-source.sh
-      - type: archive
-        url: https://github.com/ggml-org/llama.cpp/archive/refs/tags/b12359.tar.gz
-        sha256: e2eadc0fd06f81abea3b8012584e67bea3b403d91bcd1b3072b656cbcb2fb4bb
-        dest: src-tauri/plugins/tauri-plugin-llamacpp/vendor/llama.cpp
+      # Vendors the application Cargo.lock and Yarn cache for offline builds.
       - type: file
         url: https://repo.yarnpkg.com/4.5.3/packages/yarnpkg-cli/bin/yarn.js
         sha256: dddc0b96ad2dca8d56a5302b56bf3cbf8210654474a6bf88877da61e866f3d46
@@ -161,15 +144,6 @@ modules:
       # Generate sized app icons (git-ignored; tauri macro needs them) + stage LICENSE
       - node .yarn/releases/yarn-4.5.3.cjs build:icon
       - node .yarn/releases/yarn-4.5.3.cjs copy:assets:tauri
-      # llama.cpp engine worker + ggml backend modules (+ CUDA runtime), the
-      # offline equivalent of `make build-engine`. It is built from the plugin
-      # crate alone (the app crate forwards no engine feature) and must be
-      # staged before `tauri build`: tauri.linux.conf.json lists the staged
-      # files as bundle resources and generate_context!() fails without them.
-      - bash src-tauri/build-utils/check-engine-toolchain.sh cuda13-vulkan "$JAN_ENGINE_FEATURES"
-      - cd src-tauri/plugins/tauri-plugin-llamacpp && cargo build --release --locked --features "$JAN_ENGINE_FEATURES" --bin jan-llama-worker
-      - bash src-tauri/build-utils/stage-engine.sh release
-      - src-tauri/resources/bin/jan-llama-worker --version
       # Main app binary (frontend built via beforeBuildCommand)
       - node .yarn/releases/yarn-4.5.3.cjs tauri build --no-bundle
       # Install app: binary, sidecars, resources (tauri resource_dir =
@@ -178,11 +152,6 @@ modules:
       - install -Dm755 src-tauri/resources/bin/bun /app/bin/bun
       - install -Dm755 src-tauri/resources/bin/uv /app/bin/uv
       - install -Dm644 src-tauri/resources/LICENSE /app/lib/Orbit/resources/LICENSE
-      # Worker, ggml modules and CUDA runtime must share one directory (ggml
-      # scans the worker's dir; everything resolves via $ORIGIN). cp -P keeps
-      # the soname symlink chains as links.
-      - install -Dm755 src-tauri/resources/bin/jan-llama-worker /app/lib/Orbit/resources/bin/jan-llama-worker
-      - cp -P src-tauri/resources/bin/lib*.so* /app/lib/Orbit/resources/bin/
       # Desktop entry, icons, appstream metadata
       - install -Dm644 src-tauri/icons/128x128.png /app/share/icons/hicolor/128x128/apps/ai.jan.Orbit.png
       - install -Dm644 src-tauri/icons/32x32.png /app/share/icons/hicolor/32x32/apps/ai.jan.Orbit.png

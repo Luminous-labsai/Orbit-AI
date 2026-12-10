@@ -195,8 +195,8 @@ override depends on the platform.
 ### Known macOS WebKit gap — follow-up
 
 HOME redirection does **not** isolate WKWebView localStorage. In native macOS
-arm64 validation on [#9457](https://github.com/orbit-ai/jan/pull/9457) and
-[#9464](https://github.com/orbit-ai/jan/pull/9464), thinhlpg observed writes under the
+arm64 validation on [#9457](https://github.com/Luminous-labsai/Orbit-AI/pull/9457) and
+[#9464](https://github.com/Luminous-labsai/Orbit-AI/pull/9464), thinhlpg observed writes under the
 real `~/Library/WebKit/<bundle id>/WebsiteData/Default/.../LocalStorage/`
 (`ai.luminouslabs.orbit`), shared with an installed Orbit. The redirected profile contained
 no `Library/WebKit`; `Library/Caches/ai.luminouslabs.orbit` did redirect. Therefore both
@@ -204,7 +204,7 @@ normal and migration launches may read or modify installed-Orbit browser state;
 a passing migration smoke does not prove browser-storage isolation or migration.
 Use a disposable macOS account/VM for separation, not merely `JAN_E2E_HOME`.
 
-**Follow-up ([jan-internal#496](https://github.com/orbit-ai/jan-internal/issues/496),
+**Follow-up ([jan-internal#496](https://github.com/Luminous-labsai/Orbit-AI-internal/issues/496),
 not fixed here):** isolate macOS e2e WebKit storage, evaluating a
 distinct e2e bundle identifier, and verify with real installed-Orbit storage that
 launches do not touch it. The possible connection to a missing setup wizard on

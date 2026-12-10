@@ -37,8 +37,8 @@ jan cli agent schema --out stream-schema.json
 
 | Artifact | What to read |
 | --- | --- |
-| [`protocol/rpc-schema.json`](https://github.com/orbit-ai/jan/blob/main/protocol/rpc-schema.json) | `protocol_version`, `envelope`, `requests`, `notifications` and `events` |
-| [`protocol/schema.json`](https://github.com/orbit-ai/jan/blob/main/protocol/schema.json) | Root `input` and `output` schemas, `$defs`, and `x-protocol-version` |
+| [`protocol/rpc-schema.json`](https://github.com/Luminous-labsai/Orbit-AI/blob/main/protocol/rpc-schema.json) | `protocol_version`, `envelope`, `requests`, `notifications` and `events` |
+| [`protocol/schema.json`](https://github.com/Luminous-labsai/Orbit-AI/blob/main/protocol/schema.json) | Root `input` and `output` schemas, `$defs`, and `x-protocol-version` |
 
 Both are generated from Rust types and checked for drift in CI. The repository links describe
 `main`; your installed binary can be older. RPC's schema covers requests and events, not every
@@ -164,7 +164,7 @@ or client, not the wire protocol.
 ## Direct stream-json examples
 
 Prefer the ADK unless you need to own the pipes yourself. The runnable examples in
-[`examples/adk`](https://github.com/orbit-ai/jan/tree/main/examples/adk) show that
+[`examples/adk`](https://github.com/Luminous-labsai/Orbit-AI/tree/main/examples/adk) show that
 lower-level alternative. CI runs all four against a real runtime and checks these excerpts
 against their source. They are not the RPC ADK examples above.
 

@@ -44,7 +44,7 @@ const Hero = () => {
       <div className="mt-10 text-center">
         <div>
           <Link
-            href="https://github.com/orbit-ai/jan/releases"
+            href="https://github.com/Luminous-labsai/Orbit-AI/releases"
             target="_blank"
             className="hidden lg:inline-block"
           >

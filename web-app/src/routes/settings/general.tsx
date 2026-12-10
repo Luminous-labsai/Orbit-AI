@@ -550,7 +550,7 @@ function General() {
                 description={t('settings:general.releaseNotesDesc')}
                 actions={
                   <a
-                    href="https://github.com/orbit-ai/jan/releases"
+                    href="https://github.com/Luminous-labsai/Orbit-AI/releases"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -570,7 +570,7 @@ function General() {
                 description={t('settings:general.githubDesc')}
                 actions={
                   <a
-                    href="https://github.com/orbit-ai/jan"
+                    href="https://github.com/Luminous-labsai/Orbit-AI"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -606,7 +606,7 @@ function General() {
                 description={t('settings:general.reportAnIssueDesc')}
                 actions={
                   <a
-                    href="https://github.com/orbit-ai/jan/issues/new"
+                    href="https://github.com/Luminous-labsai/Orbit-AI/issues/new"
                     target="_blank"
                   >
                     <div className="flex items-center gap-1">

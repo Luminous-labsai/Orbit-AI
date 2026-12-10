@@ -50,6 +50,6 @@ jobs:
             - macOS Universal: https://delta.jan.ai/nightly/Orbit-nightly_{{ VERSION }}_universal.dmg
             - Linux Deb: https://delta.jan.ai/nightly/Orbit-nightly_{{ VERSION }}_amd64.deb
             - Linux AppImage: https://delta.jan.ai/nightly/Orbit-nightly_{{ VERSION }}_amd64.AppImage
-            - Github action run: https://github.com/orbit-ai/jan/actions/runs/{{ GITHUB_RUN_ID }}
+            - Github action run: https://github.com/Luminous-labsai/Orbit-AI/actions/runs/{{ GITHUB_RUN_ID }}
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}

@@ -1410,7 +1410,7 @@ export class CustomChatTransport implements ChatTransport<UIMessage> {
           // model aborted mid-load is still in the "loading" state (not
           // "loaded") and would never resolve to a session -- silently
           // skipping the unload and leaking the still-loading llama-server.
-          // See https://github.com/orbit-ai/jan/issues/8432.
+          // See https://github.com/Luminous-labsai/Orbit-AI/issues/8432.
           unloadLlamaModel(modelId).catch(() => {
             // Best-effort: model may not have started loading yet, or may
             // already have finished/failed on its own.

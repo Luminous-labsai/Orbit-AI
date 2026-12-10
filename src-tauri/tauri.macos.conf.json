@@ -41,9 +41,7 @@
       "dmg"
     ],
     "resources": [
-      "resources/LICENSE",
-      "resources/bin/jan-llama-worker",
-      "resources/bin/libggml*"
+      "resources/LICENSE"
     ],
     "externalBin": [
       "resources/bin/bun",

@@ -21,7 +21,7 @@
   <a href="https://jan.ai/docs/desktop">Getting Started</a>
   - <a href="https://discord.gg/Exe46xPMbK">Community</a>
   - <a href="https://jan.ai/changelog">Changelog</a>
-  - <a href="https://github.com/orbit-ai/jan/issues">Bug reports</a>
+  - <a href="https://github.com/Luminous-labsai/Orbit-AI/issues">Bug reports</a>
 </p>
 
 Orbit is bringing the best of open-source AI in an easy-to-use product. Download and run LLMs with **full control** and **privacy**.
@@ -80,12 +80,12 @@ The easiest way to get started is by downloading one of the following versions f
   </tr>
   <tr>
     <td><b>Linux (Arm64)</b></td>
-    <td><a href='https://github.com/orbit-ai/jan/issues/4543#issuecomment-4142429792'>How-to</a></td>
+    <td><a href='https://github.com/Luminous-labsai/Orbit-AI/issues/4543#issuecomment-4142429792'>How-to</a></td>
   </tr>
 </table>
 
 
-Download from [jan.ai](https://jan.ai/) or [GitHub Releases](https://github.com/orbit-ai/jan/releases).
+Download from [jan.ai](https://jan.ai/) or [GitHub Releases](https://github.com/Luminous-labsai/Orbit-AI/releases).
 
 ## Features
 
@@ -111,7 +111,7 @@ For those who enjoy the scenic route:
 ### Run with Make
 
 ```bash
-git clone https://github.com/orbit-ai/jan
+git clone https://github.com/Luminous-labsai/Orbit-AI
 cd jan
 make dev
 ```
@@ -186,7 +186,7 @@ Contributions welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full spiel
 
 ## Contact
 
-- **Bugs**: [GitHub Issues](https://github.com/orbit-ai/jan/issues)
+- **Bugs**: [GitHub Issues](https://github.com/Luminous-labsai/Orbit-AI/issues)
 - **Business**: hello@jan.ai
 - **Jobs**: hr@jan.ai
 - **General Discussion**: [Discord](https://discord.gg/FTk2MvZwJH)

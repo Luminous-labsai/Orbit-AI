@@ -11,6 +11,10 @@ use std::fs;
 use std::path::PathBuf;
 use tauri::Runtime;
 
+const MAX_ARCHIVE_INPUT_BYTES: u64 = 2 * 1024 * 1024 * 1024;
+const MAX_ARCHIVE_ENTRIES: u64 = 100_000;
+const MAX_ARCHIVE_EXPANDED_BYTES: u64 = 4 * 1024 * 1024 * 1024;
+
 #[tauri::command]
 pub fn rm<R: Runtime>(app_handle: tauri::AppHandle<R>, args: Vec<String>) -> Result<(), String> {
     if args.is_empty() || args[0].is_empty() {
@@ -207,6 +211,11 @@ pub(crate) fn unpack_archive(
     path_buf: &std::path::Path,
     output_dir_buf: &std::path::Path,
 ) -> Result<(), String> {
+    let input_size = fs::metadata(path_buf).map_err(|e| e.to_string())?.len();
+    if input_size > MAX_ARCHIVE_INPUT_BYTES {
+        return Err("Archive is too large to unpack".to_string());
+    }
+
     // Ensure output directory exists
     fs::create_dir_all(output_dir_buf).map_err(|e| {
         format!(
@@ -232,11 +241,45 @@ pub(crate) fn unpack_archive(
     if name.ends_with(".tar.gz") {
         let tar = flate2::read::GzDecoder::new(file);
         let mut archive = tar::Archive::new(tar);
+        let mut entries = 0u64;
+        let mut expanded = 0u64;
+        for entry in archive.entries().map_err(|e| e.to_string())? {
+            let entry = entry.map_err(|e| e.to_string())?;
+            entries += 1;
+            if entries > MAX_ARCHIVE_ENTRIES {
+                return Err("Archive contains too many entries".to_string());
+            }
+            let size = entry.header().size().map_err(|e| e.to_string())?;
+            expanded = expanded
+                .checked_add(size)
+                .ok_or_else(|| "Archive expanded size overflow".to_string())?;
+            if expanded > MAX_ARCHIVE_EXPANDED_BYTES {
+                return Err("Archive expands beyond the allowed size".to_string());
+            }
+            let kind = entry.header().entry_type();
+            if kind.is_symlink() || kind.is_hard_link() {
+                return Err("Archives containing links are not supported".to_string());
+            }
+        }
+
+        let file = fs::File::open(path_buf).map_err(|e| e.to_string())?;
+        let tar = flate2::read::GzDecoder::new(file);
+        let mut archive = tar::Archive::new(tar);
         archive.unpack(output_dir_buf).map_err(|e| e.to_string())?;
     } else if name.ends_with(".zip") {
         let mut zip = zip::ZipArchive::new(file).map_err(|e| e.to_string())?;
+        if zip.len() as u64 > MAX_ARCHIVE_ENTRIES {
+            return Err("Archive contains too many entries".to_string());
+        }
+        let mut expanded = 0u64;
         for i in 0..zip.len() {
             let mut entry = zip.by_index(i).map_err(|e| e.to_string())?;
+            expanded = expanded
+                .checked_add(entry.size())
+                .ok_or_else(|| "Archive expanded size overflow".to_string())?;
+            if expanded > MAX_ARCHIVE_EXPANDED_BYTES {
+                return Err("Archive expands beyond the allowed size".to_string());
+            }
             let outpath = output_dir_buf.join(
                 entry
                     .enclosed_name()

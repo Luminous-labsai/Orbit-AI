@@ -6,7 +6,7 @@ import { isWindowsArm } from '@/utils/platform'
 
 // The releases page — used as the initial value and as the fallback when the
 // latest-release lookup fails, so the button always works.
-const RELEASES_PAGE = 'https://github.com/orbit-ai/jan/releases/latest'
+const RELEASES_PAGE = 'https://github.com/Luminous-labsai/Orbit-AI/releases/latest'
 
 // Mirrors DropdownDownload's per-OS asset mapping: Mac gets the universal dmg,
 // Windows the x64 or ARM64 installer, Linux goes to Flathub (same default as
@@ -18,7 +18,7 @@ const assetHref = (
 ): string => {
   const tagName = release.tag_name
   const version = tagName.startsWith('v') ? tagName.slice(1) : tagName
-  const base = `https://github.com/orbit-ai/jan/releases/download/${tagName}`
+  const base = `https://github.com/Luminous-labsai/Orbit-AI/releases/download/${tagName}`
 
   if (userAgent.includes('Windows')) {
     // Only point at the ARM64 installer when this release ships one; the x64

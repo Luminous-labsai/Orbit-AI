@@ -4,7 +4,7 @@ version = "0.8.8"
 description = "Headless CLI for Orbit: chat with remote AI models in an interactive agent console."
 authors = ["Orbit <service@jan.ai>"]
 license = "Apache-2.0"
-repository = "https://github.com/orbit-ai/jan"
+repository = "https://github.com/Luminous-labsai/Orbit-AI"
 edition = "2021"
 # Matches ../Cargo.toml: `agent-client-protocol` (behind `jan acp`) needs 1.88.
 rust-version = "1.88"

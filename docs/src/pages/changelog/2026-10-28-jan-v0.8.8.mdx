@@ -35,7 +35,7 @@ Thank you to everyone who reported these issues responsibly. Advisories with ful
 
 # What you might notice
 
-- **Trusted Hosts for browser-based clients.** A web app on another machine (for example Open WebUI's direct connection) or a browser extension calling Orbit's API needs its host added to **Settings > Local API Server > Trusted Hosts**. Entries can include a scheme, so `app://obsidian.md` works for Obsidian plugins (thanks to [@SnowingFox](https://github.com/SnowingFox), [#8608](https://github.com/orbit-ai/jan/issues/8608)). Pages without a normal origin (local files, sandboxed frames) can be allowed by listing `file://` or `null`.
+- **Trusted Hosts for browser-based clients.** A web app on another machine (for example Open WebUI's direct connection) or a browser extension calling Orbit's API needs its host added to **Settings > Local API Server > Trusted Hosts**. Entries can include a scheme, so `app://obsidian.md` works for Obsidian plugins (thanks to [@SnowingFox](https://github.com/SnowingFox), [#8608](https://github.com/Luminous-labsai/Orbit-AI/issues/8608)). Pages without a normal origin (local files, sandboxed frames) can be allowed by listing `file://` or `null`.
 - **The CORS switch now takes effect**, and it starts **on** after updating. In earlier versions it was shown but had no effect.
 - **Custom environment variables for Claude Code:** keys that change how programs are found (`PATH`, `PATHEXT`, `SystemRoot`, `ComSpec`, `LD_*`, `DYLD_*`, `JAN_*` and the GPU runtime paths Orbit uses) are refused with a message. Other variables, including `NODE_OPTIONS`, save as before.
 - **Moving the data folder** to a system folder, your home folder itself or a drive root (for example `D:\`) is refused; choose a folder such as `D:\Orbit`.
@@ -47,31 +47,31 @@ Thank you to everyone who reported these issues responsibly. Advisories with ful
 
 **llama.cpp engine 0.7.0.**
 
-The bundled engine moves from 0.5.0 to 0.7.0 (b11669). New per-model settings: an **MoE expert GPU cache** for mixture-of-experts models, **Probabilistic draft sampling** and **Draft batch size** for speculative decoding. They default to the engine's own defaults, so nothing changes unless you set them. Saved prompt caches from the previous engine are discarded once and rebuilt. ([#9399](https://github.com/orbit-ai/jan/pull/9399))
+The bundled engine moves from 0.5.0 to 0.7.0 (b11669). New per-model settings: an **MoE expert GPU cache** for mixture-of-experts models, **Probabilistic draft sampling** and **Draft batch size** for speculative decoding. They default to the engine's own defaults, so nothing changes unless you set them. Saved prompt caches from the previous engine are discarded once and rebuilt. ([#9399](https://github.com/Luminous-labsai/Orbit-AI/pull/9399))
 
 ---
 
 # Fixes
 
-**Local models failed to load on Windows when the user name had non-English characters** (for example Cyrillic). ([#9418](https://github.com/orbit-ai/jan/pull/9418))
+**Local models failed to load on Windows when the user name had non-English characters** (for example Cyrillic). ([#9418](https://github.com/Luminous-labsai/Orbit-AI/pull/9418))
 
-**With an HTTP proxy configured, documents with "Use embeddings" failed**, because Orbit's requests to its own engine went through the proxy. They now go direct; remote providers still use the proxy. ([#9353](https://github.com/orbit-ai/jan/pull/9353))
+**With an HTTP proxy configured, documents with "Use embeddings" failed**, because Orbit's requests to its own engine went through the proxy. They now go direct; remote providers still use the proxy. ([#9353](https://github.com/Luminous-labsai/Orbit-AI/pull/9353))
 
-**An attachment was sent again on every turn**, adding a copy per message and defeating the prompt cache. It's now included once per request. Thanks to [@yaodong-shen](https://github.com/yaodong-shen). ([#9358](https://github.com/orbit-ai/jan/pull/9358))
+**An attachment was sent again on every turn**, adding a copy per message and defeating the prompt cache. It's now included once per request. Thanks to [@yaodong-shen](https://github.com/yaodong-shen). ([#9358](https://github.com/Luminous-labsai/Orbit-AI/pull/9358))
 
-**With Shell turned off, a model that called the shell ended its reply.** It now gets "Shell is turned off" and the reply continues. ([#9319](https://github.com/orbit-ai/jan/issues/9319))
+**With Shell turned off, a model that called the shell ended its reply.** It now gets "Shell is turned off" and the reply continues. ([#9319](https://github.com/Luminous-labsai/Orbit-AI/issues/9319))
 
-**macOS: quitting Orbit left the MLX server running** with its model in memory. It's stopped on quit, and one left by an earlier Orbit is stopped at startup; an MLX server you started yourself is left alone. ([#9355](https://github.com/orbit-ai/jan/pull/9355))
+**macOS: quitting Orbit left the MLX server running** with its model in memory. It's stopped on quit, and one left by an earlier Orbit is stopped at startup; an MLX server you started yourself is left alone. ([#9355](https://github.com/Luminous-labsai/Orbit-AI/pull/9355))
 
 ---
 
 # Thanks
 
-Fixes in this release include work from [@greatjourney589](https://github.com/greatjourney589) ([#8068](https://github.com/orbit-ai/jan/pull/8068)), [@SnowingFox](https://github.com/SnowingFox) ([#8627](https://github.com/orbit-ai/jan/pull/8627)) and [@orenyomtov](https://github.com/orenyomtov).
+Fixes in this release include work from [@greatjourney589](https://github.com/greatjourney589) ([#8068](https://github.com/Luminous-labsai/Orbit-AI/pull/8068)), [@SnowingFox](https://github.com/SnowingFox) ([#8627](https://github.com/Luminous-labsai/Orbit-AI/pull/8627)) and [@orenyomtov](https://github.com/orenyomtov).
 
 ---
 
 # Known issues
 
-- **Auto compact** needs **Max Context Tokens** set for remote models; Orbit does not detect a remote model's context window yet ([#9317](https://github.com/orbit-ai/jan/issues/9317)).
+- **Auto compact** needs **Max Context Tokens** set for remote models; Orbit does not detect a remote model's context window yet ([#9317](https://github.com/Luminous-labsai/Orbit-AI/issues/9317)).
 - Local models do not run on Intel Macs, as in v0.8.5.

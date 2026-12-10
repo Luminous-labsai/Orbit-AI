@@ -49,7 +49,7 @@ const FOOTER_MENUS: FooterMenu[] = [
         href: 'https://discord.com/invite/FTk2MvZwJH',
         external: true,
       },
-      { name: 'GitHub', href: 'https://github.com/orbit-ai/jan', external: true },
+      { name: 'GitHub', href: 'https://github.com/Luminous-labsai/Orbit-AI', external: true },
       {
         name: 'LinkedIn',
         href: 'https://www.linkedin.com/company/opensuperintelligence',

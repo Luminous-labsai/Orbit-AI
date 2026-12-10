@@ -31,7 +31,7 @@ const config: DocsThemeConfig = {
       </div>
     </span>
   ),
-  docsRepositoryBase: 'https://github.com/orbit-ai/jan/tree/dev/docs',
+  docsRepositoryBase: 'https://github.com/Luminous-labsai/Orbit-AI/tree/dev/docs',
   feedback: {
     content: 'Question? Give us feedback →',
     labels: 'feedback',

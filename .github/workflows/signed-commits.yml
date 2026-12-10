@@ -33,7 +33,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             const MARKER = '<!-- signed-commits-check -->';
-            const DOCS = 'https://github.com/orbit-ai/jan/blob/main/CONTRIBUTING.md#signed-commits';
+            const DOCS = 'https://github.com/Luminous-labsai/Orbit-AI/blob/main/CONTRIBUTING.md#signed-commits';
             const { owner, repo } = context.repo;
             const pr = context.payload.pull_request;
 

@@ -23,7 +23,7 @@ dependencies = []
 
 [project.urls]
 Homepage = "https://jan.ai"
-Repository = "https://github.com/orbit-ai/jan"
+Repository = "https://github.com/Luminous-labsai/Orbit-AI"
 
 [tool.setuptools]
 packages = ["jan_adk"]

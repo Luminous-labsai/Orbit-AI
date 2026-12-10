@@ -26,7 +26,7 @@ We try to **keep routes consistent** to maintain SEO.
 
 ## How to Contribute
 
-Refer to the [Contributing Guide](https://github.com/orbit-ai/jan/blob/main/CONTRIBUTING.md) for more comprehensive information on how to contribute to the Orbit project.
+Refer to the [Contributing Guide](https://github.com/Luminous-labsai/Orbit-AI/blob/main/CONTRIBUTING.md) for more comprehensive information on how to contribute to the Orbit project.
 
 ### Pre-requisites and Installation
 

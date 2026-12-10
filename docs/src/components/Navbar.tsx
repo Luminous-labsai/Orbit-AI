@@ -200,7 +200,7 @@ const Navbar = ({ noScroll }: { noScroll?: boolean }) => {
                   <FaXTwitter className="size-5" />
                 </a>
                 <a
-                  href="https://github.com/orbit-ai/jan"
+                  href="https://github.com/Luminous-labsai/Orbit-AI"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="rounded-lg flex items-center justify-center"
@@ -353,7 +353,7 @@ const Navbar = ({ noScroll }: { noScroll?: boolean }) => {
                   <FaXTwitter className="size-5" />
                 </a>
                 <a
-                  href="https://github.com/orbit-ai/jan"
+                  href="https://github.com/Luminous-labsai/Orbit-AI"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-black rounded-lg flex items-center justify-center"

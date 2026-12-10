@@ -88,7 +88,7 @@ export default function CardDownload({ lastRelease }: Props) {
 
           return {
             ...system,
-            href: `https://github.com/orbit-ai/jan/releases/download/${lastRelease.tag_name}/${downloadUrl}`,
+            href: `https://github.com/Luminous-labsai/Orbit-AI/releases/download/${lastRelease.tag_name}/${downloadUrl}`,
             size: asset ? formatFileSize(asset.size) : undefined,
           }
         })

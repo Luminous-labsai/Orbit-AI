@@ -50,45 +50,7 @@ for (const dir of [
 touch(path('src-tauri/resources/LICENSE'))
 touch(path('web-app/dist/index.html'))
 
-// The executable suffix, and the ggml runtime that ships beside the engine
-// worker. `libggml*` is a glob in the bundle config, and a glob that matches
-// nothing is an error (GlobPathNotFound), not an empty set -- so one stub
-// library is required, not optional.
-let exe = ''
-let lib
-if (process.platform === 'darwin') {
-  lib = 'libggml-base.dylib'
-  // macOS also bundles the MLX server and the resource bundle beside it.
-  touch(path('src-tauri/resources/bin/mlx-server'))
-  mkdirSync(path('src-tauri/resources/bin/mlx-swift_Cmlx.bundle'), {
-    recursive: true,
-  })
-} else if (process.platform === 'win32') {
-  exe = '.exe'
-  lib = 'ggml-base.dll'
-} else {
-  lib = 'libggml-base.so'
-}
-
-// Tauri resolves an externalBin entry to `<name>-<triple><exe>`. The shell
-// version omitted the suffix, which nothing caught because it could not run on
-// the one platform where the suffix is not empty.
-for (const bin of ['uv', 'bun']) {
-  touch(path('src-tauri/resources/bin', `${bin}-${triple}${exe}`))
-}
-
-for (const bin of ['jan-llama-worker']) {
-  touch(path('src-tauri/resources/bin', `${bin}${exe}`))
-}
-
-// Any name mentioning ggml that carries the platform's library extension
-// counts, matching what the bundle config globs for.
-const libExt = lib.slice(lib.lastIndexOf('.'))
-const haveRuntime = readdirSync(path('src-tauri/resources/bin')).some((name) => {
-  const ggml = name.indexOf('ggml')
-  return ggml !== -1 && name.indexOf(libExt, ggml) !== -1
-})
-if (!haveRuntime) touch(path('src-tauri/resources/bin', lib))
+// Only shared sidecars are stubbed here; local inference engines are not bundled.
 
 // Icons are gitignored; generate_context!() requires them at compile time
 for (const icon of [

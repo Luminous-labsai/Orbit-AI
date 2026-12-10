@@ -21,7 +21,7 @@
   <a href="https://jan.ai/docs/desktop">快速开始</a>
   - <a href="https://discord.gg/Exe46xPMbK">社区</a>
   - <a href="https://jan.ai/changelog">更新日志</a>
-  - <a href="https://github.com/orbit-ai/jan/issues">问题反馈</a>
+  - <a href="https://github.com/Luminous-labsai/Orbit-AI/issues">问题反馈</a>
 </p>
 
 Orbit 致力于通过易于使用的产品，将开源 AI 的精华呈现给大众。下载并运行大语言模型 (LLMs)，享有**完全的控制权**和**隐私保护**。
@@ -80,12 +80,12 @@ Orbit 致力于通过易于使用的产品，将开源 AI 的精华呈现给大�
   </tr>
   <tr>
     <td><b>Linux (Arm64)</b></td>
-    <td><a href='https://github.com/orbit-ai/jan/issues/4543#issuecomment-3734911349'>操作指南</a></td>
+    <td><a href='https://github.com/Luminous-labsai/Orbit-AI/issues/4543#issuecomment-3734911349'>操作指南</a></td>
   </tr>
 </table>
 
 
-您可以从 [jan.ai](https://jan.ai/) 或 [GitHub Releases](https://github.com/orbit-ai/jan/releases) 下载。
+您可以从 [jan.ai](https://jan.ai/) 或 [GitHub Releases](https://github.com/Luminous-labsai/Orbit-AI/releases) 下载。
 
 ## 核心功能 (Features)
 
@@ -111,7 +111,7 @@ Orbit 致力于通过易于使用的产品，将开源 AI 的精华呈现给大�
 ### 使用 Make 运行
 
 ```bash
-git clone https://github.com/orbit-ai/jan
+git clone https://github.com/Luminous-labsai/Orbit-AI
 cd jan
 make dev
 ```
@@ -166,7 +166,7 @@ yarn dev
 
 ## 联系我们 (Contact)
 
-- **Bug 反馈**: [GitHub Issues](https://github.com/orbit-ai/jan/issues)
+- **Bug 反馈**: [GitHub Issues](https://github.com/Luminous-labsai/Orbit-AI/issues)
 - **商务合作**: hello@jan.ai
 - **人才招聘**: hr@jan.ai
 - **综合讨论**: [Discord](https://discord.gg/FTk2MvZwJH)

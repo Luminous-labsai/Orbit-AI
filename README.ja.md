@@ -21,7 +21,7 @@
   <a href="https://jan.ai/docs/desktop">はじめに</a>
   - <a href="https://discord.gg/Exe46xPMbK">コミュニティ</a>
   - <a href="https://jan.ai/changelog">変更履歴</a>
-  - <a href="https://github.com/orbit-ai/jan/issues">バグ報告</a>
+  - <a href="https://github.com/Luminous-labsai/Orbit-AI/issues">バグ報告</a>
 </p>
 
 Orbitはオープンソースの優れたAIを使いやすい製品として提供します。LLMをダウンロードして、**完全なコントロール**と**プライバシー**を保ちながら実行できます。
@@ -80,11 +80,11 @@ Orbitはオープンソースの優れたAIを使いやすい製品として提�
   </tr>
   <tr>
     <td><b>Linux (Arm64)</b></td>
-    <td><a href='https://github.com/orbit-ai/jan/issues/4543#issuecomment-4142429792'>手順</a></td>
+    <td><a href='https://github.com/Luminous-labsai/Orbit-AI/issues/4543#issuecomment-4142429792'>手順</a></td>
   </tr>
 </table>
 
-[jan.ai](https://jan.ai/) または [GitHubリリース](https://github.com/orbit-ai/jan/releases)からダウンロードできます。
+[jan.ai](https://jan.ai/) または [GitHubリリース](https://github.com/Luminous-labsai/Orbit-AI/releases)からダウンロードできます。
 
 ## 機能
 
@@ -110,7 +110,7 @@ Orbitはオープンソースの優れたAIを使いやすい製品として提�
 ### Makeで実行
 
 ```bash
-git clone https://github.com/orbit-ai/jan
+git clone https://github.com/Luminous-labsai/Orbit-AI
 cd jan
 make dev
 ```
@@ -162,7 +162,7 @@ yarn dev
 
 ## お問い合わせ
 
-- **バグ**: [GitHub Issues](https://github.com/orbit-ai/jan/issues)
+- **バグ**: [GitHub Issues](https://github.com/Luminous-labsai/Orbit-AI/issues)
 - **ビジネス**: hello@jan.ai
 - **採用**: hr@jan.ai
 - **一般的な議論**: [Discord](https://discord.gg/FTk2MvZwJH)

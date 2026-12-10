@@ -292,7 +292,7 @@ describe('useReleaseNotes', () => {
           draft: false,
           body: 'Release notes',
           published_at: '2024-01-01T00:00:00Z',
-          html_url: 'https://github.com/orbit-ai/jan/releases/tag/v1.5.0',
+          html_url: 'https://github.com/Luminous-labsai/Orbit-AI/releases/tag/v1.5.0',
           assets: [],
         },
       ]
