@@ -4,7 +4,6 @@ import type {
   DiagnosticsFamilyStatus,
 } from '@orbit-ai/tauri-plugin-llamacpp-api'
 
-import type { DiagnosticsDeviceRun } from '@/hooks/useLlamacppDiagnostics'
 
 /**
  * Turning ggml op names into something a person can act on.

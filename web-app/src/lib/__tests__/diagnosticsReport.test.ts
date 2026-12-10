@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import type { DiagnosticsEvent } from '@orbit-ai/tauri-plugin-llamacpp-api'
 
 import { formatDiagnosticsReport } from '@/lib/diagnosticsReport'
 import {

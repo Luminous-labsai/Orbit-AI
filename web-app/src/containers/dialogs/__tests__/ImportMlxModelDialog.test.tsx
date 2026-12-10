@@ -14,7 +14,6 @@ vi.mock('@/hooks/useServiceHub', () => {
   return { useServiceHub: () => hub, getServiceHub: () => hub }
 })
 
-import { ImportMlxModelDialog } from '../ImportMlxModelDialog'
 
 const provider = { models: [] } as unknown as ModelProvider
 

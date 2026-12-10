@@ -178,22 +178,6 @@ async fn confirm_exit<R: tauri::Runtime>(_app_handle: tauri::AppHandle<R>) {
     });
 }
 
-#[cfg(not(feature = "cli"))]
-/// Whether a llama.cpp engine worker is up, so the exit path knows whether it
-/// owes the user a graceful shutdown.
-///
-/// `try_lock` rather than a blocking lock: this runs on the event loop. A held
-/// lock means a start or stop is in flight, which counts as running -- the
-/// graceful path is the safe answer when the state cannot be read.
-fn is_llamacpp_engine_running<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> bool {
-    use tauri::Manager;
-    app.try_state::<std::sync::Arc<tauri_plugin_llamacpp::LlamacppState>>()
-        .map(|s| match s.engine.try_lock() {
-            Ok(guard) => guard.is_some(),
-            Err(_) => true,
-        })
-        .unwrap_or(false)
-}
 
 #[cfg(all(not(feature = "cli"), not(target_os = "macos")))]
 fn is_proxy_server_running<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> bool {
@@ -344,63 +328,6 @@ fn exit_without_saving<R: tauri::Runtime>(app_handle: tauri::AppHandle<R>) {
     app_handle.exit(EXIT_SAVE_CODE.load(Ordering::SeqCst));
 }
 
-#[cfg(not(feature = "cli"))]
-fn reemit_busy_if_any<R: tauri::Runtime>(app_handle: &tauri::AppHandle<R>) {
-    let busy = BUSY_MODELS.lock().map(|g| g.clone()).unwrap_or_default();
-    if !busy.is_empty() {
-        let _ = app_handle.emit("llamacpp-busy-on-exit", &busy);
-    }
-}
-
-#[cfg(not(feature = "cli"))]
-async fn handle_graceful_exit<R: tauri::Runtime>(
-    app_handle: tauri::AppHandle<R>,
-    source: &'static str,
-    exit_code: i32,
-) {
-    use std::sync::atomic::Ordering;
-    // Reap any still-running agent bash command trees before we tear down, so
-    // no shell (or child it spawned) outlives the app.
-    tauri_plugin_agent_tools::tools::proc::kill_all();
-    let mut emitted = false;
-    loop {
-        if SHUTTING_DOWN.load(Ordering::SeqCst) {
-            return;
-        }
-        match tauri_plugin_llamacpp::try_graceful_stop_engine(app_handle.clone(), 1).await {
-            Ok(None) => {
-                if let Ok(mut g) = BUSY_MODELS.lock() {
-                    g.clear();
-                }
-                SHUTTING_DOWN.store(true, Ordering::SeqCst);
-                app_handle.exit(exit_code);
-                return;
-            }
-            Ok(Some(busy)) => {
-                if let Ok(mut g) = BUSY_MODELS.lock() {
-                    *g = busy.clone();
-                }
-                if !emitted {
-                    log::warn!("{}: {} model(s) busy: {:?}", source, busy.len(), busy);
-                    if let Err(e) = app_handle.emit("llamacpp-busy-on-exit", &busy) {
-                        log::warn!("emit llamacpp-busy-on-exit failed: {}", e);
-                        SHUTTING_DOWN.store(true, Ordering::SeqCst);
-                        app_handle.exit(exit_code);
-                        return;
-                    }
-                    emitted = true;
-                }
-                tokio::time::sleep(std::time::Duration::from_secs(2)).await;
-            }
-            Err(e) => {
-                log::warn!("{}: try_graceful_stop_engine failed: {}", source, e);
-                SHUTTING_DOWN.store(true, Ordering::SeqCst);
-                app_handle.exit(exit_code);
-                return;
-            }
-        }
-    }
-}
 
 #[cfg(not(feature = "cli"))]
 #[cfg_attr(
@@ -450,8 +377,7 @@ pub fn run() {
         .plugin(tauri_plugin_http::init())
         .plugin(tauri_plugin_store::Builder::new().build())
         .plugin(tauri_plugin_shell::init())
-        .plugin(tauri_plugin_llamacpp::init())
-        .plugin(tauri_plugin_vector_db::init(
+            .plugin(tauri_plugin_vector_db::init(
             crate::core::app::paths::vector_db_dir(),
         ))
         .plugin(tauri_plugin_rag::init())
@@ -470,10 +396,6 @@ pub fn run() {
         app_builder = app_builder.plugin(tauri_plugin_wdio_webdriver::init());
     }
 
-    #[cfg(target_os = "macos")]
-    {
-        app_builder = app_builder.plugin(tauri_plugin_mlx::init());
-    }
 
     #[cfg(not(any(target_os = "android", target_os = "ios")))]
     {
@@ -563,20 +485,6 @@ pub fn run() {
                 let handle = app.handle().clone();
                 tauri::async_runtime::spawn_blocking(move || {
                     core::system::commands::sweep_reset_trash(&handle);
-                });
-            }
-
-            // Reap engines a previous Orbit left running: the llama-server router of
-            // a 0.8.4 that was updated in place, or an mlx-server whose app was
-            // killed. Neither can be stopped by the version that started it.
-            #[cfg(not(any(target_os = "ios", target_os = "android")))]
-            {
-                let data_folder = get_jan_data_folder_path(app.handle().clone());
-                tauri::async_runtime::spawn_blocking(move || {
-                    let killed = core::system::orphans::sweep_orphaned_engines(&data_folder);
-                    if killed > 0 {
-                        log::warn!("Reaped {killed} engine process(es) left by a previous Orbit");
-                    }
                 });
             }
 

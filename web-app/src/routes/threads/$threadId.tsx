@@ -33,7 +33,6 @@ import { useAppState } from '@/hooks/useAppState'
 import { SESSION_STORAGE_PREFIX, TEMPORARY_CHAT_ID } from '@/constants/chat'
 import { useChat } from '@/hooks/use-chat'
 import { useModelProvider } from '@/hooks/useModelProvider'
-import { engineSlotsIdle } from '@orbit-ai/tauri-plugin-llamacpp-api'
 import { useInterfaceSettings } from '@/hooks/useInterfaceSettings'
 import {
   deriveToolOutputCap,

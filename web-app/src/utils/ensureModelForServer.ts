@@ -48,7 +48,7 @@ export async function ensureModelForServer(
 
   if (loadedModels && loadedModels.length > 0) {
     const modelId = loadedModels[0]
-    const providerName = findProviderForModel(modelId)?.provider ?? 'llamacpp'
+    const providerName = findProviderForModel(modelId)?.provider ?? '__removed_local_engine__'
     return { status: 'already_loaded', modelId, providerName }
   }
 

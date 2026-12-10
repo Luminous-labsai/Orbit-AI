@@ -46,7 +46,6 @@ import {
 } from '@/lib/agentTools'
 import { routeRefusedToolCalls } from '@/lib/disabledToolCalls'
 import { useAppState, type ModelLoadProgress } from '@/hooks/useAppState'
-import { unloadLlamaModel, getLoadedModels } from '@orbit-ai/tauri-plugin-llamacpp-api'
 import { engineFailure } from '@/lib/engineError'
 import { getExtensionHost } from '@/lib/extensions/host'
 import { extensionAuthorMetadata } from '@/lib/extensions/authorship'

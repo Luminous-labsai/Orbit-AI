@@ -81,10 +81,10 @@ export function createLanguageModel(
 
   // For llamacpp provider, create a placeholder configuration
   // The actual URL and authentication will be updated later when the model is loaded
-  if (provider.provider === 'llamacpp' && providerObject) {
+  if (provider.provider === '__removed_local_engine__' && providerObject) {
     // Create provider with placeholder connection info
     const openAICompatible = createOpenAICompatible({
-      name: 'llamacpp',
+      name: '__removed_local_engine__',
       baseURL: 'http://localhost:1337/v1', // Placeholder - will be updated when model loads
       headers: {
         Authorization: 'Bearer placeholder', // Placeholder - will be updated when model loads

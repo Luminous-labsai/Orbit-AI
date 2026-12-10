@@ -30,7 +30,7 @@ export const getModelToStart = (params: {
       return { model: lastUsedModel.model, provider }
     } else {
       // Last used model not found under provider, fallback to first llamacpp model
-      const llamacppProvider = getProviderByName('llamacpp')
+      const llamacppProvider = getProviderByName('__removed_local_engine__')
       if (
         llamacppProvider &&
         llamacppProvider.models &&
@@ -53,7 +53,7 @@ export const getModelToStart = (params: {
   }
 
   // Use first model from llamacpp provider
-  const llamacppProvider = getProviderByName('llamacpp')
+  const llamacppProvider = getProviderByName('__removed_local_engine__')
   if (
     llamacppProvider &&
     llamacppProvider.models &&

@@ -197,7 +197,7 @@ export function buildsOwnToolImageRequest(
   )
 }
 
-const LOCAL_PROVIDER_IDS = new Set<string>(['llamacpp', 'mlx'])
+const LOCAL_PROVIDER_IDS = new Set<string>(['__removed_local_engine__', '__removed_mlx_engine__'])
 
 /**
  * Predefined remote providers ship locked base_urls and expose only a fixed

@@ -12,7 +12,6 @@ vi.mock('@/hooks/useServiceHub', () => ({
   useServiceHub: () => ({ models: () => ({ getEngineVersion }) }),
 }))
 
-import { LlamacppEngineInfo } from '../LlamacppEngineInfo'
 
 const PIN = {
   version: '0.5.0',

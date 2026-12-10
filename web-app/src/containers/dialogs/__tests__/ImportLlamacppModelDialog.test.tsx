@@ -38,7 +38,6 @@ vi.mock('@tauri-apps/api/core', () => ({
   invoke: hoisted.invoke,
 }))
 
-import { ImportLlamacppModelDialog } from '../ImportLlamacppModelDialog'
 
 const provider = { models: [] } as unknown as any
 

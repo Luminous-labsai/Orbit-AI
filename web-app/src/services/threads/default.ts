@@ -8,7 +8,7 @@ import type { ThreadsService } from './types'
 import { TEMPORARY_CHAT_ID } from '@/constants/chat'
 
 function toModelPayload(model?: Thread['model']) {
-  return { id: model?.id ?? '*', engine: model?.provider ?? 'llamacpp' }
+  return { id: model?.id ?? '*', engine: model?.provider ?? '__removed_local_engine__' }
 }
 
 function fromModelResponse(
@@ -16,7 +16,7 @@ function fromModelResponse(
   fallback?: Thread['model']
 ): Thread['model'] | undefined {
   if (assistantModel) {
-    return { id: assistantModel.id, provider: assistantModel.engine ?? 'llamacpp' }
+    return { id: assistantModel.id, provider: assistantModel.engine ?? '__removed_local_engine__' }
   }
   return fallback
 }

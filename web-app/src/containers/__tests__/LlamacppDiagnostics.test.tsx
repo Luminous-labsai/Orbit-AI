@@ -38,7 +38,6 @@ vi.mock('@orbit-ai/tauri-plugin-llamacpp-api', () => ({
   unloadLlamaModel: vi.fn(),
 }))
 
-import { LlamacppDiagnostics } from '../LlamacppDiagnostics'
 
 /**
  * Pushes events and lets the hook's batching interval land inside `act`. The

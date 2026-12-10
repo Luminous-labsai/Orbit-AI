@@ -56,9 +56,7 @@ import { createAnthropic } from '@ai-sdk/anthropic'
 import { createXai } from '@ai-sdk/xai'
 import { createMistral } from '@ai-sdk/mistral'
 import { createGoogleGenerativeAI } from '@ai-sdk/google'
-import { findSessionByModel } from '@orbit-ai/tauri-plugin-llamacpp-api'
 import { fetch as httpFetch } from '@tauri-apps/plugin-http'
-import { loopbackFetch } from './loopback-fetch'
 import { hasAudioSentinel, splitAudioSentinels } from './audio-sentinel'
 import { hasVideoSentinel, splitVideoSentinels } from './video-sentinel'
 import {
@@ -68,134 +66,18 @@ import {
 import { filterDefaultSseEvents } from './sseEventTypeFilter'
 import { isPlatformTauri } from '@/lib/platform/utils'
 import { providerRemoteApiKeyChain } from '@/lib/provider-api-keys'
-import {
-  LLAMACPP_ONLY_PARAM_KEYS,
-  paramsSettings,
-} from '@/lib/predefinedParams'
+import { paramsSettings } from '@/lib/predefinedParams'
 import {
   resolveProviderCaps,
   isModelLevelRejected,
   getMutualExclusionDrops,
   getProviderApiType,
 } from '@/lib/providerCaps'
-import { engineFailure } from '@/lib/engineError'
 import { extensionProviderFetch } from '@/lib/extensions/providers'
-import { getMlxExtension } from '@/lib/llamacppRouterProps'
 import { i18n } from '@/i18n/react-i18next-compat'
 import { useAppState } from '@/hooks/useAppState'
 import { useGeneralSetting } from '@/hooks/useGeneralSetting'
 import { ensureAnthropicHeaders } from '@/lib/remoteModelCatalog'
-
-/**
- * Llama.cpp timings structure from the response
- */
-interface LlamaCppTimings {
-  prompt_n?: number
-  predicted_n?: number
-  predicted_per_second?: number
-  prompt_per_second?: number
-  cache_n?: number
-}
-
-// prompt_n only counts tokens freshly processed this turn; tokens served from
-// the KV cache (the rest of the conversation) are reported separately in
-// cache_n, so total prompt/context usage is the sum of both.
-const totalPromptTokens = (timings: LlamaCppTimings): number =>
-  (timings.prompt_n ?? 0) + (timings.cache_n ?? 0)
-
-interface LlamaCppPromptProgress {
-  total?: number
-  cache?: number
-  processed?: number
-  time_ms?: number
-}
-
-interface LlamaCppChunk {
-  timings?: LlamaCppTimings
-  prompt_progress?: LlamaCppPromptProgress
-}
-
-/**
- * Custom metadata extractor for MLX that extracts timing information
- * and converts it to token usage format. MLX uses the same timing structure
- * as llama.cpp.
- */
-const providerMetadataExtractor: MetadataExtractor = {
-  extractMetadata: async ({ parsedBody }: { parsedBody: unknown }) => {
-    const body = parsedBody as LlamaCppChunk
-    if (body?.timings) {
-      return {
-        providerMetadata: {
-          promptTokens: totalPromptTokens(body.timings),
-          completionTokens: body.timings.predicted_n ?? null,
-          tokensPerSecond: body.timings.predicted_per_second ?? null,
-          promptPerSecond: body.timings.prompt_per_second ?? null,
-        },
-      }
-    }
-    return undefined
-  },
-  createStreamExtractor: () => {
-    let lastTimings: LlamaCppTimings | undefined
-
-    return {
-      processChunk: (parsedChunk: unknown) => {
-        const chunk = parsedChunk as LlamaCppChunk
-        const state = useAppState.getState()
-        const streamThreadId = state.currentStreamThreadId
-        if (state.loadingModel) {
-          state.updateLoadingModel(false)
-        }
-        if (streamThreadId) {
-          state.updateThreadLoadingModel(streamThreadId, false)
-        }
-        if (chunk?.timings) {
-          lastTimings = chunk.timings
-          const liveStats = {
-            promptTokens: totalPromptTokens(lastTimings),
-            completionTokens: lastTimings.predicted_n ?? 0,
-            tokensPerSecond: lastTimings.predicted_per_second ?? null,
-            promptPerSecond: lastTimings.prompt_per_second ?? null,
-          }
-          state.updateLiveTokenStats(liveStats)
-          if (streamThreadId) {
-            state.updateThreadLiveTokenStats(streamThreadId, liveStats)
-          }
-        }
-        const pp = chunk?.prompt_progress
-        if (
-          pp &&
-          typeof pp.total === 'number' &&
-          typeof pp.processed === 'number'
-        ) {
-          const progress = {
-            total: pp.total,
-            processed: pp.processed,
-            cache: pp.cache ?? 0,
-            time_ms: pp.time_ms ?? 0,
-          }
-          state.updatePromptProgress(progress)
-          if (streamThreadId) {
-            state.updateThreadPromptProgress(streamThreadId, progress)
-          }
-        }
-      },
-      buildMetadata: () => {
-        if (lastTimings) {
-          return {
-            providerMetadata: {
-              promptTokens: totalPromptTokens(lastTimings),
-              completionTokens: lastTimings.predicted_n ?? null,
-              tokensPerSecond: lastTimings.predicted_per_second ?? null,
-              promptPerSecond: lastTimings.prompt_per_second ?? null,
-            },
-          }
-        }
-        return undefined
-      },
-    }
-  },
-}
 
 /**
  * Keys from inference parameters that are client-side only and must not
@@ -965,12 +847,6 @@ export class ModelFactory {
     }
 
     switch (providerName) {
-      case 'llamacpp':
-        return this.createLlamaCppModel(modelId, provider, parameters)
-
-      case 'mlx':
-        return this.createMlxModel(modelId, provider, parameters)
-
       case 'anthropic':
         return this.createAnthropicModel(modelId, provider, parameters)
 
@@ -999,183 +875,6 @@ export class ModelFactory {
       default:
         return this.createOpenAICompatibleModel(modelId, provider, parameters)
     }
-  }
-
-  /**
-   * Create a llamacpp model by starting the model and finding the running session
-   */
-  private static async createLlamaCppModel(
-    modelId: string,
-    provider?: ProviderObject,
-    parameters: Record<string, unknown> = {}
-  ): Promise<LanguageModel> {
-    // Start the model first if provider is available
-    if (provider) {
-      try {
-        const { useServiceStore } = await import('@/hooks/useServiceHub')
-        const serviceHub = useServiceStore.getState().serviceHub
-
-        if (serviceHub) {
-          await serviceHub.models().startModel(provider, modelId)
-        }
-      } catch (error) {
-        console.error('Failed to start llamacpp model:', error)
-        // A serialized engine error is a plain object, so the previous
-        // `instanceof Error` path stringified it into raw JSON for the user.
-        // It rides along as `cause` so an outer layer describes the failure
-        // once from its code instead of nesting this sentence inside its own.
-        throw engineFailure('model-errors:startModelFailed', error)
-      }
-    }
-
-    // Get session info which includes port and api_key
-    const sessionInfo = await findSessionByModel(modelId)
-
-    if (!sessionInfo) {
-      throw new Error(
-        i18n.t('model-errors:noRunningSession', { model: modelId })
-      )
-    }
-
-    const onLlamacppServerError = provider
-      ? () => {
-          void (async () => {
-            try {
-              const { useServiceStore } = await import('@/hooks/useServiceHub')
-              const hub = useServiceStore.getState().serviceHub
-              await hub?.models().reloadModel(provider, modelId)
-            } catch (e) {
-              console.warn('[llamacpp] reload after crash failed:', e)
-            }
-          })()
-        }
-      : undefined
-    // The global toggle can strip reasoning_content from resent assistant turns,
-    // but never for a preserve_thinking model: its template re-emits prior
-    // <think> from that field, so stripping it would diverge the KV-cache prefix.
-    let customFetch = createCustomFetch(
-      loopbackFetch,
-      parameters,
-      true,
-      onLlamacppServerError,
-      true
-    )
-    if (
-      shouldStripReasoningFromContext() &&
-      !modelPreservesReasoning(provider, modelId)
-    ) {
-      customFetch = withAssistantReasoningStripped(customFetch)
-    }
-
-    return new OpenAICompatibleChatLanguageModel(modelId, {
-      provider: 'llamacpp',
-      headers: () => ({
-        Authorization: `Bearer ${sessionInfo.api_key}`,
-        Origin: 'tauri://localhost',
-      }),
-      url: ({ path }) => {
-        const url = new URL(`http://localhost:${sessionInfo.port}/v1${path}`)
-        return url.toString()
-      },
-      includeUsage: true,
-      fetch: customFetch,
-      metadataExtractor: providerMetadataExtractor,
-    })
-  }
-
-  /**
-   * Create an MLX model by starting the model and finding the running session.
-   * MLX uses the same OpenAI-compatible API pattern as llamacpp.
-   */
-  private static async createMlxModel(
-    modelId: string,
-    provider?: ProviderObject,
-    parameters: Record<string, unknown> = {}
-  ): Promise<LanguageModel> {
-    parameters = filterParameters(parameters, false)
-    // Start the model first if provider is available
-    if (provider) {
-      try {
-        const { useServiceStore } = await import('@/hooks/useServiceHub')
-        const serviceHub = useServiceStore.getState().serviceHub
-
-        if (serviceHub) {
-          await serviceHub.models().startModel(provider, modelId)
-        }
-      } catch (error) {
-        console.error('Failed to start MLX model:', error)
-        throw engineFailure('model-errors:startModelFailed', error)
-      }
-    }
-
-    // Get session info which includes port and api_key. No mlx service means
-    // the engine is not running here (it only activates on macOS).
-    const sessionInfo =
-      (await getMlxExtension()?.findSession(modelId)) ?? null
-
-    if (!sessionInfo) {
-      throw new Error(`No running MLX session found for model: ${modelId}`)
-    }
-
-    const baseUrl = `http://localhost:${sessionInfo.port}`
-    const authHeaders = {
-      Authorization: `Bearer ${sessionInfo.api_key}`,
-      Origin: 'tauri://localhost',
-    }
-
-    // Share the common fetch (param normalisation + error-body cleaning that
-    // rebuilds upstream errors from buffered text rather than re-decoding the
-    // raw stream) with every other provider, then layer MLX's /cancel-on-abort
-    // on top.
-    let baseCustomFetch = createCustomFetch(
-      loopbackFetch,
-      parameters,
-      false,
-      undefined,
-      true
-    )
-    if (shouldStripReasoningFromContext()) {
-      baseCustomFetch = withAssistantReasoningStripped(baseCustomFetch)
-    }
-    const customFetch: typeof globalThis.fetch = async (
-      input: RequestInfo | URL,
-      init?: RequestInit
-    ): Promise<Response> => {
-      // When the request is aborted, also call the server's /cancel endpoint
-      // to stop MLX inference immediately.
-      if (init?.signal) {
-        init.signal.addEventListener('abort', () => {
-          loopbackFetch(`${baseUrl}/v1/cancel`, {
-            method: 'POST',
-            headers: { ...authHeaders, 'Content-Type': 'application/json' },
-            body: JSON.stringify({}),
-          }).catch(() => {
-            // Ignore cancel request errors
-          })
-        })
-      }
-
-      return baseCustomFetch(input, init)
-    }
-
-    const model = new OpenAICompatibleChatLanguageModel(modelId, {
-      provider: 'mlx',
-      headers: () => authHeaders,
-      url: ({ path }) => {
-        const url = new URL(`${baseUrl}/v1${path}`)
-        return url.toString()
-      },
-      fetch: customFetch,
-      metadataExtractor: providerMetadataExtractor,
-    })
-
-    return wrapLanguageModel({
-      model: model,
-      middleware: extractReasoningMiddleware({
-        tagName: getReasoningTagName(modelId),
-        separator: '\n',
-      }),
-    })
   }
 
   /**
