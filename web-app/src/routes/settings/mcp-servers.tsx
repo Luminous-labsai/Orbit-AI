@@ -146,6 +146,7 @@ function MCPServersDesktop() {
     | undefined
   >(undefined)
   const [connectedServers, setConnectedServers] = useState<string[]>([])
+  const [toolNamesByServer, setToolNamesByServer] = useState<Record<string, string[]>>({})
   const [loadingServers, setLoadingServers] = useState<{
     [key: string]: boolean
   }>({})
@@ -167,6 +168,30 @@ function MCPServersDesktop() {
         console.error('Failed to refresh connected MCP servers:', error)
       )
   }, [serviceHub])
+
+  useEffect(() => {
+    const names = Object.keys(mcpServers)
+    if (names.length === 0) return
+    void serviceHub.mcp().getToolsForServers(names).then((tools) => {
+      const grouped: Record<string, string[]> = {}
+      for (const tool of tools) {
+        const server = (tool as { server?: string }).server
+        if (server && tool.name) (grouped[server] ??= []).push(tool.name)
+      }
+      setToolNamesByServer(grouped)
+    }).catch((error) => console.warn('Failed to load MCP tool list:', error))
+  }, [mcpServers, serviceHub])
+
+  const toggleTool = async (serverKey: string, toolName: string, enabled: boolean) => {
+    const config = getServerConfig(serverKey)
+    if (!config) return
+    const nextConfig = { ...config, enabledTools: { ...(config.enabledTools ?? {}), [toolName]: enabled } }
+    editServer(serverKey, nextConfig)
+    try { await syncServers() } catch (error) {
+      editServer(serverKey, config)
+      toast.error(normalizeAppError(error))
+    }
+  }
   const setErrorMessage = useAppState((state) => state.setErrorMessage)
 
   const [savingSettings, setSavingSettings] = useState(false)
@@ -885,6 +910,22 @@ function MCPServersDesktop() {
                                 onClearAuth={() => void handleClearAuth(key)}
                               />
                             </>
+                          )}
+                          {(toolNamesByServer[key] ?? []).length > 0 && (
+                            <div className="mt-3 border-t pt-2">
+                              <div className="mb-1 text-xs font-medium text-foreground">Tools</div>
+                              <div className="grid gap-1 sm:grid-cols-2">
+                                {toolNamesByServer[key].map((toolName) => (
+                                  <label key={toolName} className="flex items-center gap-2 text-xs">
+                                    <Switch
+                                      checked={config.enabledTools?.[toolName] !== false}
+                                      onCheckedChange={(checked) => void toggleTool(key, toolName, checked)}
+                                    />
+                                    <span className="truncate" title={toolName}>{toolName}</span>
+                                  </label>
+                                ))}
+                              </div>
+                            </div>
                           )}
                         </div>
                       }
