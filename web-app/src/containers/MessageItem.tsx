@@ -375,6 +375,9 @@ export const MessageItem = memo(
         return null
       }
 
+      const thinkMatch = message.role === 'assistant' ? displayText.match(/^\s*<think>([\s\S]*?)<\/think>\s*/i) : null
+      const visibleAssistantText = thinkMatch ? displayText.slice(thinkMatch[0].length).trimStart() : displayText
+
       return (
         <div key={`${message.id}-${partIndex}`} className="w-full">
           {message.role === 'user' ? (
@@ -430,15 +433,21 @@ export const MessageItem = memo(
             </div>
           ) : (
             <>
+              {thinkMatch && (
+                <details className="mb-3 rounded-md border border-border/60 bg-muted/30 px-3 py-2 text-sm text-muted-foreground">
+                  <summary className="cursor-pointer select-none font-medium">Reasoning</summary>
+                  <div className="mt-2 whitespace-pre-wrap leading-relaxed">{thinkMatch[1].trim()}</div>
+                </details>
+              )}
               <RenderMarkdown
                 content={
                   grounding && !isStreaming
                     ? injectCitationMarkers(
-                        part.text,
+                        visibleAssistantText,
                         grounding.sentenceCitations,
                         `cite-${message.id}`
                       )
-                    : part.text
+                    : visibleAssistantText
                 }
                 isStreaming={isStreaming && isLastPart}
                 messageId={message.id}

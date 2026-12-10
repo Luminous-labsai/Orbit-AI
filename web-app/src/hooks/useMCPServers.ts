@@ -17,6 +17,8 @@ export type MCPServerConfig = {
   capabilities?: string[]
   // Short description of what the server provides, used by the intent classifier
   description?: string
+  /** Per-tool enablement. Missing entries remain enabled for backwards compatibility. */
+  enabledTools?: Record<string, boolean>
 }
 
 // Define the structure of all MCP servers

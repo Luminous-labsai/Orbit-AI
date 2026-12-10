@@ -8,7 +8,7 @@ import {
 } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { IconMoodSmile } from '@tabler/icons-react'
+import { IconMoodSmile, IconMaximize } from '@tabler/icons-react'
 import EmojiPicker, { EmojiClickData, Theme } from 'emoji-picker-react'
 
 import { Textarea } from '@/components/ui/textarea'
@@ -61,6 +61,7 @@ export default function AddEditAssistant({
   const [saving, setSaving] = useState(false)
   const savingRef = useRef(false)
   const [saveError, setSaveError] = useState<string | null>(null)
+  const [instructionsExpanded, setInstructionsExpanded] = useState(false)
 
   // Handle click outside emoji picker or trigger
   useEffect(() => {
@@ -271,24 +272,22 @@ export default function AddEditAssistant({
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm mb-2 inline-block">
-              {t('assistants:instructions')}
-            </label>
-            <Textarea
-              value={instructions}
-              onChange={(e) => setInstructions(e.target.value)}
-              placeholder={t('assistants:enterInstructions')}
-              className="resize-none"
-              rows={4}
-              spellCheck={spellCheckChatInput}
-              data-gramm={spellCheckChatInput}
-              data-gramm_editor={spellCheckChatInput}
-              data-gramm_grammarly={spellCheckChatInput}
-            />
-            <div className="text-xs text-muted-foreground">
-              {t('assistants:instructionsDateHint')}
+            <div className="flex items-center justify-between">
+              <label className="text-sm mb-2 inline-block">{t('assistants:instructions')}</label>
+              <Button type="button" variant="ghost" size="icon-xs" title="Expand instructions editor" onClick={() => setInstructionsExpanded(true)}>
+                <IconMaximize size={15} />
+              </Button>
             </div>
+            <Textarea value={instructions} onChange={(e) => setInstructions(e.target.value)} placeholder={t('assistants:enterInstructions')} className="resize-none" rows={4} spellCheck={spellCheckChatInput} data-gramm={spellCheckChatInput} data-gramm_editor={spellCheckChatInput} data-gramm_grammarly={spellCheckChatInput} />
+            <div className="text-xs text-muted-foreground">{t('assistants:instructionsDateHint')}</div>
           </div>
+          <Dialog open={instructionsExpanded} onOpenChange={setInstructionsExpanded}>
+            <DialogContent className="max-w-4xl">
+              <DialogHeader><DialogTitle>{t('assistants:instructions')}</DialogTitle></DialogHeader>
+              <Textarea autoFocus value={instructions} onChange={(e) => setInstructions(e.target.value)} className="min-h-[55vh] resize-y font-mono text-sm" spellCheck={spellCheckChatInput} />
+              <DialogFooter><Button type="button" onClick={() => setInstructionsExpanded(false)}>Done</Button></DialogFooter>
+            </DialogContent>
+          </Dialog>
 
           <div className="space-y-2 my-4 mt-6">
             <label className="text-sm">{t('assistants:parameters')}</label>

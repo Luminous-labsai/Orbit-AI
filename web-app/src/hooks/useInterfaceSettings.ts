@@ -9,7 +9,7 @@ import {
   type NotificationPosition,
 } from '@/utils/toastPlacement'
 
-export type FontSize = '14px' | '15px' | '16px' | '18px' | '20px'
+export type FontSize = '14px' | '16px' | '18px'
 
 export const ACCENT_COLORS = [
   {
@@ -188,7 +188,6 @@ export const fontSizeOptions = [
   { label: 'Small', value: '14px' as FontSize },
   { label: 'Medium', value: '16px' as FontSize },
   { label: 'Large', value: '18px' as FontSize },
-  { label: 'Extra Large', value: '20px' as FontSize },
 ]
 
 // Default interface settings
