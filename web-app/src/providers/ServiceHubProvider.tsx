@@ -17,6 +17,12 @@ export function ServiceHubProvider({ children }: ServiceHubProviderProps) {
       .then(async (hub) => {
         console.log('Services initialized, initializing Zustand store')
         initializeServiceHubStore(hub)
+        // Browser preview has no Tauri backend. Render the real UI after the
+        // service hub is available instead of waiting on desktop persistence.
+        if (typeof window !== 'undefined' && !('__TAURI__' in window) && !('__TAURI_INTERNALS__' in window)) {
+          setIsReady(true)
+          return
+        }
         // One-time localStorage -> backend migration must run before hydration
         // so the backend store is populated before any store reads it.
         await migrateLocalStorageToBackend()

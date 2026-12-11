@@ -70,6 +70,10 @@ declare module '@tanstack/react-router' {
 // any store module loads (Zustand persist hydrates synchronously at import).
 // This is the only race-free, cross-platform way to clear webview localStorage.
 const consumePendingWebdataReset = async () => {
+  const hasTauriBridge =
+    typeof window !== 'undefined' &&
+    ('__TAURI__' in window || '__TAURI_INTERNALS__' in window)
+  if (!hasTauriBridge) return
   try {
     const flags = await invoke<WebdataResetFlags | null>(
       'take_pending_webdata_reset'

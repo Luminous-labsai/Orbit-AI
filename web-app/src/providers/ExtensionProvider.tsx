@@ -91,6 +91,13 @@ export function ExtensionProvider({ children }: PropsWithChildren) {
   }, [])
 
   useEffect(() => {
+    const hasTauriBridge =
+      typeof window !== 'undefined' &&
+      ('__TAURI__' in window || '__TAURI_INTERNALS__' in window)
+    if (!hasTauriBridge) {
+      setFinishedSetup(true)
+      return
+    }
     // Watchdog: a hung extension (stuck migration, blocked invoke) must never
     // leave the app on a blank window. Setup still completes in the background.
     const watchdog = setTimeout(() => {
